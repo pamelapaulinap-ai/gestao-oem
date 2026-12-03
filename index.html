@@ -1033,6 +1033,8 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .em-conc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.em-cc{display:grid;gap:2px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface,#fff);cursor:pointer;font:inherit;color:inherit}.em-cc .em-cn{font:700 22px var(--f-display,inherit)}.em-cc[aria-pressed="true"]{border-color:var(--focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--focus) 35%,transparent)}
 @media(max-width:720px){.hub button{padding:6px 9px;font-size:12px}}
 .navi[hidden]{display:none!important}
+.em-alertcard{border:1px solid var(--critical);background:color-mix(in srgb,var(--critical) 7%,var(--surface,#fff))}.em-alertcard>summary{cursor:pointer;color:var(--critical)}.em-alertcard>summary b{font-size:15px}
+.anx{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.anx-img{padding:0;border:0;background:none;cursor:zoom-in}.anx-img img{width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}.anx.sm .anx-img img{width:56px;height:42px}.anx-f{background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-decoration:none}.btn.danger{border-color:var(--critical);color:var(--critical)}
 </style>
 </head>
 <body>
@@ -1129,7 +1131,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
       <div class="page">
         <div class="row" style="align-items:flex-start"><div class="grow"><h2>Regularização de redes</h2><p class="lede">Um projeto por linha, como na planilha do Power BI. Projetos com KMZ aparecem no mapa como faixa por cima dos cabos: amarela em análise, verde vistoriado 100%, vermelha reprovado (com o motivo). O filtro de mês usa o mês protocolado.</p></div><button class="btn" id="btn-xls-reg">Baixar Excel</button><button class="btn" id="btn-imp-reg">Importar planilha</button></div>
         <div id="imp-reg"></div>
-        <details class="card" id="base-box" style="padding:12px 16px"><summary><b>Carregar base de regularização (.json)</b> <span class="hint">· traz projetos e rotas regularizadas de uma vez (use o arquivo base_regularizacao.json)</span></summary>
+        <details class="card" id="base-box" hidden style="padding:12px 16px"><summary><b>Carregar base de regularização (.json)</b> <span class="hint">· traz projetos e rotas regularizadas de uma vez (use o arquivo base_regularizacao.json)</span></summary>
           <div class="row" style="margin-top:10px"><label class="btn"><input type="file" id="base-file" accept=".json,application/json" hidden>Escolher arquivo</label><button class="btn" id="base-go" disabled>Carregar base</button><span class="hint" id="base-msg"></span></div></details>
         <div class="card">
           <h3>Novo projeto de regularização</h3>
@@ -1150,7 +1152,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
             <span class="hint" id="reg-msg">Com KMZ, a rota aparece no mapa como faixa colorida pelo status.</span>
           </div>
         </div>
-        <div class="card"><h3>Rotas protocoladas no mapa</h3><p class="hint" style="margin:-4px 0 10px">Cada rota pode ter o traçado ajustado, ser dividida (parte regularizada, parte não) ou desenhada à mão.</p><div id="rr-list"></div></div>
+        <div class="card"><h3>Rotas protocoladas no mapa</h3><p class="hint" style="margin:-4px 0 10px">Cada rota pode ter o traçado ajustado, ser dividida (parte regularizada, parte não) ou desenhada à mão.</p><div id="rri-box" style="margin-bottom:12px"></div><div id="rr-list"></div></div>
         <div class="card"><h3 id="reg-title">Processos</h3><div id="reg-list"></div></div>
       </div>
     </section>
@@ -1502,7 +1504,7 @@ function popupEl(it){const t=tipoOf(it.tipo);const ro=canWrite===false?'disabled
   ${it.endereco?`<dt>Endereço</dt><dd>${esc(it.endereco)}</dd>`:''}${it.prazo?`<dt>Prazo</dt><dd>${esc(it.prazo)}</dd>`:''}${it.preventiva?`<dt>Preventiva</dt><dd>${fmtData(it.preventiva)}</dd>`:''}
   ${it.equipamento&&it.numero?`<dt>Equipamento</dt><dd>${esc(it.equipamento)}</dd>`:''}${it.contato?`<dt>Contato</dt><dd>${esc(it.contato)}</dd>`:''}${jan?`<dt>Retirada</dt><dd>${esc(jan)}</dd>`:''}
   ${it.cliente?`<dt>Cliente</dt><dd>${esc(it.cliente)}</dd>`:''}${it.atendidoEm?`<dt>Atendida em</dt><dd>${fmtData(it.atendidoEm)}</dd>`:''}${it.chamado?`<dt>Chamado</dt><dd>${esc(it.chamado.status||'ABERTO')} · ${new Date(it.chamado.em).toLocaleDateString('pt-BR')}</dd>`:''}
-  ${it.obs?`<dt>Obs.</dt><dd>${esc(it.obs)}</dd>`:''}</dl>
+  ${it.obs?`<dt>Obs.</dt><dd>${esc(it.obs)}</dd>`:''}</dl>${anxHtml(it.anexos)}${it.link?`<p style="margin:4px 0"><a href="${esc(it.link)}" target="_blank" rel="noopener">Abrir aviso (PDF da concessionária)</a></p>`:''}
   ${retiradasPerto(it,2000).map(x=>`<div class="perto" data-ret="${esc(x.r.id)}"><b>Retirada de equipamento a ${fmtN(x.d)} m</b><br>${esc(x.r.equipamento||'')}${x.r.endereco?' · '+esc(x.r.endereco):''}</div>`).join('')}
   <div class="inline-edit"><span>Equipe</span><input data-f="equipe" list="dl-equipe" value="${esc(it.equipe||'')}" ${ro}>
   <span>Ação</span><input data-f="acao2" list="dl-acao" value="${esc(it.acao2||'')}" ${ro}>
@@ -1837,7 +1839,38 @@ function renderEditSide(body){const E=S.edit;const ro=canWrite===false?'disabled
 
 /* ---- lista de rotas (página Regularização) ---- */
 const RRF={q:'',st:'todos',page:0};
-function renderRRList(){const box=$('#rr-list');if(!box)return;const q=norm(RRF.q);
+
+/* ---------- importar rotas protocoladas (KMZ/KML mensal) ---------- */
+const RR_MES={JANEIRO:1,FEVEREIRO:2,'MARÇO':3,MARCO:3,ABRIL:4,MAIO:5,JUNHO:6,JULHO:7,AGOSTO:8,SETEMBRO:9,OUTUBRO:10,NOVEMBRO:11,DEZEMBRO:12};
+function rrPastaInfo(p){const u=String(p||'').toUpperCase();if(/PROIBI/.test(u))return {status:'PROIBIÇÃO',z:1};if(/REPROV/.test(u))return {status:'REPROVADO'};if(/APROV|REGULARIZ/.test(u))return {status:'VISTORIADO 100%'};if(/PENDENT/.test(u))return {status:'AGUARDANDO PROTOCOLO'};
+  for(const [n,m] of Object.entries(RR_MES))if(new RegExp('\\b'+n+'\\b').test(u)){const ym=/(20\d\d)/.exec(u);const hj=new Date();let y=ym?+ym[1]:hj.getFullYear();if(!ym&&m>hj.getMonth()+1)y--;return {status:'ANÁLISE',mes:`${y}-${String(m).padStart(2,'0')}`};}
+  return {status:'ANÁLISE'};}
+function rrParseKml(txt){const x=new DOMParser().parseFromString(txt,'text/xml');const out=[];let n=0;
+  const nm=el=>{const c=[...el.children].find(k=>k.localName==='name');return c?c.textContent.trim():'';};
+  x.querySelectorAll('Placemark').forEach(pm=>{let f=pm.parentElement,pasta='';while(f&&!pasta){if(f.localName==='Folder')pasta=nm(f);f=f.parentElement;}
+    const nome=nm(pm);const inf=rrPastaInfo(pasta);const u=nome.toUpperCase();
+    const atp=[...new Set([...u.matchAll(/\b(\d{4})[-_](\d{2}(?:\d{2})?)\b/g)].map(m=>m[1]+'_'+m[2]))];const prot=[...new Set([...u.matchAll(/\b\d{9,10}\b/g)].map(m=>m[0]))];const ano=(/-\s*(20\d\d)\s*-/.exec(u)||[])[1]||'';
+    const geoms=[...pm.querySelectorAll('LineString'),...pm.querySelectorAll('Polygon')];
+    geoms.forEach(g=>{const isP=g.localName==='Polygon';const ce=g.querySelector('coordinates');if(!ce)return;
+      let pts=ce.textContent.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(a=>a.length>=2&&isFinite(a[0])&&isFinite(a[1])).map(a=>[a[1],a[0]]);if(pts.length<2)return;
+      pts=dp(pts,1);let m=0;if(!isP)for(let i=1;i<pts.length;i++)m+=hav(pts[i-1],pts[i]);
+      n++;out.push({id:'k'+String(n).padStart(4,'0'),nome,pasta,status:inf.status,tipo:isP?(inf.z?'z':'p'):'l',ano,mes:inf.mes||'',atp,protocolos:prot,metros:Math.round(m),motivo:'',coords:pts.flatMap(p=>[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6])});});});
+  return out;}
+function rrImpHtml(){const P=S.rrImp;const tot=Object.keys(S.rr||{}).filter(k=>/^k/.test(k)).length;
+  let res='';if(P){const by={};P.rotas.forEach(r=>{const k=r.pasta+' → '+r.status;by[k]=(by[k]||0)+1;});const km=P.rotas.reduce((s,r)=>s+(r.metros||0),0)/1000;
+    res=`<div class="callout" style="margin-top:10px"><b>${esc(P.nome)}</b>: ${fmtN(P.rotas.length)} rota(s) · ${km.toLocaleString('pt-BR',{maximumFractionDigits:1})} km<div class="hint" style="margin-top:4px">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)}: ${fmtN(v)}`).join(' · ')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="rri-go">${P.ok?'Confirmar: substituir as '+fmtN(tot)+' rotas importadas':'Atualizar o mapa com este arquivo'}</button><button class="btn" id="rri-cancel">Cancelar</button></div>
+      <p class="hint" style="margin:6px 0 0">As rotas importadas do arquivo anterior são trocadas por estas. Rotas desenhadas ou divididas à mão no painel continuam.</p></div>`;}
+  return `<div class="rri"><div class="row" style="gap:8px;align-items:center"><label class="btn primary"><input type="file" id="rri-file" accept=".kmz,.kml" hidden>Importar KMZ das rotas (mensal)</label><span class="hint grow">Use o arquivo ROTAS REGULARIZADAS (.kmz ou .kml). As pastas viram status: aprovados, reprovados, análise, pendentes, rotas do mês e mancha de proibição. Hoje: ${fmtN(tot)} rota(s) importada(s).</span></div><p class="hint" id="rri-msg" style="margin:6px 0 0"></p>${res}</div>`;}
+function rrImpWire(){const fi=$('#rri-file');if(!fi)return;
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const msg=$('#rri-msg');msg.textContent='Lendo '+f.name+'…';try{const txt=await readKml(f);const rotas=rrParseKml(txt);if(!rotas.length){msg.textContent='Não encontrei rotas (linhas ou polígonos) neste arquivo.';return;}S.rrImp={nome:f.name,rotas,ok:false};msg.textContent='';renderRRList();}catch(e){console.error(e);msg.textContent='Não consegui ler o arquivo: '+(e.message||e);}};
+  const c=$('#rri-cancel');if(c)c.onclick=()=>{S.rrImp=null;renderRRList();};
+  const g=$('#rri-go');if(g)g.onclick=async()=>{if(noEdit())return;const P=S.rrImp;if(!P.ok){P.ok=true;renderRRList();return;}g.disabled=true;const msg=$('#rri-msg');
+    try{const old=[...new Set(Object.values(S.rr||{}).map(r=>r._doc).filter(d=>/^g\d+$/.test(d||'')))];const CH=200;const docs=[];for(let i=0;i<P.rotas.length;i+=CH)docs.push(P.rotas.slice(i,i+CH));
+      for(let i=0;i<docs.length;i++){msg.textContent=`Gravando ${i+1} de ${docs.length}…`;const o={};docs[i].forEach(r=>{const {id,...b}=r;o[id]=b;});await db.doc('rotasreg/g'+String(i).padStart(2,'0')).set({rotas:o,fonte:P.nome,em:new Date().toISOString(),...(myId?{por:myId}:{})});}
+      for(const d of old){const i=+d.slice(1);if(i>=docs.length)await db.doc('rotasreg/'+d).delete();}
+      toast(`Rotas atualizadas: ${fmtN(P.rotas.length)} do arquivo ${P.nome}`);S.rrImp=null;msg.textContent='';renderRRList();}catch(e){console.error(e);handleWriteErr(e);g.disabled=false;}};}
+function renderRRList(){const box=$('#rr-list');if(!box)return;const ib=$('#rri-box');if(ib){ib.innerHTML=rrImpHtml();rrImpWire();}const q=norm(RRF.q);
   const all=Object.entries(S.rr).map(([id,r])=>({id,...r})).filter(r=>rrVisible(r)&&(RRF.st==='todos'||r.status===RRF.st)&&(!q||norm(r.nome+' '+(r.protocolos||[]).join(' ')).includes(q))).sort((a,b)=>(b.alteradoEm||'').localeCompare(a.alteradoEm||'')||(b.ano||'').localeCompare(a.ano||''));
   const km=s=>all.filter(r=>r.status===s).reduce((a,r)=>a+(r.metros||0),0);const per=50;const pg=all.slice(RRF.page*per,(RRF.page+1)*per);
   box.innerHTML=`<div class="minik" style="margin-bottom:10px">${[['Rotas',fmtN(all.length),'--s1'],['Vistoriado 100%',fmtKm(km('VISTORIADO 100%')),'--reg-ok'],['Em análise',fmtKm(km('ANÁLISE')),'--reg-proc'],['Reprovado',fmtKm(km('REPROVADO')),'--reg-reprov']].map(([l,v,c])=>`<div><span style="background:var(${c})"></span><small>${l}</small><b>${v}</b></div>`).join('')}</div>
@@ -2271,13 +2304,42 @@ const relNome=ext=>`relatorio_atuacao_${(REL.de||'inicio')}_a_${(REL.ate||hoje()
 async function salvar(filename,data,tipo){if(!downloads){toast('Download indisponível nesta visualização');return false;}
   try{await downloads.save({filename,data:data instanceof Blob?data:new Blob([data],{type:tipo})});return true;}catch(e){if(e&&e.code==='declined')return null;console.error(e);return false;}}
 function avisa(r,ok,fail){if(r)toast(ok);else if(r===false)toast(fail);return r;}
-async function relPdf(rows,res){if(!window.jspdf){toast('Gerador de PDF indisponível');return;}const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'a4'});
-  d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(95,138,20);d.text('Net',40,48);d.setTextColor(13,26,20);d.text('Turbo',40+d.getTextWidth('Net '),48);
-  d.setFontSize(14);d.text('Relatório de atuação em notificações de rede',40,74);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(80);
-  d.text(`Período: ${relPeriodo()}   ·   Emitido em ${fmtData(hoje())}`,40,92);const cl=d.splitTextToSize('Cidades: '+relCidades(),515);d.text(cl,40,106);let y=106+cl.length*12+6;
-  d.autoTable({startY:y,head:[['Resumo do período','Quantidade']],body:res.map(r=>[r[0],fmtN(r[1])]),theme:'grid',styles:{fontSize:9,cellPadding:4},headStyles:{fillColor:[13,26,20]},columnStyles:{1:{halign:'right',cellWidth:90}},tableWidth:300,margin:{left:40}});
-  d.autoTable({startY:d.lastAutoTable.finalY+16,head:[['Data','Nº da notificação','Tipo','Cidade','Ação realizada','Resultado']],body:relLinhas(rows),styles:{fontSize:8,cellPadding:3},headStyles:{fillColor:[95,138,20]},margin:{left:40,right:40},
-    didDrawPage:()=>{d.setFontSize(8);d.setTextColor(120);d.text('Net Turbo · Relatório de atuação · página '+d.internal.getNumberOfPages(),40,d.internal.pageSize.getHeight()-20);}});
+const REL_COR={Atendida:[47,110,20],Improdutiva:[183,121,0],Cancelada:[120,120,120],'Não atendida':[176,32,32],Pendente:[31,90,160]};
+async function relImgData(a){try{const u=await anxUrl(a.url);const bl=await (await fetch(u)).blob();if(!/^image\//.test(bl.type)&&!anxIsImg(a))return null;
+  const bmp=await createImageBitmap(bl);const sc=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return {d:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height};}catch(e){return null;}}
+async function relPdf(rows,res){if(!window.jspdf){toast('Gerador de PDF indisponível');return;}const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'a4'});const W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight();
+  const DK=[16,42,30],GR=[95,138,20],LG=[238,245,232];
+  // cabeçalho
+  d.setFillColor(...DK);d.rect(0,0,W,96,'F');d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(18);d.text('Relatório de atuação em notificações',40,42);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(205,222,210);d.text(`Período: ${relPeriodo()}   ·   Emitido em ${fmtData(hoje())}   ·   ${fmtN(rows.length)} notificação(ões) com rede nossa`,40,62);
+  const cl=d.splitTextToSize('Cidades: '+relCidades(),W-80);d.text(cl.slice(0,2),40,78);
+  // indicadores
+  const R={};rows.forEach(i=>{const k=resultOf(i);R[k]=(R[k]||0)+1;});const kp=[['Total',rows.length,DK],...Object.keys(REL_COR).map(k=>[k,R[k]||0,REL_COR[k]])];
+  let x=40,y=116;const tw=(W-80-5*8)/6;kp.forEach(([l,v,c])=>{d.setFillColor(...LG);d.roundedRect(x,y,tw,52,6,6,'F');d.setFillColor(...c);d.rect(x,y+8,3,36,'F');d.setTextColor(...c);d.setFont('helvetica','bold');d.setFontSize(18);d.text(fmtN(v),x+12,y+28);
+    d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(70);d.text(l+(rows.length&&l!=='Total'?` · ${Math.round(v/rows.length*100)}%`:''),x+12,y+43);x+=tw+8;});
+  // barras por tipo e por cidade
+  const bars=(tit,data,x0,y0,w)=>{d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(20);d.text(tit,x0,y0);let yy=y0+12;const mx=Math.max(1,...data.map(z=>z[1]));
+    data.forEach(([l,v])=>{d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(60);d.text(d.splitTextToSize(String(l),110)[0],x0,yy+8);const bw=(w-150)*v/mx;d.setFillColor(...GR);d.rect(x0+115,yy,Math.max(2,bw),10,'F');d.setTextColor(30);d.text(fmtN(v),x0+120+bw,yy+8);yy+=15;});return yy;};
+  const by=f=>{const o={};rows.forEach(i=>{const k=f(i);o[k]=(o[k]||0)+1;});return Object.entries(o).sort((a,b)=>b[1]-a[1]);};
+  y=190;const y1=bars('Por tipo',by(i=>tipoOf(i.tipo).label).slice(0,10),40,y,(W-90)/2);const y2=bars('Por cidade (10 mais)',by(i=>cityName(i.cidade)).slice(0,10),40+(W-90)/2+10,y,(W-90)/2);y=Math.max(y1,y2)+10;
+  // resumo do período (os números que já existiam)
+  d.autoTable({startY:y,head:[['Resumo do período','Quantidade']],body:res.map(r=>[r[0],fmtN(r[1])]),theme:'grid',styles:{fontSize:8.5,cellPadding:3.5},headStyles:{fillColor:DK},columnStyles:{1:{halign:'right',cellWidth:80}},tableWidth:300,margin:{left:40}});
+  // detalhe
+  const L=rows.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')||cityName(a.cidade).localeCompare(cityName(b.cidade)));
+  d.autoTable({startY:d.lastAutoTable.finalY+18,head:[['Data','Nº','Tipo','Cidade','Endereço','Equipe','Ação realizada','Resultado','Anexos']],
+    body:L.map(i=>[fmtData(i.data),i.numero||'',tipoOf(i.tipo).label,cityName(i.cidade),i.endereco||'',i.equipe||'',i.acao2||'',resultOf(i),(i.anexos||[]).filter(a=>a.url).length||'']),
+    styles:{fontSize:7.5,cellPadding:3,overflow:'linebreak',valign:'top'},headStyles:{fillColor:GR,textColor:255},alternateRowStyles:{fillColor:[247,250,244]},margin:{left:30,right:30,bottom:34},
+    columnStyles:{0:{cellWidth:48},1:{cellWidth:58},2:{cellWidth:62},3:{cellWidth:58},4:{cellWidth:110},5:{cellWidth:48},6:{cellWidth:60},7:{cellWidth:52,fontStyle:'bold'},8:{cellWidth:'auto',halign:'center'}},
+    didParseCell:h=>{if(h.section==='body'&&h.column.index===7){const c=REL_COR[h.cell.raw];if(c)h.cell.styles.textColor=c;}}});
+  // fotos e mapas anexados
+  const comImg=L.filter(i=>(i.anexos||[]).some(a=>a.url&&anxIsImg(a))).slice(0,30);
+  if(comImg.length){toast('Incluindo imagens anexadas…');d.addPage();let yy=50;d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(20);d.text('Imagens e mapas anexados às notificações',40,34);
+    for(const i of comImg){const ims=[];for(const a of (i.anexos||[]).filter(a=>a.url&&anxIsImg(a)).slice(0,2)){const im=await relImgData(a);if(im)ims.push(im);}if(!ims.length)continue;
+      const hh=170;if(yy+hh+30>H-40){d.addPage();yy=40;}d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(20);d.text(`${i.numero?'Nº '+i.numero+' · ':''}${tipoOf(i.tipo).label} · ${cityName(i.cidade)} · ${fmtData(i.data)}`,40,yy+10);
+      d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(90);d.text(d.splitTextToSize(i.endereco||'',W-80)[0]||'',40,yy+22);let xx=40;
+      ims.forEach(im=>{const r=Math.min((W-90)/2/im.w,hh/im.h);const w=im.w*r,h=im.h*r;d.addImage(im.d,'JPEG',xx,yy+28,w,h);xx+=w+10;});yy+=28+hh+18;}}
+  const n=d.internal.getNumberOfPages();for(let pg=1;pg<=n;pg++){d.setPage(pg);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(130);d.text('Net Turbo · O&M · Relatório de atuação em notificações',40,H-18);d.text(`página ${pg} de ${n}`,W-40,H-18,{align:'right'});}
   avisa(await salvar(relNome('pdf'),d.output('blob'),'application/pdf'),'PDF gerado','Não foi possível gerar o PDF');}
 async function relXlsx(rows,res){const head=['Data','Nº da notificação','Tipo','Cidade','Ação realizada','Resultado'];
   if(window.XLSX){const wb=XLSX.utils.book_new();const ws1=XLSX.utils.aoa_to_sheet([['Net Turbo — Relatório de atuação em notificações de rede'],['Período',relPeriodo()],['Cidades',relCidades()],['Emitido em',fmtData(hoje())],[],['Resumo','Quantidade'],...res]);ws1['!cols']=[{wch:34},{wch:60}];
@@ -4213,12 +4275,12 @@ function renderEmails(){emBadge();const box=$('#email-box');if(!box||S.emTab!=='
     const acts=k==='revisar'?`<div class="em-acts">${rb}<button class="btn small" data-em="com" ${ro}>Confirmar com rede</button><button class="btn small" data-em="sem" ${ro}>Confirmar sem rede</button>${g?'<button class="btn small" data-em="map">Mapa</button>':''}</div>`
       :`<div class="em-acts">${rb}${e.notifId&&S.notif[e.notifId]?'<button class="btn small" data-em="open">Abrir notificação</button>':''}${g?'<button class="btn small" data-em="map">Mapa</button>':''}${k!=='canc'&&e.revisao==='confirmada'?`<button class="btn small" data-em="undo" ${ro}>Revisar de novo</button>`:''}</div>`;
     return `<tr data-id="${esc(e.id)}" class="${isC||k==='canc'&&e.cancelaAchou?'em-canc':''}${al&&!e.respondidoEm?' em-resp':''}"><td>${esc(fmtRec(e.recebido))}</td><td>${esc(e.caixa||'')}</td><td class="mono">${esc(e.numero||'')}</td>
-      <td>${e.tipo===EM_CANC?'Cancelamento de aviso':esc(tipoOf(e.tipo).label)}${al?(e.respondidoEm?`<div><span class="pill st-good">respondida ${esc(new Date(e.respondidoEm).toLocaleDateString('pt-BR'))}</span></div>`:'<div><span class="pill st-bad">⚠ precisa resposta</span></div>'):''}</td><td>${esc(emConc(e))}</td><td>${esc(e.cidade||'')}</td><td class="wrap">${esc(e.endereco||'')}${g?`<div class="hint mono">${e.lat.toFixed(5)}, ${e.lng.toFixed(5)}</div>`:''}</td>
+      <td>${e.tipo===EM_CANC?'Cancelamento de aviso':esc(tipoOf(e.tipo).label)}${al?(e.respondidoEm?`<div><span class="pill st-good">respondida ${esc(new Date(e.respondidoEm).toLocaleDateString('pt-BR'))}</span></div>`:'<div><span class="pill st-bad">⚠ precisa resposta</span></div>'):''}</td><td>${esc(emConc(e))}</td><td>${esc(e.cidade||'')}</td><td class="wrap">${esc(e.endereco||'')}${g?`<div class="hint mono">${e.lat.toFixed(5)}, ${e.lng.toFixed(5)}</div>`:''}${anxHtml(e.anexos,1)}</td>
       <td>${fmtData(e.data)}${e.hora?' '+esc(e.hora):''}</td><td>${emRedeTxt(e)}${isC?' <span class="pill st-bad">cancelada</span>':''}<div class="hint" style="white-space:normal;max-width:220px">${esc(e.redeComo||'')}</div></td>
       <td>${acts}</td><td>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">PDF</a>`:''}</td></tr>`;}).join('');
   box.innerHTML=`<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">Recebimento de e-mail</h3><p class="hint" style="margin:4px 0 0">Notificações lidas dos e-mails (sua caixa, Tobias e O&amp;M). A rede é conferida no mapa: as que têm rede já viram notificação; as sem rede ou incertas ficam aqui para a segunda conferência. Linhas em vermelho = notificação cancelada pela concessionária.</p></div></div>
-     <div class="em-kpis" style="margin-top:10px"><div><b>${fmtN(all.filter(e=>e.tipo!==EM_CANC).length)}</b><span>notificações recebidas · ${esc(emPeriodoTxt())}</span></div><div><b>${fmtN(cnt('com'))}</b><span>com rede</span></div><div><b style="color:var(--critical)">${fmtN(cnt('revisar'))}</b><span>a revisar</span></div><div><b>${fmtN(cnt('sem'))}</b><span>sem rede (confirmado)</span></div><div><b>${fmtN(cnt('canc'))}</b><span>avisos de cancelamento</span></div></div>${emPeriodoUI(ALL)}</div>
-   ${emConcCard(all)}${emAlertCard(ALL)}${emMesCard(ALL)}
+     ${emPeriodoUI(ALL)}<div class="em-kpis" style="margin-top:10px"><div><b>${fmtN(all.filter(e=>e.tipo!==EM_CANC).length)}</b><span>notificações recebidas · ${esc(emPeriodoTxt())}</span></div><div><b>${fmtN(cnt('com'))}</b><span>com rede</span></div><div><b style="color:var(--critical)">${fmtN(cnt('revisar'))}</b><span>a revisar</span></div><div><b>${fmtN(cnt('sem'))}</b><span>sem rede (confirmado)</span></div><div><b>${fmtN(cnt('canc'))}</b><span>avisos de cancelamento</span></div></div></div>
+   ${emConcCard(all)}${emAlertCard(ALL)}${emMesCard(ALL)}${canWrite===false?'':emLimparHtml()}
    <div class="card"><div class="row" style="gap:10px;margin-bottom:10px"><div class="seg" id="em-seg">${segs.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${f.rev===k}">${l} (${fmtN(k==='todos'?all.length:k==='resp'?all.filter(emPendResp).length:cnt(k))})</button>`).join('')}</div>
      <label class="fld" style="min-width:150px"><span>Caixa</span><select id="em-cx">${['todas',...new Set(emCaixas().map(c=>c.nome).concat(ALL.flatMap(e=>(e.caixa||'').split(' / ')).filter(Boolean)))].map(c=>`<option value="${esc(c)}" ${f.caixa===c?'selected':''}>${c==='todas'?'Todas':esc(c)}</option>`).join('')}</select></label>
      <label class="fld" style="min-width:170px"><span>Companhia elétrica</span><select id="em-conc"><option value="todas">Todas</option>${[...new Set(all.map(emConc))].sort().map(c=>`<option value="${esc(c)}" ${f.conc===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
@@ -4230,7 +4292,7 @@ function renderEmails(){emBadge();const box=$('#email-box');if(!box||S.emTab!=='
   box.querySelectorAll('#em-seg button').forEach(b=>b.onclick=()=>{S.emF.rev=b.dataset.k;renderEmails();});
   $('#em-cx').onchange=e=>{S.emF.caixa=e.target.value;renderEmails();};$('#em-conc').onchange=e=>{S.emF.conc=e.target.value;renderEmails();};$('#em-cid').onchange=e=>{S.emF.cid=e.target.value;renderEmails();};
   box.querySelectorAll('[data-emconc]').forEach(b=>b.onclick=()=>{S.emF.conc=S.emF.conc===b.dataset.emconc?'todas':b.dataset.emconc;renderEmails();});emPeriodoWire(box);
-  emCfgWire(box);
+  emCfgWire(box);emLimparWire();const alc=$('#em-alcard');if(alc)alc.ontoggle=()=>{S.emAlOpen=alc.open;};
   box.querySelectorAll('[data-emr]').forEach(b=>b.onclick=()=>{const [id,a]=b.dataset.emr.split('|');if(a==='ver'){S.emF.rev='resp';S.emF.ano='todos';S.emF.meses=[];renderEmails();return;}emAction(S.emails[id],a);});
   const qi=$('#em-q');qi.oninput=()=>{clearTimeout(qi._t);qi._t=setTimeout(()=>{S.emF.q=qi.value;renderEmails();const n=$('#em-q');n.focus();n.setSelectionRange(n.value.length,n.value.length);},300);};
   $('#em-csv').onclick=()=>offer('recebimento_email_'+hoje()+'.csv',csvOf([['Recebido','Caixa','Nº','Tipo','Companhia elétrica','Cidade','Endereço','Latitude','Longitude','Data atividade','Hora','Rede','Situação','Link PDF','Assunto'],
@@ -4243,7 +4305,7 @@ function emNoPeriodo(e){const f=S.emF;if(f.meses&&f.meses.length)return f.meses.
 function emPeriodoTxt(){const f=S.emF;if(f.meses&&f.meses.length)return f.meses.length===1?mesLabel(f.meses[0]):f.meses.length+' meses ('+[...f.meses].sort().map(mesCurto).join(', ')+')';return f.ano&&f.ano!=='todos'?'ano de '+f.ano:'todo o período';}
 function emPeriodoUI(ALL){const f=S.emF;const ms=[...new Set(ALL.map(e=>e.mes).filter(m=>/^\d{4}-\d{2}$/.test(m)))].sort().reverse();const anos=[...new Set(ms.map(m=>m.slice(0,4)))];
   const vis=f.ano&&f.ano!=='todos'?ms.filter(m=>m.startsWith(f.ano)):ms;
-  return `<div class="row" style="gap:10px;margin-top:12px;align-items:flex-end"><label class="fld" style="min-width:120px"><span>Ano</span><select id="em-ano"><option value="todos">Todos</option>${anos.map(a=>`<option ${f.ano===a?'selected':''}>${a}</option>`).join('')}</select></label>
+  return `<div class="row" style="gap:10px;margin-top:10px;align-items:flex-end"><label class="fld" style="min-width:120px"><span>Ano</span><select id="em-ano"><option value="todos">Todos</option>${anos.map(a=>`<option ${f.ano===a?'selected':''}>${a}</option>`).join('')}</select></label>
    <details id="em-mdd" style="position:relative;min-width:200px"><summary class="btn" style="list-style:none;cursor:pointer">Meses: ${f.meses&&f.meses.length?esc(f.meses.length===1?mesLabel(f.meses[0]):f.meses.length+' selecionados'):'todos'} ▾</summary>
     <div class="card" style="position:absolute;z-index:30;margin-top:4px;min-width:220px;max-height:300px;overflow:auto;padding:10px;display:grid;gap:6px">
      <div class="row" style="gap:6px"><button class="btn small" type="button" data-mq="3">Últimos 3 meses</button><button class="btn small" type="button" data-mq="0">Limpar</button></div>
@@ -4256,11 +4318,11 @@ function emPeriodoWire(box){const a=box.querySelector('#em-ano');if(!a)return;a.
   document.addEventListener('click',ev=>{const d=document.querySelector('#em-mdd');if(d&&d.open&&!d.contains(ev.target)){d.open=false;S.emMddOpen=false;}},{once:true,capture:true});}
 function emAlertCard(ALL){const pend=ALL.filter(emPendResp).sort((a,b)=>(a.recebido||'').localeCompare(b.recebido||''));if(!pend.length)return '';const ro=canWrite===false?'disabled':'';
   const fmtRec=v=>v?new Date(v).toLocaleDateString('pt-BR'):'';
-  return `<div class="card em-alertcard"><div class="row"><div class="grow"><h3 style="margin:0;color:var(--critical)">⚠ ${fmtN(pend.length)} e-mail(s) precisam de resposta</h3>
-   <p class="hint" style="margin:4px 0 0">Ofícios e notificações de regularização (ocupantes/irregularidade). Responda pelo Outlook e depois clique em "Marcar respondida". Esses e-mails ficam como não lidos no Outlook até serem respondidos.</p></div>
+  return `<details class="card em-alertcard" id="em-alcard" ${S.emAlOpen?'open':''}><summary><b>⚠ ${fmtN(pend.length)} e-mail(s) precisam de resposta</b> <span class="hint">· clique para ver</span></summary><div class="row" style="margin-top:10px"><div class="grow">
+   <p class="hint" style="margin:0">Ofícios e notificações de regularização (ocupantes/irregularidade). Responda pelo Outlook e depois clique em "Marcar respondida". Esses e-mails ficam como não lidos no Outlook até serem respondidos.</p></div>
    <button class="btn small" type="button" data-emr="|ver">Ver todas</button></div>
    <ul style="margin:8px 0 0;padding-left:18px">${pend.slice(0,8).map(e=>`<li><b>${esc(e.numero||e.assunto||'')}</b> · ${esc(e.cidade||'')} · recebido ${esc(fmtRec(e.recebido))} · caixa ${esc(e.caixa||'')}${e.prazo?' · prazo '+esc(e.prazo):''} <button class="btn small" type="button" data-emr="${esc(e.id)}|resp" ${ro}>Marcar respondida</button></li>`).join('')}</ul>
-   ${pend.length>8?`<p class="hint" style="margin:6px 0 0">+ ${fmtN(pend.length-8)} — clique em "Ver todas".</p>`:''}</div>`;}
+   ${pend.length>8?`<p class="hint" style="margin:6px 0 0">+ ${fmtN(pend.length-8)} — clique em "Ver todas".</p>`:''}</details>`;}
 function emMesCard(ALL){
   return `<details class="card" id="em-cfg" ${S.emCfgOpen?'open':''}><summary style="cursor:pointer"><b>Caixas de e-mail lidas pelo agente</b> <span class="hint">· ${emCaixas().filter(c=>c.ativo!==false).length} ativa(s)${S.emCfg&&S.emCfg.alteradoEm?' · alterado em '+new Date(S.emCfg.alteradoEm).toLocaleDateString('pt-BR'):''}</span></summary>
    <p class="hint" style="margin:8px 0">O agente de rotina (seg/qua/sex) lê só os e-mails <b>não lidos</b> destas caixas. Em cada caixa você escolhe o que ler: <b>todos os e-mails</b> (caixa que só recebe notificações) ou <b>só os que têm os termos</b> no assunto/texto (caixa pessoal: o resto nem é aberto). Para incluir uma caixa nova, ela precisa estar compartilhada com a conta que o agente usa (pamela.silva@netturbo.com.br) com permissão de leitura no Outlook.</p>
@@ -4288,7 +4350,7 @@ async function emWrite(e,patch){const ref=db.doc('emails/'+e.mes);const s=await 
 function emNotifBody(e,rede,como){const canc=emCancelados().has(emNum(e.numero));
   return {tipo:TIPO[e.tipo]?e.tipo:'OUTRO',numero:e.numero||'',cidade:e.cidade||'',endereco:e.endereco||'',data:e.data||'',hora:e.hora||'',prazo:e.prazo||'',obs:e.obs||'',
     status:canc?'CANCELADO':(rede?'PLANEJADO':'SEM REDE'),equipe:'',acao2:'',lat:e.lat??null,lng:e.lng??null,rede,redeComo:como,origem:'email',recebidoEm:(e.recebido||'').slice(0,10)||hoje(),preventiva:'',
-    ...(e.link?{link:e.link}:{}),...stamp()};}
+    ...(e.link?{link:e.link}:{}),...((e.anexos||[]).some(a=>a.url)?{anexos:(e.anexos||[]).filter(a=>a.url)}:{}),...stamp()};}
 function notifPorNumero(num,tipo){const n=emNum(num);if(!n)return null;return itemsAll().find(i=>emNum(i.numero)===n&&(!tipo||i.tipo===tipo))||itemsAll().find(i=>emNum(i.numero)===n)||null;}
 S._emNew=S._emNew||{};
 async function emCriaNotif(e,rede,como){const nk2=emNum(e.numero)+'|'+e.tipo;if(emNum(e.numero)&&S._emNew[nk2])return S._emNew[nk2];const ja=notifPorNumero(e.numero,TIPO[e.tipo]?e.tipo:null);if(ja)return ja.id;
@@ -4306,10 +4368,38 @@ async function emAction(e,a){if(!e)return;
     else if(a==='unresp'){await emWrite(e,{respondidoEm:'',...stamp()});toast('Voltou para "precisa resposta"');}}
   catch(err){handleWriteErr(err);}}
 /* Entrada do agente: lista de itens {key, numero, recebido(ISO), caixa, tipo, cidade, endereco, lat, lng, data(AAAA-MM-DD), hora, prazo, link, assunto, obs, fonteCoord, cancelamento} */
+
+/* ---------- anexos dos e-mails (PDF e imagens) ---------- */
+async function emUpAnexos(list){const out=[];for(const a of list||[]){if(!a)continue;if(a.url){out.push({nome:a.nome||'',mime:a.mime||'',tamanho:a.tamanho||0,url:a.url,...(a.id?{id:a.id}:{})});continue;}
+    const d=a.dados||a.conteudo;if(!d||!assets){if(a.nome)out.push({nome:a.nome,mime:a.mime||'',tamanho:a.tamanho||0});continue;}
+    try{const mime=a.mime||(/^data:([^;]+)/.exec(d)||[])[1]||'application/octet-stream';const url=/^data:/.test(d)?d:`data:${mime};base64,${d}`;const blob=await (await fetch(url)).blob();if(blob.size>12e6){out.push({nome:a.nome,mime,tamanho:blob.size,grande:true});continue;}
+      const up=await assets.upload(blob,{type:mime});out.push({nome:a.nome||'anexo',mime,tamanho:blob.size,url:up.url,id:up.id});}catch(e){console.error('anexo',a.nome,e);out.push({nome:a.nome||'anexo',mime:a.mime||'',erro:true});}}
+  return out;}
+const anxIsImg=a=>/^image\//.test(a.mime||'')||/\.(png|jpe?g|gif|webp)$/i.test(a.nome||'');
+function anxHtml(L,small){L=(L||[]).filter(a=>a&&a.url);if(!L.length)return '';
+  return `<div class="anx${small?' sm':''}">${L.map((a,i)=>anxIsImg(a)?`<button type="button" class="anx-img" data-anxo="${esc(a.url)}" data-anxn="${esc(a.nome||'')}" title="${esc(a.nome)}"><img data-anxu="${esc(a.url)}" alt="${esc(a.nome)}"></button>`:`<button type="button" class="anx-f" data-anxo="${esc(a.url)}" data-anxn="${esc(a.nome||'')}" title="${esc(a.nome)}">📄 ${esc((a.nome||'PDF').slice(0,28))}</button>`).join('')}</div>`;}
+const ANX_U={};async function anxUrl(u){if(ANX_U[u])return ANX_U[u];if(!/^\/_blob\//.test(u))return ANX_U[u]=u;const r=await fetch(u);const t=await r.text();let blob;if(/^data:/.test(t))blob=await (await fetch(t)).blob();else blob=new Blob([t]);return ANX_U[u]=URL.createObjectURL(blob);}
+new MutationObserver(()=>{document.querySelectorAll('img[data-anxu]:not([data-ok])').forEach(im=>{im.dataset.ok='1';anxUrl(im.dataset.anxu).then(u=>{im.src=u;}).catch(()=>{im.alt='(imagem indisponível)';});});}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-anxo]');if(!b)return;ev.preventDefault();ev.stopPropagation();anxUrl(b.dataset.anxo).then(u=>window.open(u,'_blank','noopener')).catch(()=>toast('Não foi possível abrir o anexo'));},true);
+window.GOM_ANEXOS=async function(key,anexos){if(!db)throw new Error('banco indisponível');const id=String(key||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,60);const e=S.emails[id];if(!e)return {ok:false,motivo:'e-mail não encontrado: '+id};
+  const up=await emUpAnexos(anexos);const ja=new Set((e.anexos||[]).filter(a=>a.url).map(a=>a.nome+'|'+a.tamanho));const novos=up.filter(a=>a.url&&!ja.has(a.nome+'|'+a.tamanho));
+  const L=[...(e.anexos||[]).filter(a=>a.url),...novos];await emWrite(e,{anexos:L});
+  if(e.notifId&&S.notif[e.notifId]){const it=S.notif[e.notifId];const jn=new Set((it.anexos||[]).map(a=>a.url));await writeItem(it.mes,it.id,{anexos:[...(it.anexos||[]),...L.filter(a=>!jn.has(a.url))]});}
+  return {ok:true,anexados:novos.length,total:L.length};};
+async function emLimparMeses(meses,btn){for(const m of meses){await db.doc('emails/'+m).delete();}toast(`E-mails apagados: ${meses.map(mesLabel).join(', ')}`);}
+function emLimparHtml(){const ms=[...new Set(emAll().map(e=>e.mes).filter(Boolean))].sort();if(!ms.length)return '';const c=m=>emAll().filter(e=>e.mes===m).length;
+  return `<details class="card" id="em-limp"><summary><b>Limpar e-mails antigos</b> <span class="hint">· apaga da lista os e-mails recebidos nos meses marcados (as notificações já criadas continuam)</span></summary>
+   <div class="row" style="margin-top:10px;gap:12px;flex-wrap:wrap">${ms.map(m=>`<label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-limp="${m}">${mesLabel(m)} (${fmtN(c(m))})</label>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="em-limp-go" disabled>Apagar os meses marcados</button><span class="hint" id="em-limp-msg"></span></div></details>`;}
+function emLimparWire(){const d=$('#em-limp');if(!d)return;d.ontoggle=()=>{S.emLimpOpen=d.open;};if(S.emLimpOpen)d.open=true;const go=$('#em-limp-go');const sel=()=>[...d.querySelectorAll('[data-limp]:checked')].map(x=>x.dataset.limp);
+  d.querySelectorAll('[data-limp]').forEach(x=>x.onchange=()=>{go.disabled=!sel().length;go.dataset.ok='';go.textContent='Apagar os meses marcados';});
+  go.onclick=async()=>{if(noEdit())return;const ms=sel();if(!ms.length)return;const n=emAll().filter(e=>ms.includes(e.mes)).length;
+    if(go.dataset.ok!=='1'){go.dataset.ok='1';go.classList.add('danger');go.textContent=`Confirmar: apagar ${fmtN(n)} e-mail(s) de ${ms.map(mesLabel).join(', ')}`;$('#em-limp-msg').textContent='Não dá para desfazer.';return;}
+    go.disabled=true;try{await emLimparMeses(ms);}catch(e){handleWriteErr(e);go.disabled=false;}};}
 async function ingestEmails(list,prog){if(!db)throw new Error('banco indisponível');prog=prog||(()=>{});
   const out={novos:0,jaExistiam:0,comRede:0,aRevisar:0,cancelamentos:0,canceladas:0,precisamResposta:0};const per={};const exist=S.emails;
   for(const raw of list){const id=String(raw.key||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,60);if(!id){continue;}if(exist[id]){out.jaExistiam++;continue;}
-    const e={...raw,id,mes:(raw.recebido||new Date().toISOString()).slice(0,7),tipo:raw.cancelamento?EM_CANC:(TIPO[raw.tipo]?raw.tipo:tipoNorm(raw.tipo))};delete e.key;delete e.cancelamento;
+    const e={...raw,id,mes:(raw.recebido||new Date().toISOString()).slice(0,7),tipo:raw.cancelamento?EM_CANC:(TIPO[raw.tipo]?raw.tipo:tipoNorm(raw.tipo))};delete e.key;delete e.cancelamento;if(Array.isArray(e.anexos)&&e.anexos.length)e.anexos=await emUpAnexos(e.anexos);
     if(e.tipo===EM_CANC){e.revisao='cancelamento';const alvo=notifPorNumero(e.numero);e.cancelaAchou=!!alvo;out.cancelamentos++;
       if(alvo&&alvo.status!=='CANCELADO'){const hist=(alvo.hist||[]).slice(-19);hist.push({de:alvo.status,para:'CANCELADO',em:new Date().toISOString(),...(myId?{por:myId}:{})});
         await writeItem(alvo.mes,alvo.id,{status:'CANCELADO',hist,obs:((alvo.obs||'')+' [Cancelado pela concessionária: aviso recebido em '+fmtData((e.recebido||'').slice(0,10))+']').trim(),...stamp()});out.canceladas++;}}
