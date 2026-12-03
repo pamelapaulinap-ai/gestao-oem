@@ -4285,14 +4285,14 @@ function emRedeTxt(e){if(e.tipo===EM_CANC)return '<span class="pill st-bad">canc
   if(e.rede===true)return '<span class="pill st-good">tem rede</span>';
   if(e.rede===false)return '<span class="pill st-bad">sem rede</span>';
   return '<span class="pill st-warn">incerto</span>';}
-function emConc(e){let c=String(e.concessionaria||'').trim();if(c&&!/n[aã]o identificad/i.test(c))return c.toUpperCase();const t=[e.assunto,e.link,e.obs].join(' ');
-  if(/piratininga/i.test(t))return 'CPFL PIRATININGA';if(/santa cruz/i.test(t))return 'CPFL SANTA CRUZ';if(/cpfl|spir/i.test(t))return 'CPFL PAULISTA';if(/elektro|neoenergia/i.test(t))return 'NEOENERGIA ELEKTRO';if(/enel/i.test(t))return 'ENEL SP';if(/\bedp\b/i.test(t))return 'EDP';return 'NÃO IDENTIFICADA';}
+function emConc(e){let c=String(e.concessionaria||'').trim();if(c&&!/n[aã]o identificad/i.test(c)){c=c.toUpperCase();if(/^CPFL/.test(c)&&!/PIRATININGA|SANTA CRUZ/.test(c))return 'CPFL';if(/ELEKTRO|NEOENERGIA/.test(c))return 'NEOENERGIA ELEKTRO';return c;}const t=[e.assunto,e.link,e.obs].join(' ');
+  if(/piratininga/i.test(t))return 'CPFL PIRATININGA';if(/santa cruz/i.test(t))return 'CPFL SANTA CRUZ';if(/cpfl|spir/i.test(t))return 'CPFL';if(/elektro|neoenergia/i.test(t))return 'NEOENERGIA ELEKTRO';if(/enel/i.test(t))return 'ENEL SP';if(/\bedp\b/i.test(t))return 'EDP';return 'NÃO IDENTIFICADA';}
 const emCidK=e=>norm(e.cidade||'').toUpperCase()||'(SEM CIDADE)';
 function emFiltered(){const f=S.emF;const q=norm(f.q||'');
   return emAll().filter(e=>{const k=emRevKey(e);if(!emNoPeriodo(e))return false;if(f.rev==='resp'){if(!emAlerta(e))return false;}else if(f.rev!=='todos'&&k!==f.rev)return false;if(f.caixa!=='todas'&&!(e.caixa||'').includes(f.caixa))return false;if(f.conc&&f.conc!=='todas'&&emConc(e)!==f.conc)return false;if(f.cid&&f.cid!=='todas'&&emCidK(e)!==f.cid)return false;
     if(q&&!norm([e.numero,e.cidade,e.endereco,e.assunto].join(' ')).includes(q))return false;return true;})
    .sort((a,b)=>(b.recebido||'').localeCompare(a.recebido||''));}
-function renderEmails(){emBadge();const box=$('#email-box');if(!box||S.emTab!=='email')return;const ALL=emAll();const all=ALL.filter(emNoPeriodo);const ro=canWrite===false?'disabled':'';
+function renderEmails(){emBadge();const box=$('#email-box');if(!box||S.emTab!=='email')return;const ALL=emAll();const all=ALL.filter(emNoPeriodo);{const f0=S.emF;if(f0.conc&&f0.conc!=='todas'&&!all.some(e=>emConc(e)===f0.conc))f0.conc='todas';if(f0.cid&&f0.cid!=='todas'&&!all.some(e=>emCidK(e)===f0.cid))f0.cid='todas';}const ro=canWrite===false?'disabled':'';
   const cnt=k=>all.filter(e=>emRevKey(e)===k).length;const canc=emCancelados();
   const f=S.emF;const list=emFiltered();
   const segs=[['resp','⚠ Precisa resposta'],['revisar','A revisar'],['com','Com rede'],['sem','Sem rede'],['canc','Cancelamentos'],['todos','Todos']];
@@ -4307,7 +4307,7 @@ function renderEmails(){emBadge();const box=$('#email-box');if(!box||S.emTab!=='
       <td>${acts.replace('</div>',`${e.link?`<a class="btn small" href="${esc(e.link)}" target="_blank" rel="noopener">PDF</a>`:''}</div>`)}</td></tr>`;}).join('');
   box.innerHTML=`<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">Recebimento de e-mail</h3><p class="hint" style="margin:4px 0 0">Notificações lidas dos e-mails (sua caixa, Tobias e O&amp;M). A rede é conferida no mapa: as que têm rede já viram notificação; as sem rede ou incertas ficam aqui para a segunda conferência. Linhas em vermelho = notificação cancelada pela concessionária.</p></div></div>
      ${emPeriodoUI(ALL)}<div class="em-kpis" style="margin-top:10px"><div><b>${fmtN(all.filter(e=>e.tipo!==EM_CANC).length)}</b><span>notificações recebidas · ${esc(emPeriodoTxt())}</span></div><div><b>${fmtN(cnt('com'))}</b><span>com rede</span></div><div><b style="color:var(--critical)">${fmtN(cnt('revisar'))}</b><span>a revisar</span></div><div><b>${fmtN(cnt('sem'))}</b><span>sem rede (confirmado)</span></div><div><b>${fmtN(cnt('canc'))}</b><span>avisos de cancelamento</span></div></div></div>
-   ${emConcCard(all)}${emAlertCard(ALL)}${emMesCard(ALL)}${canWrite===false?'':emLimparHtml()}
+   ${emConcCard(all)}${emAlertCard(all)}${emMesCard(ALL)}${canWrite===false?'':emLimparHtml()}
    <div class="card"><div class="row" style="gap:10px;margin-bottom:10px"><div class="seg" id="em-seg">${segs.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${f.rev===k}">${l} (${fmtN(k==='todos'?all.length:k==='resp'?all.filter(emPendResp).length:cnt(k))})</button>`).join('')}</div>
      <label class="fld" style="min-width:150px"><span>Caixa</span><select id="em-cx">${['todas',...new Set(emCaixas().map(c=>c.nome).concat(ALL.flatMap(e=>(e.caixa||'').split(' / ')).filter(Boolean)))].map(c=>`<option value="${esc(c)}" ${f.caixa===c?'selected':''}>${c==='todas'?'Todas':esc(c)}</option>`).join('')}</select></label>
      <label class="fld" style="min-width:170px"><span>Companhia elétrica</span><select id="em-conc"><option value="todas">Todas</option>${[...new Set(all.map(emConc))].sort().map(c=>`<option value="${esc(c)}" ${f.conc===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
@@ -4345,7 +4345,7 @@ function emPeriodoWire(box){const a=box.querySelector('#em-ano');if(!a)return;a.
   document.addEventListener('click',ev=>{const d=document.querySelector('#em-mdd');if(d&&d.open&&!d.contains(ev.target)){d.open=false;S.emMddOpen=false;}},{once:true,capture:true});}
 function emAlertCard(ALL){const pend=ALL.filter(emPendResp).sort((a,b)=>(a.recebido||'').localeCompare(b.recebido||''));if(!pend.length)return '';const ro=canWrite===false?'disabled':'';
   const fmtRec=v=>v?new Date(v).toLocaleDateString('pt-BR'):'';
-  return `<details class="card em-alertcard" id="em-alcard" ${S.emAlOpen?'open':''}><summary><b>⚠ ${fmtN(pend.length)} e-mail(s) precisam de resposta</b> <span class="hint">· clique para ver</span></summary><div class="row" style="margin-top:10px"><div class="grow">
+  return `<details class="card em-alertcard" id="em-alcard" ${S.emAlOpen?'open':''}><summary><b>⚠ ${fmtN(pend.length)} e-mail(s) precisam de resposta</b> <span class="hint">· ${esc(emPeriodoTxt())} · clique para ver</span></summary><div class="row" style="margin-top:10px"><div class="grow">
    <p class="hint" style="margin:0">Ofícios e notificações de regularização (ocupantes/irregularidade). Responda pelo Outlook e depois clique em "Marcar respondida". Esses e-mails ficam como não lidos no Outlook até serem respondidos.</p></div>
    <button class="btn small" type="button" data-emr="|ver">Ver todas</button></div>
    <ul style="margin:8px 0 0;padding-left:18px">${pend.slice(0,8).map(e=>`<li><b>${esc(e.numero||e.assunto||'')}</b> · ${esc(e.cidade||'')} · recebido ${esc(fmtRec(e.recebido))} · caixa ${esc(e.caixa||'')}${e.prazo?' · prazo '+esc(e.prazo):''} <button class="btn small" type="button" data-emr="${esc(e.id)}|resp" ${ro}>Marcar respondida</button></li>`).join('')}</ul>
