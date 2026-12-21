@@ -1042,6 +1042,12 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .camada button{font-weight:600}
 .ttl[hidden]{display:none!important}
 .navi.sub{padding-left:34px}.navi.sub svg{width:18px;height:18px}
+.rf-tab{font-size:12.5px;border-collapse:collapse;min-width:900px}.rf-tab th,.rf-tab td{padding:4px 6px;text-align:right;white-space:nowrap}.rf-tab td:first-child{text-align:left}
+.rf-tab tr.rf-sec th{text-align:left;color:#fff;font-weight:700;padding:6px 8px}
+.rf-tab tr.rf-sec.rf-g th{background:#1f6b3a}.rf-tab tr.rf-sec.rf-b th{background:#2a5d9f}.rf-tab tr.rf-sec.rf-y th{background:#8a5a00}
+.rf-tab tr.rf-g td{background:color-mix(in srgb,#1f6b3a 9%,var(--surface))}.rf-tab tr.rf-b td{background:color-mix(in srgb,#2a5d9f 9%,var(--surface))}.rf-tab tr.rf-y td{background:color-mix(in srgb,#c88a00 12%,var(--surface))}
+.rf-tab tr.rf-tot td{font-weight:700;border-top:1px solid var(--line-2)}.rf-tab td.rf-neg{color:var(--critical)}
+.rf-in{width:84px;text-align:right;padding:2px 4px;border:1px solid var(--line-2);border-radius:4px;background:var(--surface);font:inherit}
 .mmcard{padding:12px 14px;margin-bottom:14px}.mmhost{margin-top:10px}
 .mapwrap.mm{height:380px;border:1px solid var(--line);border-radius:10px}
 .mapwrap.mm .legend,.mapwrap.mm .sidetog,.mapwrap.mm .camada,.mapwrap.mm .mapsearch,.mapwrap.mm .pickhint{display:none!important}
@@ -1186,6 +1192,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
             <span class="hint" id="rota-msg">Linhas vermelhas no KMZ, ou em pastas com "subterrâneo" no nome, entram como rota subterrânea.</span>
           </div>
         </div>
+        <div class="card" id="rf-card"></div>
         <div class="card"><h3>Histórico de leituras</h3><div class="tablewrap" id="rota-hist"></div></div>
         <div class="card">
           <div class="row" style="margin-bottom:10px"><h3 class="grow" style="margin:0">Metros de cabo por rua</h3>
@@ -2277,6 +2284,57 @@ function buildRespSelect(){const sel=$('#f-resp');const m={};itemsAll().forEach(
   sel.innerHTML='<option value="todos">Todos os responsáveis</option><option value="__sem">Sem responsável</option>'+opts.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('');sel.value=cur;if(sel.value!==cur){sel.value='todos';S.resp='todos';}}
 $('#f-resp').onchange=e=>{S.resp=e.target.value;refresh();};
 
+
+/* ================= dados da rede (metragem mensal do GeoGrid) ================= */
+const RF_CAMPOS=[['propria','Rede própria'],['swap','Rede swap/terceiro'],['standby','Rede stand by']];
+const RF_MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function rfVal(ym,k){const m=(S.rf||{})[ym];const v=m?m[k]:null;return v==null||v===''?null:+v;}
+function rfPrev(ym){const [y,m]=ym.split('-').map(Number);return m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`;}
+const rfTot=ym=>{const v=RF_CAMPOS.map(([k])=>rfVal(ym,k));return v.every(x=>x==null)?null:v.reduce((a,b)=>a+(b||0),0);};
+function rfLinhas(ano){const ms=RF_MES.map((_,i)=>`${ano}-${String(i+1).padStart(2,'0')}`);
+  const dif=(f,ym)=>{const a=f(ym),b=f(rfPrev(ym));return a==null||b==null?null:a-b;};
+  const km=v=>v==null?null:Math.round(v/1000);const get=k=>ym=>rfVal(ym,k);
+  const sec=[];
+  sec.push({t:'Dados rede fibra — em metros',c:'rf-g',rows:[...RF_CAMPOS.map(([k,l])=>({l,k,v:ms.map(get(k))})),{l:'Total — em metros',tot:1,v:ms.map(rfTot)}]});
+  sec.push({t:'Aumento / redução rede fibra — em metros',c:'rf-g',rows:[...RF_CAMPOS.map(([k,l])=>({l,v:ms.map(ym=>dif(get(k),ym)),d:1})),{l:'Total — em metros',tot:1,d:1,v:ms.map(ym=>dif(rfTot,ym))}]});
+  sec.push({t:'Dados rede fibra — em km',c:'rf-b',rows:[...RF_CAMPOS.map(([k,l])=>({l,v:ms.map(ym=>km(rfVal(ym,k)))})),{l:'Total — em km',tot:1,v:ms.map(ym=>km(rfTot(ym)))}]});
+  sec.push({t:'Aumento / redução rede fibra — em km',c:'rf-b',rows:[...RF_CAMPOS.map(([k,l])=>({l,d:1,v:ms.map(ym=>km(dif(get(k),ym)))})),{l:'Rede drop',d:1,v:ms.map(ym=>km(dif(get('drop'),ym)))},
+    {l:'Total — em km',tot:1,d:1,v:ms.map(ym=>{const a=dif(rfTot,ym),b=dif(get('drop'),ym);return a==null&&b==null?null:km((a||0)+(b||0));})}]});
+  sec.push({t:'Dados rede drop — em metros',c:'rf-y',rows:[{l:'Rede drop',k:'drop',v:ms.map(get('drop'))},{l:'Total — em metros',tot:1,v:ms.map(get('drop'))}]});
+  sec.push({t:'Aumento / redução rede drop — em metros',c:'rf-y',rows:[{l:'Rede drop',d:1,v:ms.map(ym=>dif(get('drop'),ym))},{l:'Total — em metros',tot:1,d:1,v:ms.map(ym=>dif(get('drop'),ym))}]});
+  return {ms,sec};}
+const rfFmt=(v,d)=>v==null?'':(d&&v>0?'+':'')+(v<0?'−':'')+Math.abs(v).toLocaleString('pt-BR');
+function renderRedeFibra(){const box=$('#rf-card');if(!box)return;const anos=new Set([String(new Date().getFullYear())]);Object.keys(S.rf||{}).forEach(k=>anos.add(k.slice(0,4)));
+  S.rfAno=S.rfAno||[...anos].sort().pop();const {ms,sec}=rfLinhas(S.rfAno);const ro=canWrite===false;
+  const head=`<tr><th></th>${ms.map((ym,i)=>`<th>${RF_MES[i]}/${ym.slice(2,4)}</th>`).join('')}</tr>`;
+  const body=sec.map(x=>`<tr class="rf-sec ${x.c}"><th colspan="13">${esc(x.t)}</th></tr>`+x.rows.map(r=>`<tr class="${x.c}${r.tot?' rf-tot':''}"><td>${esc(r.l)}</td>${r.v.map((v,i)=>r.k&&!ro?`<td><input class="rf-in" inputmode="numeric" data-ym="${ms[i]}" data-k="${r.k}" value="${v==null?'':v.toLocaleString('pt-BR')}" aria-label="${esc(r.l)} ${RF_MES[i]}"></td>`:`<td class="${r.d&&v<0?'rf-neg':''}">${rfFmt(v,r.d)}</td>`).join('')}</tr>`).join('')).join('');
+  box.innerHTML=`<div class="row" style="margin-bottom:8px"><h3 class="grow" style="margin:0">Dados da rede (GeoGrid) — preenchimento mensal</h3>
+    <label class="fld" style="min-width:110px"><span>Ano</span><select id="rf-ano">${[...anos].sort().map(a=>`<option ${a===S.rfAno?'selected':''}>${a}</option>`).join('')}</select></label>
+    <button class="btn" id="rf-xls">Excel</button></div>
+    <p class="hint" style="margin:0 0 8px">Preencha as linhas brancas com os metros do GeoGrid de cada mês (rede própria, swap/terceiro, stand by e drop). Totais, km e aumento/redução são calculados. Aumento/redução compara com o mês anterior.</p>
+    <details style="margin-bottom:10px"><summary><b>Colar da planilha</b> <span class="hint">· copie no Excel o bloco com os meses (jan/26, fev/26…) e as linhas REDE PRÓPRIA, SWAP, STAND BY e DROP</span></summary>
+      <textarea id="rf-paste" rows="5" style="width:100%;margin-top:8px" placeholder="Cole aqui (Ctrl+V)" ${ro?'disabled':''}></textarea><div class="row"><span class="hint grow" id="rf-pmsg"></span><button class="btn primary" id="rf-pgo" ${ro?'disabled':''}>Gravar o que foi colado</button></div></details>
+    <div class="tablewrap"><table class="rf-tab"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  $('#rf-ano').onchange=e=>{S.rfAno=e.target.value;renderRedeFibra();};
+  box.querySelectorAll('.rf-in').forEach(inp=>inp.onchange=async()=>{if(noEdit())return;const t=inp.value.trim();const v=t===''?null:pnum(t.replace(/\./g,'').replace(',','.'));
+    try{const r=db.doc('config/redefibra');const x=await r.get();const patch={meses:{[inp.dataset.ym]:{[inp.dataset.k]:v}}};if(x.exists)await r.update(patch);else await r.set(patch);}catch(e){handleWriteErr(e);}});
+  $('#rf-xls').onclick=()=>{const aoa=[['',...ms.map((ym,i)=>`${RF_MES[i]}/${ym.slice(2,4)}`)]];sec.forEach(x=>{aoa.push([x.t.toUpperCase()]);x.rows.forEach(r=>aoa.push([r.l,...r.v.map(v=>v==null?'':v)]));aoa.push([]);});
+    const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:42},...ms.map(()=>({wch:11}))];XLSX.utils.book_append_sheet(wb,ws,'Dados rede '+S.rfAno);XLSX.writeFile(wb,`Dados_rede_${S.rfAno}.xlsx`);};
+  const pr=()=>rfParse($('#rf-paste').value);
+  $('#rf-paste').oninput=()=>{const p=pr();$('#rf-pmsg').textContent=p.n?`${p.n} valores em ${Object.keys(p.meses).length} meses (${Object.keys(p.meses).sort().map(mesLabel).join(', ')})`:'Nenhum valor reconhecido ainda.';};
+  $('#rf-pgo').onclick=async()=>{if(noEdit())return;const p=pr();if(!p.n){toast('Nada reconhecido no texto colado');return;}
+    try{const r=db.doc('config/redefibra');const x=await r.get();if(x.exists)await r.update({meses:p.meses});else await r.set({meses:p.meses});toast(`${p.n} valores gravados`);$('#rf-paste').value='';$('#rf-pmsg').textContent='';}catch(e){handleWriteErr(e);}};}
+function rfParse(txt){const out={meses:{},n:0};let cols=null,sec=null;
+  const mm=c=>{const m=String(c).trim().toLowerCase().match(/^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*[\/\-. ]?(\d{2,4})$/);if(!m)return null;let y=+m[2];if(y<100)y+=2000;return `${y}-${String(RF_MES.indexOf(m[1].slice(0,3))+1).padStart(2,'0')}`;};
+  for(const ln of txt.split(/\r?\n/)){const c=ln.split('\t');if(c.length<2)continue;const lab=norm(c[0]);
+    const hs=c.map(mm);if(hs.filter(Boolean).length>=1){cols=hs;}
+    if(/aumento|reducao|redução/.test(lab)){sec='skip';continue;}
+    if(/dados rede/.test(lab)){sec=/km/.test(lab)?'skip':/drop/.test(lab)?'drop':'fibra';continue;}
+    if(!cols||sec==='skip'||!sec)continue;
+    const k=/propria/.test(lab)?'propria':/swap|terceiro/.test(lab)?'swap':/stand/.test(lab)?'standby':/drop/.test(lab)&&sec==='drop'?'drop':null;if(!k||(k!=='drop'&&sec!=='fibra'))continue;
+    c.forEach((v,i)=>{if(!cols[i]||i===0)return;const t=String(v).trim().replace(/\s/g,'');if(!t||t==='-')return;const n=+t.replace(/\./g,'').replace(',','.');if(isNaN(n))return;(out.meses[cols[i]]=out.meses[cols[i]]||{})[k]=n;out.n++;});}
+  return out;}
+
 /* ================= SIGONET (envio das notificações) ================= */
 const SIGO_DESDE='2026-12';
 const sigoElegivel=i=>!!i&&temRede(i)&&(i.mes||'')>=SIGO_DESDE&&!isCanc(i.status);
@@ -2812,7 +2870,7 @@ function showView(v){if(v==='leitor'){v='lista';setTimeout(()=>lerBox(true),0);}
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);mmPlace(v);if(v==='mapa'){map.invalidateSize({pan:false});fitOnce();}renderView();}
 document.querySelectorAll('.navi,.kmzbox').forEach(t=>t.onclick=()=>showView(t.dataset.v));document.querySelectorAll('#hub [data-hub]').forEach(b=>b.onclick=()=>showView(b.dataset.hub));
 consultaInit();$('#btn-ler').onclick=()=>lerBox($('#leitor-box').hidden);$('#rd-close').onclick=()=>lerBox(false);
-function renderView(){if(curView==='lista'){renderTable();renderEmails();}else if(curView==='dash')renderDash();else if(curView==='regular')renderRegList();else if(curView==='rota')renderRotaPage();else if(curView==='retirada')renderRetPage();else if(curView==='rel')renderRel();else if(curView==='fin')renderFin();else if(curView==='comb')renderComb();}
+function renderView(){if(curView==='lista'){renderTable();renderEmails();}else if(curView==='dash')renderDash();else if(curView==='regular')renderRegList();else if(curView==='rota')renderRedeFibra(),renderRotaPage();else if(curView==='retirada')renderRetPage();else if(curView==='rel')renderRel();else if(curView==='fin')renderFin();else if(curView==='comb')renderComb();}
 function refresh(){if(!refresh._c){refresh._c=1;setCamada(S.camada);}if(document.querySelector('.mapwrap.mm')&&curView==='lista'&&!refresh._mf){refresh._mf=1;setTimeout(()=>mmFit(G.mk),50);}renderMarkers();renderSinal();renderSide();renderView();}
 
 /* ================= RECEBIMENTO DE E-MAIL =================
@@ -3023,6 +3081,7 @@ const banner=t=>{const b=$('#banner');b.textContent=t;b.hidden=!t;};
   if(canWrite===false)banner('Você está no modo leitura: pode consultar, mas não alterar status nem enviar arquivos.');
   if(!db){banner('Banco de dados indisponível nesta visualização: o mapa mostra só a rota base.');loadRota(null);loadRuas(null);return;}
   let first=true;
+  db.doc('config/redefibra').onSnapshot(s=>{S.rf=s.exists?(s.data().meses||{}):{};if(curView==='rota')renderRedeFibra();},()=>{});
   db.doc('config/rota').onSnapshot(s=>{S.cfgRota=s.exists?s.data():null;loadRota(S.cfgRota);if(!first&&curView==='rota')renderRotaPage();},()=>loadRota(null));
   setTimeout(()=>{if(!S.rota)loadRota(null);},4000);
   db.doc('config/ruas').onSnapshot(s=>{RZ.cfg=s.exists?s.data():null;loadRuas(RZ.cfg);renderRuasBox();},()=>loadRuas(null));
