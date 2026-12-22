@@ -1319,7 +1319,7 @@ if(window.GOM_TILES){let k0='ruas';try{k0=localStorage.getItem('gom-base')||'rua
   const BaseCtl=L.Control.extend({options:{position:'bottomright'},onAdd(){const d=L.DomUtil.create('label','basectl');d.innerHTML='<span>Mapa</span><select id="base-sel" aria-label="Tipo de mapa">'+Object.entries(BASES).map(([k,b])=>`<option value="${k}">${b.label}</option>`).join('')+'</select>';
     L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.querySelector('select').onchange=e=>setBase(e.target.value);return d;}});
   new BaseCtl().addTo(map);setTimeout(()=>setBase(k0),0);}
-['mun','ruas','aura','sinal','cabos','sub','novos'].forEach((p,i)=>{map.createPane(p).style.zIndex=250+i*20;});
+['mun','ruas','sinal','cabos','sub','novos','aura'].forEach((p,i)=>{map.createPane(p).style.zIndex=250+i*20;});
 map.getPane('ruas').style.pointerEvents='none';
 const rMun=L.canvas({pane:'mun'}),rAura=L.canvas({pane:'aura'}),rSinal=L.canvas({pane:'sinal'}),rCabo=L.canvas({pane:'cabos',tolerance:6}),rSub=L.canvas({pane:'sub',tolerance:6}),rNovo=L.canvas({pane:'novos'});
 const G={mun:L.layerGroup().addTo(map),cabos:L.layerGroup().addTo(map),sub:L.layerGroup().addTo(map),novos:L.layerGroup().addTo(map),reg:L.layerGroup().addTo(map),sinal:L.layerGroup().addTo(map),mk:L.layerGroup().addTo(map),tmp:L.layerGroup().addTo(map)};
@@ -1846,6 +1846,11 @@ async function rrSplit(i){const E=S.edit;const r=S.rr[E.rid];const a=E.ll.slice(
     await rrWrite(nid,newDoc(),{...base,nome:(r.nome||'Rota')+' (parte 2)',coords:flatC(b),metros:lenLL(b),origem:'divisão',criadoEm:new Date().toISOString(),...(myId?{criadoPor:myId}:{})});
     toast('Rota dividida em duas. Ajuste o status de cada parte.');rrStopEdit();}catch(e){handleWriteErr(e);}}
 function updEditInfo(){const el=$('#ed-info');if(el&&S.edit)el.textContent=`${S.edit.ll.length} pontos · ${fmtN(lenLL(S.edit.ll))} m`;}
+/* Leaflet só entrega o clique ao canvas de cima. Se ali não havia nada, procura nas camadas de baixo (cabos, sinal, municípios). */
+map.on('click',e=>{if(S.pick||S.edit||!e.layerPoint)return;const pt=e.layerPoint;
+  for(const r of [rAura,rNovo,rSub,rCabo,rSinal,rMun]){if(!r._map||!r._layers)continue;const ls=Object.values(r._layers);
+    for(let i=ls.length-1;i>=0;i--){const l=ls[i];if(l.options.interactive===false||!l._containsPoint||!l.listens('click'))continue;
+      try{if(l._containsPoint(pt)){l.fire('click',{latlng:e.latlng,layerPoint:pt,containerPoint:e.containerPoint,originalEvent:e.originalEvent},true);return;}}catch(x){}}}});
 map.on('click',e=>{const E=S.edit;if(!E||S.pick)return;const p=[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)];if(E.addAt==='inicio')E.ll.unshift(p);else E.ll.push(p);drawEdit();});
 function renderEditSide(body){const E=S.edit;const ro=canWrite===false?'disabled':'';
   $('#count').textContent=E.rid?'Editando rota de regularização':'Nova rota de regularização';
@@ -1878,31 +1883,33 @@ const RR_MES={JANEIRO:1,FEVEREIRO:2,'MARÇO':3,MARCO:3,ABRIL:4,MAIO:5,JUNHO:6,JU
 function rrPastaInfo(p){const u=String(p||'').toUpperCase();if(/PROIBI/.test(u))return {status:'PROIBIÇÃO',z:1};if(/REPROV/.test(u))return {status:'REPROVADO'};if(/APROV|REGULARIZ/.test(u))return {status:'VISTORIADO 100%'};if(/PENDENT/.test(u))return {status:'AGUARDANDO PROTOCOLO'};
   for(const [n,m] of Object.entries(RR_MES))if(new RegExp('\\b'+n+'\\b').test(u)){const ym=/(20\d\d)/.exec(u);const hj=new Date();let y=ym?+ym[1]:hj.getFullYear();if(!ym&&m>hj.getMonth()+1)y--;return {status:'ANÁLISE',mes:`${y}-${String(m).padStart(2,'0')}`};}
   return {status:'ANÁLISE'};}
-function rrParseKml(txt){const x=new DOMParser().parseFromString(txt,'text/xml');const out=[];let n=0;
+function rrParseKml(txt,pre='k'){const x=new DOMParser().parseFromString(txt,'text/xml');const out=[];let n=0;
   const nm=el=>{const c=[...el.children].find(k=>k.localName==='name');return c?c.textContent.trim():'';};
   x.querySelectorAll('Placemark').forEach(pm=>{let f=pm.parentElement,pasta='';while(f&&!pasta){if(f.localName==='Folder')pasta=nm(f);f=f.parentElement;}
-    const nome=nm(pm);const obs=kmlTexto(pm);const inf=rrPastaInfo(pasta);const u=(nome+'\n'+obs).toUpperCase();
+    const nome=nm(pm);const obs=kmlTexto(pm);let inf=rrPastaInfo(pasta);if(inf.status==='ANÁLISE'&&!inf.mes){const i2=rrPastaInfo(nome);if(i2.status!=='ANÁLISE')inf=i2;}const u=(nome+'\n'+obs).toUpperCase();
     const atp=[...new Set([...u.matchAll(/\b(\d{4})[-_](\d{2}(?:\d{2})?)\b/g)].map(m=>m[1]+'_'+m[2]))];const prot=[...new Set([...u.matchAll(/\b\d{9,10}\b/g)].map(m=>m[0]))];const ano=(/-\s*(20\d\d)\s*-/.exec(u)||[])[1]||'';
     const geoms=[...pm.querySelectorAll('LineString'),...pm.querySelectorAll('Polygon')];
     geoms.forEach(g=>{const isP=g.localName==='Polygon';const ce=g.querySelector('coordinates');if(!ce)return;
       let pts=ce.textContent.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(a=>a.length>=2&&isFinite(a[0])&&isFinite(a[1])).map(a=>[a[1],a[0]]);if(pts.length<2)return;
       pts=dp(pts,1);let m=0;if(!isP)for(let i=1;i<pts.length;i++)m+=hav(pts[i-1],pts[i]);
-      n++;out.push({id:'k'+String(n).padStart(4,'0'),nome,pasta,status:inf.status,tipo:isP?(inf.z?'z':'p'):'l',ano,mes:inf.mes||'',atp,protocolos:prot,obs,metros:Math.round(m),motivo:'',coords:pts.flatMap(p=>[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6])});});});
+      n++;out.push({id:pre+String(n).padStart(4,'0'),nome,pasta,status:inf.status,tipo:isP?(inf.z?'z':'p'):'l',ano,mes:inf.mes||'',atp,protocolos:prot,obs,metros:Math.round(m),motivo:'',coords:pts.flatMap(p=>[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6])});});});
   return out;}
-function rrImpHtml(){const P=S.rrImp;const tot=Object.keys(S.rr||{}).filter(k=>/^k/.test(k)).length;
+function rrImpHtml(){const P=S.rrImp;const cnt=p=>Object.keys(S.rr||{}).filter(k=>k[0]===p).length;const tot=cnt(P&&P.pre==='y'?'y':'k'),totY=cnt('y');
   let res='';if(P){const by={};P.rotas.forEach(r=>{const k=r.pasta+' → '+r.status;by[k]=(by[k]||0)+1;});const km=P.rotas.reduce((s,r)=>s+(r.metros||0),0)/1000;
     res=`<div class="callout" style="margin-top:10px"><b>${esc(P.nome)}</b>: ${fmtN(P.rotas.length)} rota(s) · ${km.toLocaleString('pt-BR',{maximumFractionDigits:1})} km<div class="hint" style="margin-top:4px">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)}: ${fmtN(v)}`).join(' · ')}</div>
       <div class="row" style="margin-top:8px"><button class="btn primary" id="rri-go">${P.ok?(tot?'Confirmar: trocar as '+fmtN(tot)+' rotas atuais por estas '+fmtN(P.rotas.length):'Confirmar: gravar as '+fmtN(P.rotas.length)+' rotas'):'Atualizar o mapa com este arquivo'}</button><button class="btn" id="rri-cancel">Cancelar</button></div>
-      <p class="hint" style="margin:6px 0 0">As rotas importadas do arquivo anterior são trocadas por estas. Postes, data do protocolo, cidade e arquivos que vocês preencheram continuam (a rota é reconhecida pelo nome e traçado). Rotas desenhadas ou divididas à mão no painel também continuam.</p></div>`;}
-  return `<div class="rri"><div class="row" style="gap:8px;align-items:center"><label class="btn primary"><input type="file" id="rri-file" accept=".kmz,.kml" hidden>Importar KMZ das rotas (mensal)</label><span class="hint grow">Use o arquivo ROTAS REGULARIZADAS (.kmz ou .kml). As pastas viram status: aprovados, reprovados, análise, pendentes, rotas do mês e mancha de proibição. Hoje: ${fmtN(tot)} rota(s) importada(s).</span></div><p class="hint" id="rri-msg" style="margin:6px 0 0"></p>${res}</div>`;}
+      <p class="hint" style="margin:6px 0 0">${P.pre==='y'?'Vale só para o mapa geral: as rotas do KMZ mensal não mudam. ':''}As rotas importadas do arquivo anterior ${P.pre==='y'?'do mapa geral ':''}são trocadas por estas. Postes, data do protocolo, cidade e arquivos que vocês preencheram continuam (a rota é reconhecida pelo nome e traçado). Rotas desenhadas ou divididas à mão no painel também continuam.</p></div>`;}
+  return `<div class="rri"><div class="row" style="gap:8px;align-items:center"><label class="btn primary"><input type="file" id="rri-file" accept=".kmz,.kml" hidden>Importar KMZ das rotas (mensal)</label><span class="hint grow">Use o arquivo ROTAS REGULARIZADAS (.kmz ou .kml). As pastas viram status: aprovados, reprovados, análise, pendentes, rotas do mês e mancha de proibição. Hoje: ${fmtN(cnt('k'))} rota(s) importada(s).</span></div>
+    <div class="row" style="gap:8px;align-items:center;margin-top:8px"><label class="btn"><input type="file" id="rri-file2" accept=".kmz,.kml" hidden>Importar mapa geral (Google My Maps)</label><span class="hint grow">No My Maps: menu ⋮ → Exportar para KML/KMZ → baixe o KMZ e importe aqui. Soma às rotas do arquivo mensal. Hoje: ${fmtN(totY)} rota(s) do mapa geral.</span></div><p class="hint" id="rri-msg" style="margin:6px 0 0"></p>${res}</div>`;}
 function rrImpWire(){const fi=$('#rri-file');if(!fi)return;
-  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const msg=$('#rri-msg');msg.textContent='Lendo '+f.name+'…';try{const txt=await readKml(f);const rotas=rrParseKml(txt);if(!rotas.length){msg.textContent='Não encontrei rotas (linhas ou polígonos) neste arquivo.';return;}S.rrImp={nome:f.name,rotas,ok:false};msg.textContent='';renderRRList();}catch(e){console.error(e);msg.textContent='Não consegui ler o arquivo: '+(e.message||e);}};
+  const ler=(inp,pre)=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const msg=$('#rri-msg');msg.textContent='Lendo '+f.name+'…';try{const txt=await readKml(f);const rotas=rrParseKml(txt,pre==='y'?'y':'k');if(!rotas.length){msg.textContent='Não encontrei rotas (linhas ou polígonos) neste arquivo.';return;}S.rrImp={nome:f.name,rotas,ok:false,pre};msg.textContent='';renderRRList();}catch(e){console.error(e);msg.textContent='Não consegui ler o arquivo: '+(e.message||e);}};
+  ler(fi,'g');const f2=$('#rri-file2');if(f2)ler(f2,'y');
   const c=$('#rri-cancel');if(c)c.onclick=()=>{S.rrImp=null;renderRRList();};
   const g=$('#rri-go');if(g)g.onclick=async()=>{if(noEdit())return;const P=S.rrImp;if(!P.ok){P.ok=true;renderRRList();return;}g.disabled=true;const msg=$('#rri-msg');
-    try{const kk=r=>norm(r.nome||'')+'|'+(r.coords||[]).slice(0,2).map(v=>(+v).toFixed(5)).join(',');const keep={};Object.values(S.rr||{}).filter(r=>/^g\d+$/.test(r._doc||'')).forEach(r=>{const o={};['postes','anexos','cidade','protData'].forEach(f=>{if(r[f]!=null&&r[f]!==''&&!(Array.isArray(r[f])&&!r[f].length))o[f]=r[f];});if(Object.keys(o).length)keep[kk(r)]=o;});
+    try{const kk=r=>norm(r.nome||'')+'|'+(r.coords||[]).slice(0,2).map(v=>(+v).toFixed(5)).join(',');const pre=P.pre||'g';const reD=new RegExp('^'+pre+'\\d+$');const keep={};Object.values(S.rr||{}).filter(r=>reD.test(r._doc||'')).forEach(r=>{const o={};['postes','anexos','cidade','protData'].forEach(f=>{if(r[f]!=null&&r[f]!==''&&!(Array.isArray(r[f])&&!r[f].length))o[f]=r[f];});if(Object.keys(o).length)keep[kk(r)]=o;});
       P.rotas.forEach(r=>{const o=keep[kk(r)];if(o)Object.assign(r,o);});
-      const old=[...new Set(Object.values(S.rr||{}).map(r=>r._doc).filter(d=>/^g\d+$/.test(d||'')))];const CH=200;const docs=[];for(let i=0;i<P.rotas.length;i+=CH)docs.push(P.rotas.slice(i,i+CH));
-      for(let i=0;i<docs.length;i++){msg.textContent=`Gravando ${i+1} de ${docs.length}…`;const o={};docs[i].forEach(r=>{const {id,...b}=r;o[id]=b;});await db.doc('rotasreg/g'+String(i).padStart(2,'0')).set({rotas:o,fonte:P.nome,em:new Date().toISOString(),...(myId?{por:myId}:{})});}
+      const old=[...new Set(Object.values(S.rr||{}).map(r=>r._doc).filter(d=>reD.test(d||'')))];const CH=200;const docs=[];for(let i=0;i<P.rotas.length;i+=CH)docs.push(P.rotas.slice(i,i+CH));
+      for(let i=0;i<docs.length;i++){msg.textContent=`Gravando ${i+1} de ${docs.length}…`;const o={};docs[i].forEach(r=>{const {id,...b}=r;o[id]=b;});await db.doc('rotasreg/'+pre+String(i).padStart(2,'0')).set({rotas:o,fonte:P.nome,em:new Date().toISOString(),...(myId?{por:myId}:{})});}
       for(const d of old){const i=+d.slice(1);if(i>=docs.length)await db.doc('rotasreg/'+d).delete();}
       toast(`Rotas atualizadas: ${fmtN(P.rotas.length)} do arquivo ${P.nome}`);S.rrImp=null;msg.textContent='';renderRRList();}catch(e){console.error(e);handleWriteErr(e);g.disabled=false;}};}
 
@@ -2252,7 +2259,7 @@ function searchAll(q){const out=[];const nq=norm(q);if(nq.length<2)return out;
   const its=itemsAll().filter(i=>(i.numero&&norm(i.numero).includes(nq))||(i.endereco&&norm(i.endereco).includes(nq))).slice(0,8);
   its.forEach(i=>out.push({g:'Notificação',t:(i.numero||'s/nº')+' · '+tipoOf(i.tipo).label,s:cityName(i.cidade)+' · '+fmtData(i.data),go:()=>openItem(i.id,true)}));
   if(S.rota){let n=0;S.rota.s.forEach((s,i)=>{if(n<6&&norm(s[0]).includes(nq)){n++;out.push({g:'Cabo',t:s[0],s:(s[1]||'')+' · '+fmtN(s[3])+' m',go:()=>{const ll=rotaGeo[i];map.fitBounds(L.latLngBounds(ll).pad(.3),{maxZoom:18});setTimeout(()=>openCabo(i,ll[Math.floor(ll.length/2)]),500);}});}});}
-  let n=0;for(const [id,r] of Object.entries(S.rr||{})){if(n>=6)break;if(norm((r.nome||'')+' '+(r.protocolos||[]).join(' ')).includes(nq)){n++;out.push({g:'Rota regularização',t:r.nome||'Rota',s:rrSt(r.status).label+' · '+fmtN(r.metros||0)+' m',go:()=>{const ll=rrCoords(r);map.fitBounds(L.latLngBounds(ll).pad(.4),{maxZoom:18});setTimeout(()=>rrPopup(id,ll[Math.floor(ll.length/2)]),500);}});}}
+  let n=0;for(const [id,r] of Object.entries(S.rr||{})){if(n>=6)break;if(norm((r.nome||'')+' '+(r.protocolos||[]).join(' ')+' '+(r.obs||'')).includes(nq)){n++;out.push({g:'Rota regularização',t:r.nome||'Rota',s:rrSt(r.status).label+' · '+fmtN(r.metros||0)+' m',go:()=>{const ll=rrCoords(r);map.fitBounds(L.latLngBounds(ll).pad(.4),{maxZoom:18});setTimeout(()=>rrPopup(id,ll[Math.floor(ll.length/2)]),500);}});}}
   return out.slice(0,24);}
 function pinPopup(c,label,extra){const nc=nearestCabo(c[0],c[1]);const dtxt=nc?(nc.d<1000?`${fmtN(nc.d)} m`:fmtKm(nc.d)):'mais de 6 km';
   const el=document.createElement('div');el.innerHTML=`<div class="pop"><div class="k">${esc(label)}</div><h3 class="mono" style="font-size:15px">${c[0].toFixed(6)}, ${c[1].toFixed(6)}</h3>${extra||''}
