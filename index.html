@@ -1053,25 +1053,46 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .ri-in{padding:2px 4px;border:1px solid var(--line-2);border-radius:4px;background:var(--surface);font:inherit;text-align:right}
 #rg-info,#rg-conf,#rg-est{display:grid;gap:14px;min-width:0}#rg-info>*,#rg-conf>*,#rg-est>*{min-width:0;max-width:100%}#rg-est[hidden]{display:none}.es-board{max-width:100%}#rg-info .tablewrap,#rg-conf .tablewrap{overflow:auto;max-width:100%}
 .mmcard[hidden]{display:none!important}
-.es-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(165px,1fr);gap:10px;overflow-x:auto;padding:12px 2px 6px;align-items:start}
-.es-col{background:color-mix(in srgb,var(--accent,#1f6b3a) 6%,var(--surface));border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:8px;min-height:120px;align-content:start}
-.es-ch{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px}.es-ch .hint{width:100%;font-size:11.5px}
-.es-n{background:var(--accent,#1f6b3a);color:#fff;border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:700}
-.es-card{display:grid;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line-2);border-left:4px solid var(--accent,#1f6b3a);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;font-size:12.5px}
-.es-card span{color:var(--muted)}.es-card .es-al{font-size:11.5px}
-.es-card.es-bad{border-left-color:var(--critical)}.es-card.es-bad .es-al{color:var(--critical);font-weight:700}.es-card.es-warn{border-left-color:#c88a00}.es-card.es-warn .es-al{color:#8a5a00;font-weight:600}
-.es-vazio{margin:4px 0;text-align:center}
+.es-top{background:linear-gradient(125deg,#0b1a13 0%,#12291c 60%,#183a26 100%);color:#e9f2ea;border-radius:16px;padding:20px 22px 14px;display:grid;gap:16px;box-shadow:0 10px 28px -14px rgba(0,0,0,.55)}
+.es-kick{font-size:11.5px;letter-spacing:.22em;color:#c4e04a;font-weight:600}.es-kick.dk{color:#4f7a12}
+.es-h{margin:2px 0 0;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.01em}.es-h span{color:#c4e04a}
+.es-fld>span{color:#b9c9bd!important}.es-fld input,.es-fld select{background:#0f2219;color:#fff;border:1px solid #2f4a39;border-radius:8px;padding:7px 9px;min-width:150px}
+.es-top .btn.es-ghost{background:transparent;color:#e9f2ea;border:1px solid #3f5f4a}.btn.es-cta{background:linear-gradient(135deg,#c9e265,#86cc49);color:#0b1a13;border:0;font-weight:700}
+.es-pipe{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.es-st{position:relative;display:grid;justify-items:start;gap:2px;text-align:left;border:0;cursor:pointer;font:inherit;color:#0b1a13;padding:12px 16px 12px 22px;background:linear-gradient(150deg,#d4ea72,#8fd04c);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);transition:filter .15s,transform .15s}
+.es-st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:10px 0 0 10px;padding-left:14px}
+.es-st:hover{filter:brightness(1.06)}.es-st.on{background:linear-gradient(150deg,#ffffff,#e3f3b6);transform:translateY(-2px)}
+.es-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0b1a13;color:#c4e04a;font-size:12px;font-weight:800}.es-num.sm{width:20px;height:20px;font-size:11px}
+.es-sn{font-size:12px;font-weight:700;line-height:1.15;min-height:28px}.es-cnt{font-size:26px;line-height:1;font-weight:800}.es-sa{font-size:10.5px;font-weight:600;opacity:.85}
+.es-foot{display:flex;justify-content:space-between;font-size:12.5px;color:#b9c9bd}.es-lnk{background:none;border:0;color:#c4e04a;cursor:pointer;font:inherit;font-weight:600}
+.es-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;padding:4px 2px 8px;align-items:start;max-width:100%}
+.es-col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;min-height:140px;align-content:start}
+.es-ch{display:flex;gap:8px;align-items:center;background:none;border:0;padding:2px 0 6px;border-bottom:2px solid #8fd04c;cursor:pointer;font:inherit;font-size:13px;color:var(--fg);text-align:left}
+.es-n{background:#0b1a13;color:#c4e04a;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:auto}
+.es-card{display:grid;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line-2);border-left:5px solid #8fd04c;border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;font-size:12.5px;color:var(--fg);box-shadow:0 2px 6px -4px rgba(0,0,0,.3)}
+.es-card:hover{border-color:#8fd04c}.es-sub{color:var(--fg-3)}.es-tags{display:flex;flex-wrap:wrap;gap:4px}.es-tag{background:color-mix(in srgb,#8fd04c 18%,var(--surface));border-radius:6px;padding:1px 6px;font-size:11px}.es-tag.es-tw{background:#fdecc8;color:#6b4500}
+.es-al{font-size:11.5px;color:var(--fg-2)}.es-card.es-bad{border-left-color:var(--critical)}.es-card.es-bad .es-al{color:var(--critical);font-weight:700}.es-card.es-warn{border-left-color:#d89a00}.es-card.es-warn .es-al{color:#8a5a00;font-weight:700}
+.es-vazio{margin:6px 0;text-align:center;color:var(--fg-3)}
+.es-panel h3 .es-n{margin-left:6px;vertical-align:middle}.es-tab tr.click{cursor:pointer}.es-tbad{color:var(--critical);font-weight:700}.es-twarn{color:#8a5a00;font-weight:700}
 .es-rot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}.es-rot h4{margin:0 0 6px}
 .es-ck{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13.5px}
-.es-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1500}
-.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--surface);z-index:1501;padding:18px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.25);display:grid;gap:12px;align-content:start}
-.es-steps{display:flex;gap:4px}.es-steps span{flex:1;text-align:center;font-size:11px;font-weight:700;padding:3px 0;border-radius:4px;background:var(--line);color:var(--muted)}
-.es-steps span.f{background:color-mix(in srgb,var(--accent,#1f6b3a) 35%,var(--surface));color:var(--ink)}.es-steps span.a{background:var(--accent,#1f6b3a);color:#fff}
-.es-et{background:color-mix(in srgb,var(--accent,#1f6b3a) 8%,var(--surface));border-radius:8px;padding:10px 12px}.es-et p{margin:4px 0 0}
+.es-ov{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:1500;backdrop-filter:blur(1px)}
+.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);z-index:1501;padding:20px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);display:grid;gap:12px;align-content:start;border-left:5px solid #8fd04c}
+.es-steps{display:flex;gap:3px}.es-steps span{flex:1;text-align:center;font-size:11px;font-weight:700;padding:4px 0;border-radius:4px;background:var(--line);color:var(--fg-3)}
+.es-steps span.f{background:#cfe89a;color:#0b1a13}.es-steps span.a{background:#0b1a13;color:#c4e04a}
+.es-et{background:linear-gradient(135deg,#0b1a13,#183a26);color:#e9f2ea;border-radius:10px;padding:12px 14px}.es-et b{color:#fff}.es-et p{margin:4px 0 0;font-size:13px}.es-et-al{color:#c4e04a!important;font-weight:600}
+.es-drop{display:grid;gap:4px;place-items:center;text-align:center;border:2px dashed #8fd04c;border-radius:12px;padding:18px;cursor:pointer;background:color-mix(in srgb,#8fd04c 8%,var(--surface))}.es-drop span{font-size:12.5px;color:var(--fg-3)}
+.es-map{height:240px;border-radius:10px;border:1px solid var(--line)}.es-leg{font-size:11.5px;margin-top:-6px}
+.es-ok{background:#e4f5e8;color:#11502a;border-radius:10px;padding:10px 12px;font-size:13px}
+.es-warnbox{background:#fff4dc;color:#5a3b00;border:1px solid #f0d08a;border-radius:10px;padding:10px 12px;font-size:13px}.es-warnbox ul{margin:6px 0 0;padding-left:18px}
 .es-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es-g .span2{grid-column:span 2}.es-g input,.es-g select,.es-g textarea{width:100%}
-.es-par{font-size:13px;border:1px dashed var(--line-2);border-radius:8px;padding:8px 10px}.es-par ul{margin:6px 0 0;padding-left:18px}
-.es-cks{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.es-res{display:flex;flex-wrap:wrap;gap:8px}.es-act{border-top:1px solid var(--line);padding-top:10px}
-@media (max-width:860px){.es-rot{grid-template-columns:1fr}.es-g{grid-template-columns:1fr}.es-g .span2{grid-column:auto}}
+.es-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.es-engs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.es-eng{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line-2);border-radius:10px;padding:9px 10px;cursor:pointer}.es-eng:has(input:checked){border-color:#5d9e1c;background:color-mix(in srgb,#8fd04c 14%,var(--surface))}
+.es-eng span{display:grid}.es-eng small{color:var(--fg-3);font-size:11.5px}
+.es-cks{border:1px solid var(--line);border-radius:10px;padding:6px 12px}.es-res{display:grid;gap:8px}.es-act{border-top:1px solid var(--line);padding-top:12px;gap:8px}
+.es-hist{margin:6px 0 0;padding-left:0;list-style:none;font-size:12.5px;display:grid;gap:4px}.es-hist span{color:var(--fg-3);margin-right:6px}
+@media (max-width:1100px){.es-pipe{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.es-st,.es-st:first-child{clip-path:none;border-radius:10px;padding:10px 12px}}
+@media (max-width:860px){.es-rot,.es-g,.es-engs{grid-template-columns:1fr}.es-g .span2{grid-column:auto}}
 .ri-pp{border-top:1px solid var(--line);padding:8px 0}
 @media (max-width:860px){.ri-ks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mmcard{padding:10px 14px;margin-bottom:14px;position:sticky;top:0;z-index:650;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.mmhost{margin-top:8px}
@@ -1183,7 +1204,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
     <!-- REGULARIZAÇÃO -->
     <section id="v-regular" class="view" hidden>
       <div class="page">
-        <div class="row" style="align-items:flex-start"><div class="grow"><h2>Regularização de redes</h2><p class="lede">Cada solicitação segue a esteira: verificação → preparação → ART → protocolo → acompanhamento → resposta → vistoria → GeoGrid.</p></div><button class="btn" id="btn-xls-reg">Baixar Excel</button><button class="btn" id="btn-imp-reg">Importar planilha</button></div>
+        <div class="row" style="align-items:flex-start"><div class="grow"><h2>Regularização de redes</h2><p class="lede">Da verificação do KMZ até a vistoria: clique numa etapa para ver tudo o que está nela.</p></div><button class="btn" id="btn-xls-reg">Baixar Excel</button><button class="btn" id="btn-imp-reg">Importar planilha</button></div>
         <div class="seg" id="rg-tabs" role="group" aria-label="Seções da regularização" style="margin-bottom:14px"><button type="button" data-rg="est" aria-pressed="true">Esteira</button><button type="button" data-rg="proj" aria-pressed="false">Projetos e rotas</button><button type="button" data-rg="info" aria-pressed="false">Companhias e fatura</button><button type="button" data-rg="conf" aria-pressed="false">Lista × mapa</button></div>
         <div id="rg-est"></div><div id="rg-info" hidden></div><div id="rg-conf" hidden></div>
         <div class="card mmcard"><div class="row"><button class="mm-dot" type="button" aria-expanded="true" title="Recolher / mostrar o mapa"><span></span></button><h3 class="grow" style="margin:0">Mapa das regularizações</h3><button class="btn small mm-open" type="button">Abrir mapa completo</button></div><div id="mm-reg" class="mmhost"></div></div>
@@ -2518,97 +2539,175 @@ document.querySelectorAll('#rg-tabs [data-rg]').forEach(b=>b.onclick=()=>{S.rgTa
 
 /* ================= ESTEIRA DE REGULARIZAÇÃO (solicitações) ================= */
 const ES_ETAPAS=[
- {n:1,t:'Verificação inicial',d:'Antes de enviar a rota, verifique se ela já não está em projetos existentes (lista e mapa).',ck:['Rota conferida: não está em projeto existente']},
- {n:2,t:'Preparação',d:'Envie os arquivos das rotas e aguarde a documentação para elaborar a ART.',prazo:12,pt:'7 a 12 dias',ck:['Arquivos das rotas enviados','Relação de endereços recebida']},
- {n:3,t:'Abertura da ART',d:'Com a relação de endereços em mãos, gere a ART (leva minutos).',prazo:1,pt:'no mesmo dia',ck:['ART gerada']},
- {n:4,t:'Pagamento da ART',d:'Envie ao financeiro (pagamento em 1 a 2 dias úteis). Depois do pagamento, colha a assinatura do responsável (2 a 5 dias).',prazo:7,pt:'até 7 dias',ck:['Enviada ao financeiro','ART paga','Assinatura do responsável colhida']},
- {n:5,t:'Protocolar',d:'Insira o projeto no site da companhia elétrica e anote o nº do protocolo.',prazo:1,pt:'1 dia',ck:['Projeto protocolado no site da companhia']},
- {n:6,t:'Acompanhar',d:'Entre no site da companhia no mínimo 3 vezes por semana. Análise comercial → análise técnica → viabilidade.',ck:['Análise comercial','Análise técnica','Viabilidade']},
- {n:7,t:'Resposta da companhia',d:'Aprovado: segue para vistoria. Reprovado: reapresentar (só não reapresenta se for por excesso de ocupação).'},
- {n:8,t:'Vistoria',d:'Solicite a vistoria. O prazo da companhia é de 15 a 20 dias.',prazo:20,pt:'15 a 20 dias',ck:['Vistoria solicitada','Vistoria realizada']},
- {n:9,t:'GeoGrid',d:'Documente o cabo no GeoGrid e inclua o código da aprovação (nº do protocolo).',ck:['Cabo documentado no GeoGrid com o nº do protocolo']},
- {n:10,t:'Concluído',d:'Lançamento sem crise.'}];
+ {n:1,t:'Verificação inicial',c:'Verificação',d:'Carregue o KMZ da rota. O sistema confere no mapa se ela já foi protocolada (e em que etapa está). Se for nova, envie ao engenheiro.'},
+ {n:2,t:'Preparação',c:'Preparação',d:'KMZ enviado ao engenheiro. Aguardando a relação de endereços / dados para a ART.',prazo:12,pt:'7 a 12 dias',ck:['Relação de endereços / dados recebidos do engenheiro']},
+ {n:3,t:'Abertura da ART',c:'ART',d:'Com os dados do engenheiro, abra a ART (leva minutos).',prazo:1,pt:'mesmo dia',ck:['ART aberta']},
+ {n:4,t:'Pagamento da ART',c:'Pagamento',d:'Envie ao financeiro. Pagamento em 1 a 2 dias úteis.',prazo:3,pt:'1 a 2 dias úteis',ck:['Enviada ao financeiro','ART paga']},
+ {n:5,t:'Assinatura e protocolo',c:'Assinar e protocolar',d:'Colha a assinatura da TRT/ART (2 a 5 dias) e protocole no site da companhia elétrica (1 dia). Anote o nº do protocolo.',prazo:6,pt:'até 6 dias',ck:['TRT/ART assinada pelo responsável','Protocolado no site da companhia']},
+ {n:6,t:'Acompanhar',c:'Acompanhar',d:'Entre no site da companhia no mínimo 3 vezes por semana. Análise comercial → análise técnica → viabilidade.',ck:['Análise comercial','Análise técnica','Viabilidade']},
+ {n:7,t:'Resposta da companhia',c:'Resposta',d:'Aprovado: segue para o GeoGrid. Reprovado com ajuste: ajustar e protocolar de novo. Reprovado sem ajuste (excesso de ocupação): encerra.'},
+ {n:8,t:'GeoGrid',c:'GeoGrid',d:'Documente o cabo no GeoGrid e inclua o código da aprovação (nº do protocolo). Depois, solicite a vistoria.',prazo:3,pt:'até 3 dias',ck:['Cabo documentado no GeoGrid com o nº do protocolo']},
+ {n:9,t:'Vistoria',c:'Vistoria',d:'Solicite a vistoria. O prazo da companhia é de 15 a 20 dias.',prazo:20,pt:'15 a 20 dias',ck:['Vistoria solicitada','Vistoria realizada']},
+ {n:10,t:'Concluído',c:'Concluído',d:'Lançamento sem crise.'}];
 const ES_ROTINA=[['1ª semana',['Preparar rotas para envio (seguir a esteira)','Preencher a planilha BI com metragem etc.','Incluir as rotas do mês atual no KMZ online']],
  ['2ª e 3ª semanas',['Relação de endereços recebida? Seguir com elaboração e pagamento da ART','Protocolar na companhia elétrica','Preencher a planilha BI com os dados atualizados','Atualizar o KMZ online','Checar se ainda temos KM disponível']]];
-S.es={};S.esRot={};S.esSel=null;S.esQ='';
-const esDigitando=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest('#rg-est')&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&!/checkbox|radio|button/.test(a.type))));};
+const ES_ENG0={caf:{nome:'CAF (MC4)',email:''},walt:{nome:'Empresa do Waltiney',email:''}};
+S.es={};S.esRot={};S.esSel=null;S.esQ='';S.esStage=null;S.esPer={p:'tudo',de:'',ate:''};S.esNova=null;
+const esDigitando=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest('#rg-est')&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&!/checkbox|radio|button|file/.test(a.type))));};
 const esHoje=()=>new Date().toISOString().slice(0,10);
-const esDias=d=>d?Math.floor((Date.now()-new Date(d+'T12:00:00').getTime())/864e5):0;
+const esDias=d=>d?Math.max(0,Math.floor((Date.now()-new Date(String(d).slice(0,10)+'T12:00:00').getTime())/864e5)):0;
 const esEt=n=>ES_ETAPAS.find(e=>e.n===n)||ES_ETAPAS[0];
+const esEngs=()=>{const o={...ES_ENG0};for(const [k,v] of Object.entries((S.ri&&S.ri.engenheiros)||{}))if(v)o[k]={...(o[k]||{}),...v};return o;};
 function esAlerta(s){const e=esEt(s.etapa);const d=esDias(s.etapaDesde);
   if(s.etapa===6){const u=esDias(s.ultAcomp||s.etapaDesde);return u>=3?{c:'bad',t:`sem acompanhamento há ${u} dias`}:{c:'ok',t:`acompanhado há ${u} dia${u===1?'':'s'}`};}
-  if(e.prazo&&d>e.prazo)return {c:'bad',t:`atrasada ${d-e.prazo} dia${d-e.prazo===1?'':'s'} (prazo ${e.pt})`};
-  if(e.prazo&&d>=e.prazo-1)return {c:'warn',t:`${d} dia${d===1?'':'s'} na etapa · prazo ${e.pt}`};
+  if(e.prazo&&d>e.prazo)return {c:'bad',t:`atrasada ${d-e.prazo} dia${d-e.prazo===1?'':'s'}`};
+  if(e.prazo&&d>=e.prazo-1)return {c:'warn',t:`${d} dia${d===1?'':'s'} · vence já`};
   return {c:'',t:`${d} dia${d===1?'':'s'} na etapa`};}
 async function esSave(id,patch){if(noEdit())return false;try{const r=db.doc('regsolic/'+id);const x=await r.get();if(x.exists)await r.update({...patch,...stamp()});else await r.set({...patch,...stamp()});return true;}catch(e){handleWriteErr(e);return false;}}
-/* projetos e rotas existentes parecidos (etapa 1) */
-function esParecidos(txt){const t=norm(txt||'');if(t.length<3)return [];const ws=t.split(' ').filter(w=>w.length>=3);const nums=riNums(txt);const out=[];
-  for(const [id,r] of Object.entries(S.reg||{})){const h=norm((r.nome||'')+' '+(r.cidade||'')+' '+(r.nota||''));if(nums.some(n=>h.includes(n))||(ws.length&&ws.every(w=>h.includes(w))))out.push({tipo:'Projeto',nome:r.nome,cid:r.cidade,st:regSt(projStatus(r)).label,prot:r.nota||''});}
-  for(const [id,r] of Object.entries(S.rr||{})){const h=norm((r.nome||'')+' '+(r.protocolos||[]).join(' ')+' '+(r.obs||''));if(nums.some(n=>h.includes(n))||(ws.length&&ws.every(w=>h.includes(w))))out.push({tipo:'Rota no mapa',nome:r.nome,cid:rrCidade(id,r)||'',st:rrSt(r.status).label,prot:(r.protocolos||[]).join(' / ')});}
-  return out.slice(0,12);}
-/* quando a solicitação é protocolada, ela entra na lista de projetos (e conta na fatura) */
 async function esSyncProj(s,status){if(!s.protocolo)return;const pid=s.projId||('s'+s.id);const mes=(s.dataProtocolo||esHoje()).slice(0,7);
-  const body={nome:s.nome,concessionaria:s.conc||'',cidade:s.cidade||'',metros:+s.metros||0,postes:+s.postes||0,mes,nota:s.protocolo,status:status||'ANÁLISE',responsavel:s.resp||'',solicitacao:s.id,alteradoEm:new Date().toISOString()};
+  const body={nome:s.nome,concessionaria:s.conc||'',cidade:s.cidade||'',metros:+s.metros||0,postes:+s.postes||0,mes,nota:s.protocolo,status:status||'ANÁLISE',solicitacao:s.id,alteradoEm:new Date().toISOString(),...(s.motivo?{motivo:s.motivo}:{})};
   try{const r=db.doc('regularizacao/'+pid);const x=await r.get();if(x.exists)await r.update(body);else await r.set({...body,criadoEm:new Date().toISOString()});if(!s.projId)await db.doc('regsolic/'+s.id).update({projId:pid});}catch(e){handleWriteErr(e);}}
+/* ---- conferência geométrica: a rota nova passa por cima de alguma rota/projeto já existente? ---- */
+function esCoordsOf(s){const c=s.coords||[];const o=[];for(let i=0;i<c.length;i+=2)o.push([c[i],c[i+1]]);return o;}
+function esConfere(lines,exceto){const lat0=lines[0][0][0],k=Math.cos(lat0*Math.PI/180)*111320,ky=110540;const P=([la,lo])=>[(lo-lines[0][0][1])*k,(la-lat0)*ky];
+  const pts=[];let tot=0;lines.forEach(l=>{for(let i=1;i<l.length;i++){const a=P(l[i-1]),b=P(l[i]);const d=Math.hypot(b[0]-a[0],b[1]-a[1]);tot+=d;const n=Math.max(1,Math.ceil(d/20));for(let j=0;j<n;j++)pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}const z=P(l[l.length-1]);pts.push(z);});
+  let bx=[1e18,1e18,-1e18,-1e18];pts.forEach(p=>{bx[0]=Math.min(bx[0],p[0]);bx[1]=Math.min(bx[1],p[1]);bx[2]=Math.max(bx[2],p[0]);bx[3]=Math.max(bx[3],p[1]);});
+  const TOL=25,step=tot/Math.max(1,pts.length);const res=[];
+  const teste=(cs,info)=>{const q=cs.map(P);if(q.length<2)return;let b=[1e18,1e18,-1e18,-1e18];q.forEach(p=>{b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1]);});
+    if(b[0]>bx[2]+TOL||b[2]<bx[0]-TOL||b[1]>bx[3]+TOL||b[3]<bx[1]-TOL)return;let hit=0;
+    for(const p of pts){for(let i=1;i<q.length;i++){const a=q[i-1],c=q[i];const dx=c[0]-a[0],dy=c[1]-a[1];const L2=dx*dx+dy*dy;let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));if(Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<=TOL){hit++;break;}}}
+    if(hit&&(hit/pts.length>=.15||hit*step>=60))res.push({...info,pct:Math.round(100*hit/pts.length),m:Math.round(hit*step),cs});};
+  for(const [id,r] of Object.entries(S.rr||{})){if(r.tipo!=='l')continue;const pid=rrProj(r);const pr=pid?S.reg[pid]:null;
+    teste(rrCoords(r),{tipo:'Rota no mapa',nome:r.nome,st:pr?regSt(projStatus(pr)).label:rrSt(r.status).label,prot:(r.protocolos||[]).join(' / ')||(pr&&pr.nota)||'',cor:pr?projStatus(pr):r.status,proj:pr?pr.nome:''});}
+  for(const [id,g] of Object.entries(S.regGeo||{})){const pr=S.reg[id];if(!pr||!g||!g.feats)continue;g.feats.forEach(f=>{if(f.t==='l'&&f.c)teste(f.c,{tipo:'Projeto (KMZ)',nome:pr.nome+(f.n?' — '+f.n:''),st:regSt(projStatus(pr)).label,prot:pr.nota||'',cor:projStatus(pr)});});}
+  for(const s of Object.values(S.es||{})){if(!s||s.id===exceto||!s.coords)continue;teste(esCoordsOf(s),{tipo:'Na esteira',nome:s.nome,st:s.etapa>=10?'Concluída':'Etapa '+s.etapa+' — '+esEt(s.etapa).t,prot:s.protocolo||'',cor:'esteira',sid:s.id});}
+  return {m:Math.round(tot),achados:res.sort((a,b)=>b.pct-a.pct).slice(0,15)};}
+function esMailto(s,eng){const sub=`Regularização de rede — ${s.nome}${s.cidade?' ('+s.cidade+')':''}`;
+  const body=`Olá, ${eng.nome}.\n\nSegue em anexo o KMZ da rota abaixo para a preparação da documentação (relação de endereços) para a ART.\n\nRota: ${s.nome}\nCidade: ${s.cidade||'-'}\nCompanhia elétrica: ${s.conc||'-'}\nExtensão: ${fmtN(+s.metros||0)} m${s.postes?`\nPostes: ${s.postes}`:''}${s.obs?`\nObservação: ${s.obs}`:''}\n\nPor favor, retorne com a relação de endereços e os dados para a ART.\n\nObrigada,\nTime O&M — NetTurbo`;
+  return `mailto:${encodeURIComponent(eng.email||'')}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;}
+async function esBaixarKmz(s){if(S.esNova&&S.esNova.file&&(!s||!s.kmz)){const u=URL.createObjectURL(S.esNova.file);const a=document.createElement('a');a.href=u;a.download=S.esNova.file.name;a.click();return;}
+  if(s&&s.kmz&&s.kmz.url){const u=await anxUrl(s.kmz.url);const a=document.createElement('a');a.href=u;a.download=s.kmz.nome||'rota.kmz';a.click();}}
+async function esEnviar(s,engId){const eng=esEngs()[engId];if(!eng){toast('Escolha o engenheiro');return;}
+  await esBaixarKmz(s);setTimeout(()=>{location.href=esMailto(s,eng);},400);
+  const H=[...(s.hist||[]),{t:'KMZ enviado por e-mail para '+eng.nome,em:new Date().toISOString()}];
+  await esSave(s.id,{eng:engId,enviadoEm:new Date().toISOString(),hist:H,...(s.etapa<2?{etapa:2,etapaDesde:esHoje()}:{})});
+  toast(`O KMZ foi baixado e o e-mail para ${eng.nome} foi aberto: anexe o arquivo e envie.`);}
+/* ---- período ---- */
+function esNoPeriodo(s){const P=S.esPer;if(P.p==='tudo')return true;const d=(s.criadaEm||'').slice(0,7);const ym=mesAtual();
+  if(P.p==='mes')return d===ym;if(P.p==='3m'){const [y,m]=ym.split('-').map(Number);const dt=new Date(y,m-3,1);const de=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;return d>=de&&d<=ym;}
+  if(P.p==='ano')return d.slice(0,4)===ym.slice(0,4);return (!P.de||d>=P.de)&&(!P.ate||d<=P.ate);}
+/* ---- tela ---- */
+function esLista(){const q=norm(S.esQ||'');return Object.values(S.es).filter(s=>s&&!s.arquivada&&esNoPeriodo(s)&&(!q||norm([s.nome,s.cidade,s.conc,s.protocolo,(esEngs()[s.eng]||{}).nome].join(' ')).includes(q)));}
+function esCard(s){const a=esAlerta(s);const eng=esEngs()[s.eng];
+  return `<button class="es-card ${a.c?'es-'+a.c:''}" data-sid="${esc(s.id)}" type="button"><b>${esc(s.nome||'Sem nome')}</b><span class="es-sub">${esc([s.cidade,s.conc].filter(Boolean).join(' · ')||'—')}</span>
+   <span class="es-tags">${eng?`<span class="es-tag">${esc(eng.nome)}</span>`:''}${s.protocolo?`<span class="es-tag mono">${esc(s.protocolo)}</span>`:''}${s.reap?`<span class="es-tag es-tw">${s.reap}ª reapresentação</span>`:''}</span>
+   ${s.etapa<10?`<span class="es-al">${a.c==='bad'?'⚠ ':a.c==='warn'?'◔ ':'● '}${esc(a.t)}</span>`:`<span class="es-al">${s.resultado==='encerrada'?'✕ Encerrada':'✔ Concluída'}</span>`}</button>`;}
 function renderEsteira(){const box=$('#rg-est');if(!box)return;const ro=canWrite===false;const ym=mesAtual();const rot=S.esRot[ym]||{};
-  const q=norm(S.esQ||'');const lst=Object.values(S.es).filter(s=>s&&!s.arquivada&&(!q||norm([s.nome,s.cidade,s.conc,s.protocolo,s.resp].join(' ')).includes(q)));
+  const lst=esLista();const at=lst.filter(s=>s.etapa<10);const conc=lst.filter(s=>s.etapa>=10);
   const kmEnv=Object.values(S.es).filter(s=>s&&(s.criadaEm||'').slice(0,7)===ym).reduce((a,s)=>a+(+s.metros||0),0)/1000;const kmC=+rot.km||0;
-  const atras=lst.filter(s=>s.etapa<10&&esAlerta(s).c==='bad').length;
-  const col=e=>{const cs=lst.filter(s=>(s.etapa||1)===e.n).sort((a,b)=>(a.etapaDesde||'').localeCompare(b.etapaDesde||''));
-    return `<div class="es-col"><div class="es-ch"><b>${e.n<10?e.n+'. ':''}${esc(e.t)}</b><span class="es-n">${cs.length}</span>${e.pt?`<span class="hint">${esc(e.pt)}</span>`:''}</div>
-    ${cs.map(s=>{const a=esAlerta(s);return `<button class="es-card ${a.c?'es-'+a.c:''}" data-sid="${esc(s.id)}" type="button"><b>${esc(s.nome||'Sem nome')}</b><span>${esc([s.cidade,s.conc].filter(Boolean).join(' · '))}</span>${s.protocolo?`<span class="mono">${esc(s.protocolo)}</span>`:''}${s.etapa<10?`<span class="es-al">${a.c==='bad'?'⚠ ':a.c==='warn'?'◔ ':''}${esc(a.t)}</span>`:`<span class="es-al">${s.resultado==='encerrada'?'Encerrada (excesso de ocupação)':'✔ concluída'}</span>`}${s.reap?`<span class="pill st-warn">reapresentada ${s.reap}x</span>`:''}</button>`;}).join('')||'<p class="hint es-vazio">—</p>'}</div>`;};
-  box.innerHTML=`<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn primary" id="es-nova" ${ro?'disabled':''}>+ Nova solicitação</button><input id="es-q" placeholder="Buscar rota, cidade, protocolo" value="${esc(S.esQ||'')}" style="max-width:280px">
-    <span class="grow"></span><span class="hint">${fmtN(lst.filter(s=>s.etapa<10).length)} em andamento${atras?` · <b style="color:var(--critical)">⚠ ${atras} atrasada${atras>1?'s':''}</b>`:''}</span></div>
-    <div class="es-board">${ES_ETAPAS.map(col).join('')}</div></div>
+  const P=S.esPer;const sel=S.esStage;
+  const tile=e=>{const cs=at.filter(s=>(s.etapa||1)===e.n);const bad=cs.filter(s=>esAlerta(s).c==='bad').length;
+    return `<button class="es-st ${sel===e.n?'on':''}" data-st="${e.n}" type="button" aria-pressed="${sel===e.n}"><span class="es-num">${e.n}</span><span class="es-sn">${esc(e.c)}</span><b class="es-cnt">${cs.length}</b><span class="es-sa">${bad?`⚠ ${bad} atrasada${bad>1?'s':''}`:(e.pt?esc(e.pt):'&nbsp;')}</span></button>`;};
+  let corpo='';
+  if(sel){const e=esEt(sel);const cs=(sel===10?conc:at.filter(s=>s.etapa===sel)).sort((a,b)=>(a.etapaDesde||'').localeCompare(b.etapaDesde||''));
+    corpo=`<div class="card es-panel"><div class="row"><div class="grow"><h3 style="margin:0">${sel<10?sel+'. ':''}${esc(e.t)} <span class="es-n">${cs.length}</span></h3><p class="hint" style="margin:4px 0 0">${esc(e.d)}${e.pt?` · Prazo: <b>${esc(e.pt)}</b>`:''}</p></div><button class="btn small" data-st="${sel}">Ver todas as etapas</button></div>
+    <div class="tablewrap" style="margin-top:10px"><table class="es-tab"><thead><tr><th>Rota / projeto</th><th>Cidade</th><th>Companhia</th><th>Engenheiro</th><th>Protocolo</th><th>Na etapa desde</th><th>Situação</th></tr></thead><tbody>
+    ${cs.map(s=>{const a=esAlerta(s);return `<tr class="click" data-sid="${esc(s.id)}"><td><b>${esc(s.nome||'')}</b></td><td>${esc(s.cidade||'')}</td><td>${esc(s.conc||'')}</td><td>${esc((esEngs()[s.eng]||{}).nome||'')}</td><td class="mono">${esc(s.protocolo||'')}</td><td>${s.etapaDesde?esc(fmtData(s.etapaDesde)):''}</td><td class="${a.c==='bad'?'es-tbad':a.c==='warn'?'es-twarn':''}">${s.etapa<10?(a.c==='bad'?'⚠ ':a.c==='warn'?'◔ ':'')+esc(a.t):(s.resultado==='encerrada'?'Encerrada':'Concluída')}</td></tr>`;}).join('')||'<tr><td colspan="7" class="hint">Nenhuma solicitação nesta etapa no período.</td></tr>'}</tbody></table></div></div>`;}
+  else corpo=`<div class="es-board">${ES_ETAPAS.filter(e=>e.n<10).map(e=>{const cs=at.filter(s=>(s.etapa||1)===e.n).sort((a,b)=>(a.etapaDesde||'').localeCompare(b.etapaDesde||''));
+     return `<div class="es-col"><button class="es-ch" data-st="${e.n}" type="button"><span class="es-num sm">${e.n}</span><b>${esc(e.c)}</b><span class="es-n">${cs.length}</span></button>${cs.map(esCard).join('')||'<p class="es-vazio">—</p>'}</div>`;}).join('')}</div>`;
+  box.innerHTML=`<div class="es-top">
+    <div class="row" style="gap:12px;flex-wrap:wrap;align-items:flex-end"><div class="grow"><div class="es-kick">ESTEIRA — REGULARIZAÇÃO DE REDE</div><h3 class="es-h">Processo de solicitação<span>.</span></h3></div>
+      <label class="fld es-fld"><span>Período (abertura)</span><select id="es-per">${[['tudo','Tudo'],['mes','Este mês'],['3m','Últimos 3 meses'],['ano','Este ano'],['custom','Escolher meses…']].map(([k,l])=>`<option value="${k}" ${P.p===k?'selected':''}>${l}</option>`).join('')}</select></label>
+      ${P.p==='custom'?`<label class="fld es-fld"><span>De</span><input type="month" id="es-de" value="${esc(P.de)}"></label><label class="fld es-fld"><span>Até</span><input type="month" id="es-ate" value="${esc(P.ate)}"></label>`:''}
+      <label class="fld es-fld"><span>Buscar</span><input id="es-q" placeholder="rota, cidade, protocolo, engenheiro" value="${esc(S.esQ||'')}"></label>
+      <button class="btn es-ghost" id="es-engbtn" type="button">Engenheiros</button><button class="btn es-cta" id="es-nova" ${ro?'disabled':''}>+ Nova solicitação</button></div>
+    <div class="es-pipe">${ES_ETAPAS.filter(e=>e.n<10).map(tile).join('')}</div>
+    <div class="es-foot"><span>${fmtN(at.length)} em andamento · ${fmtN(at.filter(s=>esAlerta(s).c==='bad').length)} atrasada(s)</span><button class="es-lnk" data-st="10" type="button">✔ ${fmtN(conc.length)} concluída(s) no período</button></div></div>
+  ${corpo}
   <details class="card" id="es-rot" ${S.esRotOpen?'open':''}><summary><b>Rotina do mês — ${esc(mesLabel(ym))}</b> <span class="hint">· ${ES_ROTINA.flatMap(x=>x[1]).filter((_,i)=>rot['c'+i]).length} de ${ES_ROTINA.flatMap(x=>x[1]).length} feitos · KM enviados ${kmEnv.toLocaleString('pt-BR',{maximumFractionDigits:1})}${kmC?` de ${kmC.toLocaleString('pt-BR')} km`:''}</span></summary>
     <div class="es-rot">${(()=>{let i=0;return ES_ROTINA.map(([t,its])=>`<div><h4>${esc(t)}</h4>${its.map(x=>{const k='c'+(i++);return `<label class="es-ck"><input type="checkbox" data-rk="${k}" ${rot[k]?'checked':''} ${ro?'disabled':''}> ${esc(x)}</label>`;}).join('')}</div>`).join('');})()}
     <div><h4>KM do mês</h4><label class="fld"><span>KM contratados no mês</span><input id="es-km" inputmode="decimal" value="${kmC||''}" ${ro?'disabled':''}></label><p class="hint">Enviados nas solicitações abertas este mês: <b>${kmEnv.toLocaleString('pt-BR',{maximumFractionDigits:1})} km</b>${kmC?` · disponível: <b>${(kmC-kmEnv).toLocaleString('pt-BR',{maximumFractionDigits:1})} km</b>`:''}</p></div></div></details>
   <div id="es-drawer"></div>`;
-  $('#es-nova').onclick=()=>{S.esSel='__nova';esDrawer();};
+  $('#es-nova').onclick=()=>{S.esSel='__nova';S.esNova=null;esDrawer();};
+  $('#es-engbtn').onclick=()=>{S.esSel='__eng';esDrawer();};
+  $('#es-per').onchange=e=>{S.esPer.p=e.target.value;renderEsteira();};
+  ['de','ate'].forEach(k=>{const i=$('#es-'+k);if(i)i.onchange=()=>{S.esPer[k]=i.value;renderEsteira();};});
   $('#es-q').oninput=e=>{S.esQ=e.target.value;clearTimeout(renderEsteira._t);renderEsteira._t=setTimeout(()=>{renderEsteira();const x=$('#es-q');x.focus();x.setSelectionRange(x.value.length,x.value.length);},250);};
-  box.querySelectorAll('.es-card').forEach(b=>b.onclick=()=>{S.esSel=b.dataset.sid;esDrawer();});
+  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const n=+b.dataset.st;S.esStage=S.esStage===n?null:n;renderEsteira();});
+  box.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{S.esSel=b.dataset.sid;esDrawer();});
   $('#es-rot').ontoggle=e=>S.esRotOpen=e.target.open;
   box.querySelectorAll('[data-rk]').forEach(c=>c.onchange=()=>riSave({[ym]:{[c.dataset.rk]:c.checked||null}},'config/regrotina'));
   $('#es-km').onchange=e=>riSave({[ym]:{km:pnum(e.target.value.replace(',','.'))||null}},'config/regrotina');
   if(S.esSel)esDrawer();}
-function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite===false;const nova=S.esSel==='__nova';const s=nova?{etapa:1,checks:{}}:S.es[S.esSel];if(!s){S.esSel=null;host.innerHTML='';return;}
-  const e=esEt(s.etapa||1);const ck=(s.checks||{})[e.n]||{};const cs=riConcs();
+let ES_MAP=null;
+function esMapa(el,lines,achados){if(ES_MAP){ES_MAP.remove();ES_MAP=null;}if(!el||!lines||!lines.length)return;
+  ES_MAP=L.map(el,{zoomControl:true,attributionControl:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd'}).addTo(ES_MAP);
+  const cor=c=>c==='esteira'?'#7a3ff0':c==='REPROVADO'?'#c42b2b':/VISTORIADO|APROVADO/.test(c||'')?'#1f8a4c':'#c88a00';
+  (achados||[]).forEach(a=>L.polyline(a.cs,{color:cor(a.cor),weight:9,opacity:.45}).bindTooltip(esc(a.nome)+' · '+esc(a.st),{sticky:true}).addTo(ES_MAP));
+  const g=L.featureGroup(lines.map(l=>L.polyline(l,{color:'#0b2f6b',weight:4,dashArray:'8 6'}))).addTo(ES_MAP);
+  setTimeout(()=>{ES_MAP.invalidateSize();ES_MAP.fitBounds(g.getBounds().pad(.25));},30);}
+function esAchadosHtml(r){if(!r)return '';if(!r.achados.length)return `<div class="es-ok">✔ <b>Rota nova.</b> Não encontramos essa rota no mapa (rotas protocoladas, projetos com KMZ e solicitações da esteira). Pode enviar ao engenheiro.</div>`;
+  return `<div class="es-warnbox"><b>⚠ Essa rota já aparece no mapa (${r.achados.length}).</b> Confira antes de enviar:<ul>${r.achados.map(a=>`<li><b>${esc(a.tipo)}:</b> ${esc(a.nome||'')} · <b>${esc(a.st)}</b>${a.prot?` · <span class="mono">${esc(a.prot)}</span>`:''} · ${a.pct}% da rota nova (${fmtN(a.m)} m)${a.sid?` · <a href="#" data-abre="${esc(a.sid)}">abrir</a>`:''}</li>`).join('')}</ul></div>`;}
+async function esLerKmz(file){const txt=await readKml(file);const rs=rrParseKml(txt,'n').filter(r=>r.tipo==='l');if(!rs.length)throw new Error('Não encontrei linhas de rota neste arquivo.');
+  const lines=rs.map(rrCoords);const nome=(rs.length===1&&rs[0].nome)?rs[0].nome:file.name.replace(/\.(kmz|kml)$/i,'');
+  let cidade='';try{const p=lines[0][Math.floor(lines[0].length/2)];const mu=typeof muniAt==='function'?muniAt(p[0],p[1]):null;if(mu)cidade=typeof mu==='string'?mu:(mu.nome||mu.name||'');}catch(e){}
+  const conf=esConfere(lines,null);const conc=cidade?((S.ri.cidades||{})[riCid(cidade)]||''):'';
+  return {file,lines,nome,cidade,conc,metros:conf.m,conf,coords:lines.flatMap(l=>dp(l,3)).flatMap(p=>[Math.round(p[0]*1e6)/1e6,Math.round(p[1]*1e6)/1e6])};}
+function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite===false;const close=()=>{S.esSel=null;if(ES_MAP){ES_MAP.remove();ES_MAP=null;}host.innerHTML='';};
+  if(S.esSel==='__eng'){const E=esEngs();host.innerHTML=`<div class="es-ov" data-close></div><aside class="es-dr"><div class="row"><h3 class="grow" style="margin:0">Engenheiros</h3><button class="btn small" data-close>✕</button></div>
+    <p class="hint">E-mail para onde vai o KMZ das rotas novas.</p>${Object.entries(E).map(([k,v])=>`<div class="es-g"><label class="fld"><span>Nome</span><input data-ek="${k}" data-f="nome" value="${esc(v.nome||'')}" ${ro?'disabled':''}></label><label class="fld"><span>E-mail</span><input type="email" data-ek="${k}" data-f="email" value="${esc(v.email||'')}" placeholder="engenharia@empresa.com.br" ${ro?'disabled':''}></label></div>`).join('')}</aside>`;
+    host.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);host.querySelectorAll('[data-ek]').forEach(i=>i.onchange=()=>riSave({engenheiros:{[i.dataset.ek]:{[i.dataset.f]:i.value.trim()}}}));return;}
+  const nova=S.esSel==='__nova';const s=nova?{etapa:1,checks:{},...(S.esNova?{nome:S.esNova.nome,cidade:S.esNova.cidade,conc:S.esNova.conc,metros:S.esNova.metros}:{})}:S.es[S.esSel];if(!s){close();return;}
+  const e=esEt(s.etapa||1);const ck=(s.checks||{})[e.n]||{};const cs=riConcs();const E=esEngs();
   const f=(k,l,ph='',w='')=>`<label class="fld ${w}"><span>${l}</span><input data-f="${k}" value="${esc(s[k]==null?'':s[k])}" placeholder="${esc(ph)}" ${ro?'disabled':''}></label>`;
-  const par=esParecidos([s.nome,s.cidade].filter(Boolean).join(' '));
+  const conf=nova?(S.esNova&&S.esNova.conf):(s.coords?esConfere([esCoordsOf(s)],s.id):null);
+  const engSel=`<div class="es-engs">${Object.entries(E).map(([k,v])=>`<label class="es-eng"><input type="radio" name="es-eng" value="${k}" ${(s.eng||'')===k?'checked':''} ${ro?'disabled':''}><span><b>${esc(v.nome)}</b><small>${esc(v.email||'e-mail não cadastrado')}</small></span></label>`).join('')}</div>`;
   host.innerHTML=`<div class="es-ov" data-close></div><aside class="es-dr" role="dialog" aria-label="Solicitação">
-   <div class="row"><h3 class="grow" style="margin:0">${nova?'Nova solicitação':esc(s.nome||'Solicitação')}</h3><button class="btn small" data-close aria-label="Fechar">✕</button></div>
+   <div class="row"><div class="grow"><div class="es-kick dk">${nova?'NOVA SOLICITAÇÃO':'SOLICITAÇÃO'}</div><h3 style="margin:2px 0 0">${nova?'Verificação inicial':esc(s.nome||'Solicitação')}</h3></div><button class="btn small" data-close aria-label="Fechar">✕</button></div>
    ${nova?'':`<div class="es-steps">${ES_ETAPAS.map(x=>`<span class="${x.n<s.etapa?'f':x.n===s.etapa?'a':''}" title="${esc(x.t)}">${x.n<10?x.n:'✔'}</span>`).join('')}</div>`}
-   <div class="es-et"><b>${e.n<10?'Etapa '+e.n+' — ':''}${esc(e.t)}</b><p>${esc(e.d)}</p>${!nova&&s.etapa<10?`<p class="hint">${esc(esAlerta(s).t)}</p>`:''}</div>
-   <div class="es-g">${f('nome','Rota / projeto','ex.: ATP_5123_26 - Rua X','span2')}${f('cidade','Cidade')}<label class="fld"><span>Companhia</span><select data-f="conc" ${ro?'disabled':''}><option value=""></option>${cs.map(c=>`<option ${c===s.conc?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-     ${f('metros','Metros')}${f('postes','Postes')}${f('resp','Responsável')}${s.etapa>=5?f('protocolo','Nº do protocolo')+`<label class="fld"><span>Data do protocolo</span><input type="date" data-f="dataProtocolo" value="${esc(s.dataProtocolo||'')}" ${ro?'disabled':''}></label>`:''}
-     <label class="fld span2"><span>Observação</span><textarea data-f="obs" rows="2" ${ro?'disabled':''}>${esc(s.obs||'')}</textarea></label></div>
-   ${(e.n===1||nova)?`<div class="es-par"><b>Já existe algo parecido?</b> ${par.length?`<span class="hint">${par.length} encontrado(s) — confira antes de seguir:</span><ul>${par.map(p=>`<li><b>${esc(p.tipo)}:</b> ${esc(p.nome||'')} ${p.cid?'· '+esc(p.cid):''} · ${esc(p.st)} ${p.prot?'· <span class="mono">'+esc(p.prot)+'</span>':''}</li>`).join('')}</ul>`:'<span class="hint">Nada parecido na lista de projetos nem no mapa (busca pelo nome e cidade digitados).</span>'}</div>`:''}
+   <div class="es-et"><b>${e.n<10?'Etapa '+e.n+' — ':''}${esc(e.t)}</b><p>${esc(e.d)}</p>${!nova&&s.etapa<10?`<p class="es-et-al">${esc(esAlerta(s).t)}${e.pt?' · prazo '+esc(e.pt):''}</p>`:''}</div>
+   ${nova?`<label class="es-drop"><input type="file" id="es-kmz" accept=".kmz,.kml" hidden ${ro?'disabled':''}><b>${S.esNova?'✔ '+esc(S.esNova.file.name):'Carregar o KMZ da rota'}</b><span>${S.esNova?'Clique para trocar o arquivo':'.kmz ou .kml — o sistema confere no mapa se ela já foi protocolada'}</span></label>`:''}
+   ${conf?`<div id="es-map" class="es-map"></div><div class="hint es-leg"><span style="color:#0b2f6b">┅ rota ${nova?'nova':'desta solicitação'}</span> · <span style="color:#1f8a4c">▬ vistoriada/aprovada</span> · <span style="color:#c88a00">▬ em análise</span> · <span style="color:#c42b2b">▬ reprovada</span> · <span style="color:#7a3ff0">▬ na esteira</span></div>${esAchadosHtml(conf)}`:''}
+   ${!nova||S.esNova?`<div class="es-g">${f('nome','Rota / projeto','ex.: ATP_5123_26 - Rua X','span2')}${f('cidade','Cidade')}<label class="fld"><span>Companhia</span><select data-f="conc" ${ro?'disabled':''}><option value=""></option>${cs.map(c=>`<option ${c===s.conc?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+     ${f('metros','Metros')}${f('postes','Postes')}${s.etapa>=5&&!nova?f('protocolo','Nº do protocolo')+`<label class="fld"><span>Data do protocolo</span><input type="date" data-f="dataProtocolo" value="${esc(s.dataProtocolo||'')}" ${ro?'disabled':''}></label>`:''}
+     <label class="fld span2"><span>Observação</span><textarea data-f="obs" rows="2" ${ro?'disabled':''}>${esc(s.obs||'')}</textarea></label></div>`:''}
+   ${(nova&&S.esNova)||(!nova&&s.etapa<=2)?`<div class="es-box"><b>Enviar para o engenheiro</b>${engSel}${!nova&&s.enviadoEm?`<p class="hint" style="margin:6px 0 0">Enviado para ${esc((E[s.eng]||{}).nome||'')} em ${esc(new Date(s.enviadoEm).toLocaleDateString('pt-BR'))}.</p>`:''}<p class="hint" style="margin:6px 0 0">O sistema baixa o KMZ e abre o seu e-mail já preenchido: é só anexar o arquivo e enviar.</p></div>`:''}
    ${!nova&&e.ck?`<div class="es-cks">${e.ck.map((x,i)=>`<label class="es-ck"><input type="checkbox" data-ck="${i}" ${ck[i]?'checked':''} ${ro?'disabled':''}> ${esc(x)}</label>`).join('')}</div>`:''}
-   ${!nova&&e.n===6?`<button class="btn" data-acomp ${ro?'disabled':''}>Acompanhei hoje no site da companhia</button>${s.ultAcomp?` <span class="hint">último: ${esc(fmtData(s.ultAcomp))}</span>`:''}`:''}
-   ${!nova&&e.n===7?`<div class="es-res"><button class="btn primary" data-res="aprovado" ${ro?'disabled':''}>Aprovado → vistoria</button><button class="btn" data-res="reprovado" ${ro?'disabled':''}>Reprovado → reapresentar</button><button class="btn" data-res="encerrada" ${ro?'disabled':''}>Reprovado por excesso de ocupação (não reapresenta)</button></div><label class="fld"><span>Motivo da reprovação</span><input data-f="motivo" value="${esc(s.motivo||'')}" ${ro?'disabled':''}></label>`:''}
-   <div class="row es-act">${nova?`<button class="btn primary" data-criar ${ro?'disabled':''}>Criar e começar pela etapa 1</button>`:`${s.etapa>1?'<button class="btn" data-mv="-1">← Voltar etapa</button>':''}<span class="grow"></span>${s.etapa<10&&s.etapa!==7?`<button class="btn primary" data-mv="1">Avançar para ${esc(esEt(s.etapa+1).t)} →</button>`:''}${s.etapa===10?'<button class="btn" data-arq>Arquivar</button>':''}`}</div>
-   ${!nova&&(s.hist||[]).length?`<details style="margin-top:10px"><summary class="hint">Histórico</summary><ul class="hint">${(s.hist||[]).slice().reverse().map(h=>`<li>${esc(new Date(h.em).toLocaleDateString('pt-BR'))} — ${esc(h.t)}</li>`).join('')}</ul></details>`:''}
+   ${!nova&&e.n===6?`<div class="row"><button class="btn" data-acomp ${ro?'disabled':''}>Acompanhei hoje no site da companhia</button>${s.ultAcomp?`<span class="hint">último: ${esc(fmtData(s.ultAcomp))}</span>`:''}</div>`:''}
+   ${!nova&&e.n===7?`<label class="fld"><span>Motivo (se reprovado)</span><input data-f="motivo" value="${esc(s.motivo||'')}" ${ro?'disabled':''}></label><div class="es-res"><button class="btn es-cta" data-res="aprovado" ${ro?'disabled':''}>✔ Aprovado → GeoGrid</button><button class="btn" data-res="ajuste" ${ro?'disabled':''}>↺ Reprovado com ajuste → ajustar e protocolar de novo</button><button class="btn" data-res="encerrada" ${ro?'disabled':''}>✕ Reprovado sem ajuste (excesso de ocupação)</button></div>`:''}
+   ${!nova&&s.kmz?`<div class="row"><button class="btn small" data-kmz>Baixar o KMZ da rota</button><span class="hint">${esc(s.kmz.nome||'')}</span></div>`:''}
+   <div class="row es-act">${nova?(S.esNova?`<button class="btn" data-criar="1" ${ro?'disabled':''}>Só registrar (enviar depois)</button><span class="grow"></span><button class="btn es-cta" data-criar="env" ${ro?'disabled':''}>${conf&&conf.achados.length?'Enviar mesmo assim':'Registrar e enviar ao engenheiro'} ✉</button>`:''):
+     `${s.etapa>1?'<button class="btn" data-mv="-1">← Voltar etapa</button>':''}<span class="grow"></span>${s.etapa<=2?`<button class="btn" data-env ${ro?'disabled':''}>${s.enviadoEm?'Reenviar e-mail':'Enviar ao engenheiro'} ✉</button>`:''}${s.etapa>=2&&s.etapa<10&&s.etapa!==7?`<button class="btn es-cta" data-mv="1">Avançar: ${esc(esEt(s.etapa+1).t)} →</button>`:''}${s.etapa===10?'<button class="btn" data-arq>Arquivar</button>':''}`}</div>
+   ${!nova&&(s.hist||[]).length?`<details><summary class="hint">Histórico (${(s.hist||[]).length})</summary><ul class="es-hist">${(s.hist||[]).slice().reverse().map(h=>`<li><span>${esc(new Date(h.em).toLocaleDateString('pt-BR'))}</span> ${esc(h.t)}</li>`).join('')}</ul></details>`:''}
   </aside>`;
-  const close=()=>{S.esSel=null;host.innerHTML='';};host.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+  host.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+  if(conf){const ls=nova?S.esNova.lines:[esCoordsOf(s)];esMapa($('#es-map'),ls,conf.achados);}
+  host.querySelectorAll('[data-abre]').forEach(a=>a.onclick=ev=>{ev.preventDefault();S.esSel=a.dataset.abre;esDrawer();});
   const val=()=>{const o={};host.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value.trim());return o;};
+  const engEsc=()=>{const r=host.querySelector('input[name=es-eng]:checked');return r?r.value:'';};
   const H=t=>[...(s.hist||[]),{t,em:new Date().toISOString()}];
-  if(nova){host.querySelector('[data-criar]').onclick=async()=>{const v=val();if(!v.nome){toast('Informe o nome da rota/projeto');return;}const id='s'+Date.now().toString(36);
-      if(await esSave(id,{...v,id,etapa:1,etapaDesde:esHoje(),criadaEm:new Date().toISOString(),checks:{},hist:[{t:'Solicitação criada',em:new Date().toISOString()}]})){S.esSel=id;renderEsteira();toast('Solicitação criada');}};
-    host.querySelectorAll('[data-f=nome],[data-f=cidade]').forEach(i=>i.oninput=()=>{clearTimeout(esDrawer._t);esDrawer._t=setTimeout(()=>{const p=esParecidos([val().nome,val().cidade].join(' '));const b=host.querySelector('.es-par');if(b)b.innerHTML=`<b>Já existe algo parecido?</b> `+(p.length?`<span class="hint">${p.length} encontrado(s) — confira antes de seguir:</span><ul>${p.map(x=>`<li><b>${esc(x.tipo)}:</b> ${esc(x.nome||'')} ${x.cid?'· '+esc(x.cid):''} · ${esc(x.st)} ${x.prot?'· <span class="mono">'+esc(x.prot)+'</span>':''}</li>`).join('')}</ul>`:'<span class="hint">Nada parecido na lista de projetos nem no mapa.</span>');},300);});
+  if(nova){const fi=$('#es-kmz');if(fi)fi.onchange=async()=>{const file=fi.files[0];if(!file)return;toast('Conferindo a rota no mapa…');try{S.esNova=await esLerKmz(file);esDrawer();}catch(err){console.error(err);toast(err.message||'Não consegui ler o KMZ');}};
+    host.querySelectorAll('[data-criar]').forEach(b=>b.onclick=async()=>{const v=val();if(!v.nome){toast('Informe o nome da rota');return;}const env=b.dataset.criar==='env';const eg=engEsc();if(env&&!eg){toast('Escolha o engenheiro');return;}
+      const id='s'+Date.now().toString(36);let kmz=null;try{const up=await assets.upload(S.esNova.file,{type:S.esNova.file.type||'application/octet-stream'});kmz={nome:S.esNova.file.name,url:up.url,id:up.id};}catch(err){console.error(err);}
+      const base={...v,id,etapa:1,etapaDesde:esHoje(),criadaEm:new Date().toISOString(),checks:{},coords:S.esNova.coords,kmz,achados:(S.esNova.conf.achados||[]).map(a=>({tipo:a.tipo,nome:a.nome,st:a.st,prot:a.prot,pct:a.pct})),hist:[{t:'Solicitação registrada — '+(S.esNova.conf.achados.length?S.esNova.conf.achados.length+' rota(s) parecida(s) no mapa':'rota nova'),em:new Date().toISOString()}]};
+      if(!await esSave(id,base))return;S.esSel=id;if(env)await esEnviar({...base},eg);S.esNova=null;renderEsteira();});
     return;}
   host.querySelectorAll('[data-f]').forEach(i=>i.onchange=async()=>{const k=i.dataset.f;await esSave(s.id,{[k]:i.value.trim()});if(['protocolo','dataProtocolo','nome','cidade','conc','metros','postes'].includes(k)&&S.es[s.id]&&S.es[s.id].projId)esSyncProj(S.es[s.id]);});
   host.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>esSave(s.id,{checks:{[e.n]:{[c.dataset.ck]:c.checked||null}}}));
+  host.querySelectorAll('input[name=es-eng]').forEach(r=>r.onchange=()=>esSave(s.id,{eng:r.value}));
+  const ev=host.querySelector('[data-env]');if(ev)ev.onclick=()=>{const eg=engEsc()||s.eng;if(!eg){toast('Escolha o engenheiro');return;}esEnviar(s,eg);};
+  const kb=host.querySelector('[data-kmz]');if(kb)kb.onclick=()=>esBaixarKmz(s);
   const ac=host.querySelector('[data-acomp]');if(ac)ac.onclick=()=>esSave(s.id,{ultAcomp:esHoje(),hist:H('Acompanhamento no site da companhia')});
   host.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{const r=b.dataset.res;const mot=(host.querySelector('[data-f=motivo]')||{}).value||'';
     if(r==='aprovado'){await esSave(s.id,{resultado:'aprovado',etapa:8,etapaDesde:esHoje(),hist:H('Aprovado pela companhia')});esSyncProj(s,'APROVADO');}
-    else if(r==='reprovado'){await esSave(s.id,{resultado:'reprovado',motivo:mot,reap:(s.reap||0)+1,etapa:5,etapaDesde:esHoje(),checks:{5:null,6:null},hist:H('Reprovado'+(mot?' ('+mot+')':'')+' — reapresentar')});esSyncProj(s,'REPROVADO');}
-    else{await esSave(s.id,{resultado:'encerrada',motivo:mot||'Excesso de ocupação',etapa:10,etapaDesde:esHoje(),hist:H('Reprovado por excesso de ocupação — encerrada')});esSyncProj(s,'ENCERRADO');}});
+    else if(r==='ajuste'){await esSave(s.id,{resultado:'ajuste',motivo:mot,reap:(s.reap||0)+1,etapa:5,etapaDesde:esHoje(),checks:{5:null,6:null},hist:H('Reprovado com ajuste'+(mot?' ('+mot+')':'')+' — ajustar e protocolar de novo')});esSyncProj(s,'REPROVADO');}
+    else{await esSave(s.id,{resultado:'encerrada',motivo:mot||'Excesso de ocupação',etapa:10,etapaDesde:esHoje(),hist:H('Reprovado sem ajuste ('+(mot||'excesso de ocupação')+') — encerrada')});esSyncProj(s,'ENCERRADO');}});
   host.querySelectorAll('[data-mv]').forEach(b=>b.onclick=async()=>{const d=+b.dataset.mv;const to=s.etapa+d;
-    if(d>0&&e.ck&&e.ck.some((_,i)=>!ck[i])&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Faltam itens desta etapa — clique de novo para avançar mesmo assim';return;}
+    if(d>0&&e.ck&&e.ck.some((_,i)=>!ck[i])&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Faltam itens desta etapa — clique de novo para avançar';return;}
     if(d>0&&s.etapa===5&&!s.protocolo){toast('Informe o nº do protocolo antes de avançar');return;}
     await esSave(s.id,{etapa:to,etapaDesde:esHoje(),...(s.etapa===5&&d>0&&!s.dataProtocolo?{dataProtocolo:esHoje()}:{}),hist:H((d>0?'Avançou para ':'Voltou para ')+esEt(to).t)});
     if(s.etapa===5&&d>0)esSyncProj({...s,dataProtocolo:s.dataProtocolo||esHoje()},'ANÁLISE');
-    if(s.etapa===8&&d>0)esSyncProj(s,'VISTORIADO 100%');});
+    if(s.etapa===9&&d>0)esSyncProj(s,'VISTORIADO 100%');});
   const aq=host.querySelector('[data-arq]');if(aq)aq.onclick=()=>{esSave(s.id,{arquivada:true});close();};}
 
 /* ================= SIGONET (envio das notificações) ================= */
