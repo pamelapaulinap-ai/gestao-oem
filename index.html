@@ -1059,14 +1059,14 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .es-h{margin:2px 0 0;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.01em}.es-h span{color:#c4e04a}
 .es-fld>span{color:#b9c9bd!important}.es-fld input,.es-fld select{background:#0f2219;color:#fff;border:1px solid #2f4a39;border-radius:8px;padding:7px 9px;min-width:150px}
 .es-top .btn.es-ghost{background:transparent;color:#e9f2ea;border:1px solid #3f5f4a}.btn.es-cta{background:linear-gradient(135deg,#c9e265,#86cc49);color:#0b1a13;border:0;font-weight:700}
-.es-pipe{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.es-pipe{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .es-st{position:relative;display:grid;justify-items:start;gap:2px;text-align:left;border:0;cursor:pointer;font:inherit;color:#0b1a13;padding:12px 16px 12px 22px;background:linear-gradient(150deg,#d4ea72,#8fd04c);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);transition:filter .15s,transform .15s}
 .es-st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:10px 0 0 10px;padding-left:14px}
 .es-st:hover{filter:brightness(1.06)}.es-st.on{background:linear-gradient(150deg,#ffffff,#e3f3b6);transform:translateY(-2px)}
 .es-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0b1a13;color:#c4e04a;font-size:12px;font-weight:800}.es-num.sm{width:20px;height:20px;font-size:11px}
 .es-sn{font-size:12px;font-weight:700;line-height:1.15;min-height:28px}.es-cnt{font-size:26px;line-height:1;font-weight:800}.es-sa{font-size:10.5px;font-weight:600;opacity:.85}
 .es-foot{display:flex;justify-content:space-between;font-size:12.5px;color:#b9c9bd}.es-lnk{background:none;border:0;color:#c4e04a;cursor:pointer;font:inherit;font-weight:600}
-.es-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:4px 0 8px;align-items:start;max-width:100%}.es-cards{display:grid;gap:6px;max-height:62vh;overflow-y:auto;padding-right:2px}
+.es-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:4px 0 8px;align-items:start;max-width:100%}.es-cards{display:grid;gap:6px;max-height:62vh;overflow-y:auto;padding-right:2px}
 @media (max-width:1100px){.es-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .es-col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;display:grid;gap:8px;min-height:140px;align-content:start}
 .es-ch{display:flex;gap:8px;align-items:center;background:none;border:0;padding:2px 0 6px;border-bottom:2px solid #8fd04c;cursor:pointer;font:inherit;font-size:13px;color:var(--fg);text-align:left}
@@ -1079,7 +1079,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .es-rot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}.es-rot h4{margin:0 0 6px}
 .es-ck{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13.5px}
 .es-ov{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:1500;backdrop-filter:blur(1px)}
-.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);z-index:1501;padding:20px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);display:grid;gap:12px;align-content:start;border-left:5px solid #8fd04c}
+.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);z-index:1501;padding:20px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;border-left:5px solid #8fd04c}
 .es-steps{display:flex;gap:3px}.es-steps span{flex:1;text-align:center;font-size:11px;font-weight:700;padding:4px 0;border-radius:4px;background:var(--line);color:var(--fg-3)}
 .es-steps span.f{background:#cfe89a;color:#0b1a13}.es-steps span.a{background:#0b1a13;color:#c4e04a}
 .es-et{background:linear-gradient(135deg,#0b1a13,#183a26);color:#e9f2ea;border-radius:10px;padding:12px 14px}.es-et b{color:#fff}.es-et p{margin:4px 0 0;font-size:13px}.es-et-al{color:#c4e04a!important;font-weight:600}
@@ -1106,6 +1106,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .es-dr.es-rel{width:min(1100px,100vw)}.es-dr>*{min-height:min-content;flex-shrink:0}.es-dr .tablewrap{max-height:none}.es-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.es-kpis div{background:linear-gradient(135deg,#0b1a13,#183a26);color:#e9f2ea;border-radius:10px;padding:10px 12px;display:grid}.es-kpis b{font-size:24px;color:#c4e04a}.es-kpis span{font-size:12px}
 .es-bars{display:grid;gap:6px}.es-bar{display:grid;grid-template-columns:200px 1fr 60px;gap:8px;align-items:center;font-size:13px}.es-bar i{height:14px;border-radius:4px;display:block}.es-bar b{text-align:right}
 .es-rh{margin:8px 0 4px}.es-rtab th,.es-rtab td{padding:4px 8px;font-size:12.5px}
+.es-notas{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:12.5px;max-height:180px;overflow:auto}.es-notas span{color:var(--fg-3);margin-right:6px}
 .es-sw{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#d6e3d9;padding-bottom:8px}
 .es-card.es-virt{border-left-color:#9fb0a4;background:color-mix(in srgb,#9fb0a4 8%,var(--surface))}.es-card.drag{opacity:.5}.es-col.over{outline:2px dashed #8fd04c;outline-offset:2px}
 .es-mais{background:none;border:1px dashed var(--line-2);border-radius:8px;padding:6px;cursor:pointer;font:inherit;font-size:12px;color:var(--fg-2)}
@@ -1336,7 +1337,7 @@ const TIPO=Object.fromEntries(TIPOS.map(t=>[t.id,t]));
 const tipoOf=id=>TIPO[id]||TIPO.OUTRO;
 const tipoK=i=>TIPO[i.tipo]?i.tipo:'OUTRO';
 const STATUS_BASE=['PLANEJADO','PENDENTE','EM ANDAMENTO','ATENDIDO','CONCLUÍDO','RETIRADO','NÃO REALIZADO','NÃO ATENDIDO','IMPRODUTIVO','CANCELADO','SEM REDE'];
-const REG_STATUS=[{id:'VISTORIADO 100%',label:'Vistoriado 100%',v:'--reg-ok'},{id:'REPROVADO',label:'Reprovado',v:'--reg-reprov'},{id:'ANÁLISE',label:'Em análise',v:'--reg-proc'},{id:'AGUARDANDO PROTOCOLO',label:'Aguardando protocolo',v:'--s1'},{id:'ENCERRADO',label:'Encerrado',v:'--muted'}];
+const REG_STATUS=[{id:'VISTORIADO 100%',label:'Vistoriado 100%',v:'--reg-ok'},{id:'APROVADO',label:'Aprovado / GeoGrid',v:'--reg-ok'},{id:'REPROVADO COM AJUSTE',label:'Reprovado com ajuste',v:'--reg-proc'},{id:'REPROVADO',label:'Reprovado',v:'--reg-reprov'},{id:'ANÁLISE',label:'Em análise',v:'--reg-proc'},{id:'AGUARDANDO PROTOCOLO',label:'Aguardando protocolo',v:'--s1'},{id:'ENCERRADO',label:'Encerrado',v:'--muted'}];
 const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const $=s=>document.querySelector(s);
@@ -2605,7 +2606,8 @@ const ES_ETAPAS=[
  {n:4,t:'Pagamento da ART',c:'Pagamento',d:'Envie ao financeiro. Pagamento em 1 a 2 dias úteis.',prazo:3,pt:'1 a 2 dias úteis',ck:['Enviada ao financeiro','ART paga']},
  {n:5,t:'Assinatura e protocolo',c:'Assinar e protocolar',d:'Colha a assinatura (2 a 5 dias) e protocole cada trecho no site da companhia. Anote o nº da TRT e o nº do protocolo de cada trecho.',prazo:6,pt:'até 6 dias',ck:['TRT/ART assinada pelo responsável']},
  {n:6,t:'Em análise na companhia',c:'Em análise',d:'Acompanhe no site da companhia no mínimo 3 vezes por semana e anote a fase. Quando sair a resposta, registre aqui.'},
- {n:7,t:'GeoGrid',c:'GeoGrid',d:'Aprovado: documente o cabo no GeoGrid com o código da aprovação (nº do protocolo). Depois, solicite a vistoria.',prazo:3,pt:'até 3 dias',ck:['Cabo documentado no GeoGrid com o nº do protocolo']},
+ {n:66,t:'Reprovada com ajuste',c:'Reprovada c/ ajuste',d:'Anote o que precisa ajustar, mande para o engenheiro e, com o ajuste feito, protocole de novo. Se for reprovada outra vez, vira reprovada geral.',prazo:12,pt:'até 12 dias'},
+ {n:7,t:'Aprovado / GeoGrid',c:'Aprovado / GeoGrid',d:'Aprovado sem vistoria: documente o cabo no GeoGrid com o código da aprovação (nº do protocolo). Depois, solicite a vistoria.',prazo:3,pt:'até 3 dias',ck:['Cabo documentado no GeoGrid com o nº do protocolo']},
  {n:8,t:'Vistoria',c:'Vistoria',d:'Solicite a vistoria. O prazo da companhia é de 15 a 20 dias.',prazo:20,pt:'15 a 20 dias',ck:['Vistoria solicitada','Vistoria realizada']},
  {n:9,t:'Concluído',c:'Concluído',d:'Lançamento sem crise.'},
  {n:99,t:'Reprovada',c:'Reprovada',d:'Reprovada sem possibilidade de ajuste (ex.: excesso de ocupação).'}];
@@ -2641,7 +2643,7 @@ async function esSyncProj(s,status){esRotaSt(s,status);const ts=esTrechos(s);con
   for(const t of lista){const pid=(s.projIds||{})[t.i]||(t.i===0&&s.projId)||('s'+s.id+'t'+t.i);const mes=(t.dataProt||s.dataProtocolo||esHoje()).slice(0,7);
     const body={nome:s.nome+(lista.length>1||ts.length>1?' — '+(t.nome||'Trecho '+(t.i+1)):''),concessionaria:s.conc||'',cidade:s.cidade||'',metros:+t.metros||0,postes:+t.postes||0,mes,nota:t.protocolo,...(t.trt?{trt:t.trt}:{}),status:status||'ANÁLISE',solicitacao:s.id,alteradoEm:new Date().toISOString(),...(s.motivo?{motivo:s.motivo}:{})};
     try{const r=db.doc('regularizacao/'+pid);const x=await r.get();if(x.exists)await r.update(body);else await r.set({...body,criadoEm:new Date().toISOString()});if(!(s.projIds||{})[t.i])await db.doc('regsolic/'+s.id).update({projIds:{[t.i]:pid}});}catch(e){handleWriteErr(e);}}}
-async function esRotaSt(s,status){if(s&&s.rotaId&&S.rr[s.rotaId]&&['ANÁLISE','VISTORIADO 100%','REPROVADO','AGUARDANDO PROTOCOLO'].includes(status))try{await rrSave(s.rotaId,{status},true);}catch(e){}}
+async function esRotaSt(s,status){if(s&&s.rotaId&&S.rr[s.rotaId]&&['ANÁLISE','VISTORIADO 100%','REPROVADO','AGUARDANDO PROTOCOLO','APROVADO','REPROVADO COM AJUSTE'].includes(status))try{await rrSave(s.rotaId,{status},true);}catch(e){}}
 async function esStatusProj(s,status){if(!s.projIds&&!s.projId)return esSyncProj(s,status);await esSyncProj(s,status);}
 /* conferência geométrica */
 function esConfere(lines,exceto){if(!lines.length||!lines[0].length)return {m:0,achados:[]};const lat0=lines[0][0][0],lon0=lines[0][0][1],k=Math.cos(lat0*Math.PI/180)*111320,ky=110540;const P=([la,lo])=>[(lo-lon0)*k,(la-lat0)*ky];
@@ -2665,8 +2667,8 @@ function esEmail(s,eng){const sub=`Regularização de rede — ${s.nome}${s.cida
 async function esBaixarKmz(s){if(s&&s.kmz&&s.kmz.url){const u=await anxUrl(s.kmz.url);const a=document.createElement('a');a.href=u;a.download=s.kmz.nome||'rota.kmz';a.click();}else if(S.esNova&&S.esNova.file){const u=URL.createObjectURL(S.esNova.file);const a=document.createElement('a');a.href=u;a.download=S.esNova.file.name;a.click();}}
 /* projetos que já estão na lista entram na esteira pelo status */
 const esTemProt=s=>!!(String(s.protocolo||'').trim()||(s.trechos||[]).some(t=>String(t.protocolo||'').trim()));
-const esSemProtEt=(et,s)=>et>=6&&et<=8&&!esTemProt(s)?5:et;
-const esEtProj=st=>{st=normReg(st);return st==='VISTORIADO 100%'?9:st==='REPROVADO'||st==='ENCERRADO'?99:st==='APROVADO'?7:st==='ANÁLISE'?6:5;};
+const esSemProtEt=(et,s)=>((et>=6&&et<=8)||et===66)&&!esTemProt(s)?5:et;
+const esEtProj=st=>{st=normReg(st);return st==='VISTORIADO 100%'?9:st==='REPROVADO COM AJUSTE'?66:st==='REPROVADO'||st==='ENCERRADO'?99:st==='APROVADO'?7:st==='ANÁLISE'?6:5;};
 function esProjVirt(){if(!S.esProj)return [];const out=Object.entries(S.reg||{}).filter(([id,r])=>r&&!r.solicitacao).map(([id,r])=>({id:'p:'+id,pid:id,virt:1,nome:r.nome,cidade:r.cidade,conc:riConcDe(r),protocolo:r.nota,etapa:esSemProtEt(esEtProj(projStatus(r)),{protocolo:r.nota}),semProt:!String(r.nota||'').trim(),obs:r.obs||'',metros:+r.metros||0,postes:+r.postes||0,motivoSol:r.motivoSol||'',solicitante:r.solicitante||'',mes:r.mes,st:projStatus(r),motivo:r.motivo}));
   for(const [rid,r] of Object.entries(S.rr||{})){if(!r||r.tipo==='z'||r.solicitacao||rrProj(r))continue;const cid=rrCidade(rid,r)||'';const st=normReg(r.status||'');
     out.push({id:'r:'+rid,rid,virt:2,nome:r.nome||'Rota',cidade:cid,conc:(S.ri.cidades||{})[riCid(cid)]||'',protocolo:(r.protocolos||[]).join(' / '),etapa:esSemProtEt(esEtProj(st),{protocolo:(r.protocolos||[]).join(' ')}),semProt:!(r.protocolos||[]).length,obs:r.obsGestao||'',metros:+r.metros||0,postes:+r.postes||0,motivoSol:r.motivoSol||'',solicitante:r.solicitante||'',mes:r.mes||(r.protData||'').slice(0,7),st,motivo:r.motivo||''});}
@@ -2682,9 +2684,9 @@ function esCard(s){if(s.virt)return `<button class="es-card es-virt" data-sid="$
    ${s.etapa<9?`<span class="es-al">${a.c==='bad'?'⚠ ':a.c==='warn'?'◔ ':'● '}${esc(a.t)}</span>`:`<span class="es-al">${s.etapa===99?'✕ Reprovada':'✔ Concluída'}</span>`}</button>`;}
 function esSituacao(s){if(s.virt)return esc(regSt(s.st).label);const a=esAlerta(s);return s.etapa<9?`<span class="${a.c==='bad'?'es-tbad':a.c==='warn'?'es-twarn':''}">${(a.c==='bad'?'⚠ ':a.c==='warn'?'◔ ':'')+esc(a.t)}</span>`:(s.etapa===99?'Reprovada'+(s.motivo?' — '+esc(s.motivo):''):'Concluída');}
 function renderEsteira(){const box=$('#rg-est');if(!box)return;const ro=canWrite===false;const ym=mesAtual();const rot=S.esRot[ym]||{};
-  const lst=esLista();const at=lst.filter(s=>s.etapa<9);const conc=lst.filter(s=>s.etapa===9),rep=lst.filter(s=>s.etapa===99);
+  const lst=esLista();const at=lst.filter(s=>s.etapa<9||s.etapa===66);const conc=lst.filter(s=>s.etapa===9),rep=lst.filter(s=>s.etapa===99);
   const kmEnv=Object.values(S.es).filter(s=>s&&(s.criadaEm||'').slice(0,7)===ym).reduce((a,s)=>a+(+s.metros||0),0)/1000;const kmC=+rot.km||0;
-  const P=S.esPer;const sel=S.esStage;const etapas=ES_ETAPAS.filter(e=>e.n<9);
+  const P=S.esPer;const sel=S.esStage;const etapas=ES_ETAPAS.filter(e=>e.n<9||e.n===66);
   const tile=e=>{const cs=at.filter(s=>s.etapa===e.n);const bad=cs.filter(s=>!s.virt&&esAlerta(s).c==='bad').length;
     return `<button class="es-st ${sel===e.n?'on':''}" data-st="${e.n}" type="button" aria-pressed="${sel===e.n}"><span class="es-num">${e.n}</span><span class="es-sn">${esc(e.c)}</span><b class="es-cnt">${cs.length}</b><span class="es-sa">${bad?`⚠ ${bad} atrasada${bad>1?'s':''}`:(e.pt?esc(e.pt):'&nbsp;')}</span></button>`;};
   let corpo='';
@@ -2724,12 +2726,13 @@ function renderEsteira(){const box=$('#rg-est');if(!box)return;const ro=canWrite
   if(S.esSel)esDrawer();}
 
 /* ---- relatório de regularização (KPIs) ---- */
-const ES_CAT=[['prep','Em preparação','#56B4E9'],['aguard','Aguardando protocolo','#E69F00'],['analise','Em análise','#0072B2'],['aprov','Aprovada (GeoGrid/vistoria)','#009E73'],['vist','Vistoriada 100%','#1f6b3a'],['reprov','Reprovada','#D55E00']];
-const esCat=e=>e<=4?'prep':e===5?'aguard':e===6?'analise':e<=8?'aprov':e===9?'vist':'reprov';
+const ES_CAT=[['prep','Em preparação','#56B4E9'],['aguard','Aguardando protocolo','#E69F00'],['analise','Em análise','#0072B2'],['ajuste','Reprovada com ajuste','#CC79A7'],['aprov','Aprovada / GeoGrid (aguardando vistoria)','#009E73'],['vist','Vistoriada 100%','#1f6b3a'],['reprov','Reprovada','#D55E00']];
+const esCat=e=>e<=4?'prep':e===5?'aguard':e===6?'analise':e===66?'ajuste':e<=8?'aprov':e===9?'vist':'reprov';
 function esUniverso(){const real=Object.values(S.es||{}).filter(s=>s&&!s.arquivada).map(s=>({nome:s.nome,cidade:s.cidade,conc:s.conc,mes:s.mes||(s.dataProtocolo||'').slice(0,7)||(s.criadaEm||'').slice(0,7),etapa:esTemProt(s)||s.etapa<6?s.etapa:5,metros:+s.metros||0,postes:+s.postes||0,motivoSol:s.motivoSol||'',prot:s.protocolo||'',fonte:'Quadro'}));
   const virt=(()=>{const k=S.esProj;S.esProj=true;const v=esProjVirt();S.esProj=k;return v;})().map(s=>({nome:s.nome,cidade:s.cidade,conc:s.conc,mes:s.mes||'',etapa:s.etapa,metros:s.metros||0,postes:s.postes||0,motivoSol:s.motivoSol||'',prot:s.protocolo||'',fonte:s.virt===2?'Rota do mapa':'Lista de projetos'}));
   return [...real,...virt].filter(x=>!S.cidade||S.cidade==='todas'||cityKey(x.cidade||'')===S.cidade);}
 function esAgg(l){const o={n:l.length,km:0,postes:0,prot:0};ES_CAT.forEach(([k])=>o[k]=0);l.forEach(x=>{o[esCat(x.etapa)]++;o.km+=(x.metros||0)/1000;o.postes+=x.postes||0;if(String(x.prot||'').trim())o.prot++;});const dec=o.aprov+o.vist+o.reprov;o.taxa=dec?Math.round(100*(o.aprov+o.vist)/dec):null;return o;}
+
 function esRelatorio(){const host=$('#es-drawer');const U=esUniverso();const P=U.filter(x=>mesOk(x.mes));const A=esAgg(P);const per=mesTxt();
   const grp=(l,key,lab)=>{const m={};l.forEach(x=>{const k=key(x)||'—';(m[k]=m[k]||[]).push(x);});return Object.entries(m).map(([k,v])=>({k,lab:lab?lab(k):k,a:esAgg(v)}));};
   const tab=(tit,rows,first)=>`<h4 class="es-rh">${esc(tit)}</h4><div class="tablewrap"><table class="es-rtab"><thead><tr><th>${esc(first)}</th><th>Total</th><th>Protocoladas</th><th>Em análise</th><th>Aprovadas</th><th>Vistoriadas</th><th>Reprovadas</th><th>Aguard. protocolo</th><th>Aprovação</th><th>km</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.lab)}</b></td><td class="num">${fmtN(r.a.n)}</td><td class="num">${fmtN(r.a.prot)}</td><td class="num">${fmtN(r.a.analise)}</td><td class="num">${fmtN(r.a.aprov)}</td><td class="num">${fmtN(r.a.vist)}</td><td class="num">${fmtN(r.a.reprov)}</td><td class="num">${fmtN(r.a.aguard+r.a.prep)}</td><td class="num">${r.a.taxa==null?'—':r.a.taxa+'%'}</td><td class="num">${r.a.km.toLocaleString('pt-BR',{maximumFractionDigits:1})}</td></tr>`).join('')}</tbody></table></div>`;
@@ -2767,6 +2770,9 @@ async function esLerKmz(file){const txt=await readKml(file);const rs=rrParseKml(
   let cidade='';try{const p=lines[0][Math.floor(lines[0].length/2)];cidade=muniAt(p[0],p[1])||'';}catch(e){}
   const conf=esConfere(lines,null);const conc=cidade?((S.ri.cidades||{})[riCid(cidade)]||''):'';
   return {file,lines,nomes:rs.map(r=>r.nome),nome,cidade,conc,metros:conf.m,conf};}
+function esNotasHtml(notas,ro){return `<div class="es-box"><b>Anotações</b><ul class="es-notas">${(notas||[]).slice().reverse().map(n=>`<li><span>${esc(new Date(n.em).toLocaleDateString('pt-BR'))}</span> ${esc(n.t)}</li>`).join('')||'<li class="hint">Nenhuma anotação ainda.</li>'}</ul>
+  ${ro?'':`<div class="row" style="gap:8px;margin-top:6px"><textarea data-nota rows="2" class="grow" placeholder="ex.: reprovado por ...; solicitamos ... em dd/mm"></textarea><button class="btn" data-notaadd type="button">Salvar anotação</button></div>`}</div>`;}
+function esNotasWire(host,salvar,notas){const b=host.querySelector('[data-notaadd]');if(b)b.onclick=async()=>{const t=host.querySelector('[data-nota]').value.trim();if(!t)return;if(noEdit())return;await salvar([...(notas()||[]),{t,em:new Date().toISOString()}]);toast('Anotação salva');};}
 function esEmailBox(s){const E=esEngs();const eng=E[s.eng];const m=esEmail(s,eng);
   return `<div class="es-box"><b>Enviar ao engenheiro</b><div class="es-engs">${Object.entries(E).map(([k,v])=>`<label class="es-eng"><input type="radio" name="es-eng" value="${k}" ${(s.eng||'')===k?'checked':''}><span><b>${esc(v.nome)}</b><small>${esc(v.email||'e-mail não cadastrado')}</small></span></label>`).join('')}</div>
    ${eng?`<div class="es-mail"><div><span>Para</span> ${esc(m.para||'(cadastre o e-mail em Engenheiros)')}</div><div><span>Assunto</span> ${esc(m.sub)}</div><pre>${esc(m.body)}</pre></div>
@@ -2781,7 +2787,7 @@ function esTrechosHtml(s,modo){const ts=esTrechos(s);const ro=canWrite===false;
   const prot=modo==='protocolo';
   return `<div class="es-box"><div class="row"><b class="grow">Trechos (${ts.length})</b>${s.etapa>=2&&s.etapa<=5&&!ro?'<button class="btn small" data-ed="abrir" type="button">Separar / editar trechos</button>':''}</div>
    <div class="tablewrap" style="margin-top:6px"><table class="es-ttab"><thead><tr><th>Trecho</th><th>Metros</th><th>Postes</th>${prot||s.etapa>5?'<th>Nº TRT</th><th>Nº protocolo</th><th>Data</th>':''}</tr></thead><tbody>
-   ${ts.map((t,i)=>`<tr><td><i class="es-dot" style="background:${ES_COR[i%ES_COR.length]}"></i><input class="es-tin" data-ti="${i}" data-tk="nome" value="${esc(t.nome)}" ${ro?'disabled':''}></td><td class="num">${fmtN(t.metros)}</td><td><input class="es-tin sm" data-ti="${i}" data-tk="postes" inputmode="numeric" value="${esc(t.postes||'')}" ${ro?'disabled':''}></td>
+   ${ts.map((t,i)=>`<tr><td><i class="es-dot" style="background:${ES_COR[i%ES_COR.length]}"></i><input class="es-tin" data-ti="${i}" data-tk="nome" value="${esc(t.nome)}" ${ro?'disabled':''}></td><td class="num">${fmtN(t.metros)}</td><td><input class="es-tin sm" data-ti="${i}" data-tk="postes" inputmode="numeric" value="${esc(t.postes||'')}" ${ro||s.etapa>5?'disabled title="Postes ficam travados depois da TRT"':''}></td>
      ${prot||s.etapa>5?`<td><input class="es-tin" data-ti="${i}" data-tk="trt" value="${esc(t.trt||'')}" ${ro?'disabled':''}></td><td><input class="es-tin" data-ti="${i}" data-tk="protocolo" value="${esc(t.protocolo||'')}" ${ro?'disabled':''}></td><td><input class="es-tin" type="date" data-ti="${i}" data-tk="dataProt" value="${esc(t.dataProt||'')}" ${ro?'disabled':''}></td>`:''}</tr>`).join('')}</tbody></table></div></div>`;}
 function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite===false;const close=()=>{S.esSel=null;S.esEd=null;if(ES_MAP){ES_MAP.remove();ES_MAP=null;}host.innerHTML='';};
   const frame=(kick,tit,inner)=>`<div class="es-ov" data-close></div><aside class="es-dr" role="dialog" aria-label="${esc(tit)}"><div class="row"><div class="grow"><div class="es-kick dk">${kick}</div><h3 style="margin:2px 0 0">${esc(tit)}</h3></div><button class="btn small" data-close aria-label="Fechar">✕</button></div>${inner}</aside>`;
@@ -2800,9 +2806,10 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
       ${!(r.protocolos||[]).length&&et===5?'<div class="es-warnbox">⚠ <b>Sem nº de protocolo</b>: por isso está em Assinar e protocolar. Informe o protocolo ou escreva o motivo na observação.</div>':''}
       ${ls.length?'<div id="es-map" class="es-map"></div>':''}
       <dl class="kv"><dt>Cidade</dt><dd>${esc(cid)}</dd><dt>Companhia</dt><dd>${esc((S.ri.cidades||{})[riCid(cid)]||'')}</dd><dt>Protocolado em</dt><dd>${r.protData?esc(fmtData(r.protData)):''}</dd><dt>Metros</dt><dd>${fmtN(+r.metros||0)}</dd><dt>Postes</dt><dd>${fmtN(+r.postes||0)}</dd>${r.obs?`<dt>Comentário do KMZ</dt><dd class="pop-obs">${esc(r.obs)}</dd>`:''}</dl>
-      ${esVirtForm({prot:(r.protocolos||[]).join(' / '),st:r.status||'',solicitante:r.solicitante,motivoSol:r.motivoSol,obs:r.obsGestao})}`);
+      ${esVirtForm({prot:(r.protocolos||[]).join(' / '),st:r.status||'',solicitante:r.solicitante,motivoSol:r.motivoSol,obs:r.obsGestao})}${esNotasHtml(r.notas,ro)}`);
+    esNotasWire(host,async n=>{await rrSave(rid,{notas:n},true);setTimeout(esDrawer,60);},()=>(S.rr[rid]||{}).notas);
     fechar();if(ls.length)esMapa($('#es-map'),ls.map(c=>({c,t:0})),[],null);
-    host.querySelectorAll('[data-v]').forEach(i=>i.onchange=async()=>{if(noEdit())return;const k=i.dataset.v;const v=i.value.trim();const patch=k==='prot'?{protocolos:v?v.split(/\s*[\/;,]\s*/).filter(Boolean):[]}:k==='obs'?{obsGestao:v}:{[k]:v};
+    host.querySelectorAll('[data-v]').forEach(i=>i.onchange=async()=>{if(noEdit())return;const k=i.dataset.v;const v=i.value.trim();const patch=k==='prot'?{protocolos:v?v.split(/\s*[\/;,]\s*/).filter(Boolean):[]}:k==='obs'?{obsGestao:v}:{[k]:v};if(k==='status')patch.notas=[...((S.rr[rid]||{}).notas||[]),{t:'Status: '+regSt(v).label,em:new Date().toISOString()}];
       try{await rrSave(rid,patch,true);toast('Salvo');setTimeout(()=>{renderEsteira();},50);}catch(err){handleWriteErr(err);}});
     return;}
   if(String(S.esSel).startsWith('p:')){const pid=S.esSel.slice(2);const r=S.reg[pid];if(!r){close();return;}const et=esSemProtEt(esEtProj(projStatus(r)),{protocolo:r.nota});
@@ -2811,11 +2818,12 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
       ${!String(r.nota||'').trim()&&et===5?'<div class="es-warnbox">⚠ <b>Sem nº de protocolo</b>: por isso está em Assinar e protocolar. Informe o protocolo ou escreva o motivo na observação.</div>':''}
       ${ls.length?'<div id="es-map" class="es-map"></div>':''}
       <dl class="kv"><dt>Cidade</dt><dd>${esc(r.cidade||'')}</dd><dt>Companhia</dt><dd>${esc(riConcDe(r))}</dd><dt>Protocolado</dt><dd>${esc(mesLabel(r.mes||''))}</dd><dt>Metros</dt><dd>${fmtN(+r.metros||0)}</dd><dt>Postes</dt><dd>${fmtN(+r.postes||0)}</dd></dl>
-      ${esVirtForm({prot:r.nota||'',st:projStatus(r),solicitante:r.solicitante,motivoSol:r.motivoSol,obs:r.obs})}
+      ${esVirtForm({prot:r.nota||'',st:projStatus(r),solicitante:r.solicitante,motivoSol:r.motivoSol,obs:r.obs})}${esNotasHtml(r.notas,ro)}
       ${ro?'':'<div class="row es-del"><span class="grow"></span><button class="btn small es-danger" data-pdel>Excluir projeto da lista</button></div>'}`);
     fechar();if(ls.length)esMapa($('#es-map'),ls.map(c=>({c,t:0})),[],null);
-    host.querySelectorAll('[data-v]').forEach(i=>i.onchange=async()=>{if(noEdit())return;const k=i.dataset.v;const v=i.value.trim();const patch=k==='prot'?{nota:v}:{[k]:v};
+    host.querySelectorAll('[data-v]').forEach(i=>i.onchange=async()=>{if(noEdit())return;const k=i.dataset.v;const v=i.value.trim();const patch=k==='prot'?{nota:v}:{[k]:v};if(k==='status')patch.notas=[...((S.reg[pid]||{}).notas||[]),{t:'Status: '+regSt(v).label,em:new Date().toISOString()}];
       try{await db.doc('regularizacao/'+pid).update(patch);toast('Salvo');setTimeout(()=>{renderEsteira();},50);}catch(err){handleWriteErr(err);}});
+    esNotasWire(host,async n=>{try{await db.doc('regularizacao/'+pid).update({notas:n});setTimeout(esDrawer,60);}catch(err){handleWriteErr(err);}},()=>(S.reg[pid]||{}).notas);
     {const pd=host.querySelector('[data-pdel]');if(pd)pd.onclick=async()=>{if(!pd.dataset.ok){pd.dataset.ok=1;pd.textContent='Confirmar exclusão do projeto';return;}if(noEdit())return;try{await db.doc('regularizacao/'+pid).delete();toast('Projeto excluído');close();}catch(err){handleWriteErr(err);}};}
     return;}
   const nova=S.esSel==='__nova';const s=nova?{etapa:1,checks:{},status:'AGUARDANDO PROTOCOLO',mes:mesAtual(),...(S.esNova?{nome:S.esNova.nome,cidade:S.esNova.cidade,conc:S.esNova.conc,metros:S.esNova.metros}:{}),...(S.esNovaV||{})}:S.es[S.esSel];if(!s){close();return;}
@@ -2826,7 +2834,7 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
   const conf=nova?(S.esNova&&S.esNova.conf):(s.etapa<=2&&pecas.length&&!editando?esConfere(pecas.map(p=>p.c),s.id):null);
   const faltam=e.ck?e.ck.filter((_,i)=>!ck[i]):[];
   host.innerHTML=frame(nova?'NOVO PROJETO':'PROJETO',nova?'Novo projeto de regularização':(s.nome||'Solicitação'),`
-   ${nova?'':`<div class="es-steps">${ES_ETAPAS.filter(x=>x.n<99).map(x=>`<span class="${s.etapa===99?'':x.n<s.etapa?'f':x.n===s.etapa?'a':''}" title="${esc(x.t)}">${x.n<9?x.n:'✔'}</span>`).join('')}</div>`}
+   ${nova?'':`<div class="es-steps">${ES_ETAPAS.filter(x=>x.n<99&&x.n!==66).map(x=>{const ev=s.etapa===66?6.5:s.etapa;return x;}).map(x=>`<span class="${s.etapa===99?'':x.n<(s.etapa===66?6.5:s.etapa)?'f':x.n===s.etapa?'a':''}" title="${esc(x.t)}">${x.n<9?x.n:'✔'}</span>`).join('')}</div>`}
    <div class="es-et"><b>${e.n<9?'Etapa '+e.n+' — ':''}${esc(e.t)}</b><p>${esc(e.d)}</p>${!nova&&s.etapa<9?`<p class="es-et-al">${esc(esAlerta(s).t)}${e.pt?' · prazo '+esc(e.pt):''}</p>`:''}</div>
    ${nova?`<label class="es-drop"><input type="file" id="es-kmz" accept=".kmz,.kml" hidden ${ro?'disabled':''}><b>${S.esNova?'✔ '+esc(S.esNova.file.name):'Carregar o KMZ da rota'}</b><span>${S.esNova?'Clique para trocar o arquivo':'.kmz ou .kml — o sistema confere no mapa se ela já foi protocolada'}</span></label>`:''}
    ${pecas.length?`<div id="es-map" class="es-map ${editando?'big':''}"></div>${conf?`<div class="hint es-leg"><span style="color:#0b2f6b">┅ rota ${nova?'nova':'desta solicitação'}</span> · <span style="color:#1f8a4c">▬ vistoriada/aprovada</span> · <span style="color:#c88a00">▬ em análise</span> · <span style="color:#c42b2b">▬ reprovada</span> · <span style="color:#7a3ff0">▬ na esteira</span></div>`:''}`:''}
@@ -2834,7 +2842,7 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
    ${editando?esTrechosHtml(s,'editar'):''}
    ${!editando?`<div class="es-g">${f('nome','Projeto / rota','ex.: ATP_5210_26 - CAMPINAS','span2')}${nova?`<label class="fld"><span>Mês protocolado</span><input type="month" data-f="mes" value="${esc(s.mes||'')}" ${ro?'disabled':''}></label>`:''}<label class="fld"><span>Companhia</span><select data-f="conc" ${ro?'disabled':''}><option value=""></option>${cs.map(c=>`<option ${c===s.conc?'selected':''}>${esc(c)}</option>`).join('')}</select></label>${f('cidade','Cidade')}
      ${f('solicitante','Solicitado por','ex.: supervisor de manutenção')}<label class="fld"><span>Motivo da solicitação</span>${esMotSel(s.motivoSol||'',`data-f="motivoSol" ${ro?'disabled':''}`)}</label>
-     ${f('metros','Medição (m)',nova?'calculada pelo KMZ':'')}${nova||s.etapa>=2?f('postes','Postes'+(nova?'':' (informado pelo engenheiro)')):''}
+     ${f('metros','Medição (m)',nova?'calculada pelo KMZ':'')}${nova||s.etapa>=2?(s.etapa>5&&!nova?`<label class="fld"><span>Postes (travado depois da TRT)</span><input value="${esc(s.postes||'')}" disabled></label>`:f('postes','Postes'+(nova?'':' (informado pelo engenheiro)'))):''}
      ${nova?f('resp','Responsável pelo projeto','CAF')+f('operacao','Operação','CONTRATO')+f('nota','Atividade / nota técnica')+`<label class="fld"><span>Status</span><select data-f="status" ${ro?'disabled':''}>${REG_STATUS.map(x=>`<option value="${esc(x.id)}" ${x.id===s.status?'selected':''}>${esc(x.label)}</option>`).join('')}</select></label>`:''}
      <label class="fld span2"><span>Observação</span><textarea data-f="obs" rows="2" ${ro?'disabled':''}>${esc(s.obs||'')}</textarea></label></div>`:''}
    ${!nova&&!editando&&s.etapa<=2?esEmailBox(s):''}
@@ -2843,11 +2851,15 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
    ${!nova&&!editando&&e.n===6?`<div class="es-box"><b>Fase na companhia</b><div class="es-fases">${ES_FASES.map(x=>`<label class="es-eng"><input type="radio" name="es-fase" value="${esc(x)}" ${s.fase===x?'checked':''} ${ro?'disabled':''}><span><b>${esc(x)}</b></span></label>`).join('')}</div>
       <div class="row" style="margin-top:8px"><button class="btn" data-acomp ${ro?'disabled':''}>Acompanhei hoje no site</button>${s.ultAcomp?`<span class="hint">último: ${esc(fmtData(s.ultAcomp))}</span>`:''}</div></div>
      <div class="es-box"><b>Resposta da companhia</b><label class="fld" style="margin-top:6px"><span>Motivo (se reprovada)</span><input data-f="motivo" value="${esc(s.motivo||'')}" ${ro?'disabled':''}></label>
-      <div class="es-res"><button class="btn es-cta" data-res="aprovado" ${ro?'disabled':''}>✔ Aprovada → GeoGrid</button><button class="btn" data-res="ajuste" ${ro?'disabled':''}>↺ Reprovada com ajuste → ajustar e protocolar de novo</button><button class="btn" data-res="reprovada" ${ro?'disabled':''}>✕ Reprovada (sem ajuste)</button></div><p class="hint" style="margin:6px 0 0">Enquanto estiver em análise, ela fica nesta etapa.</p></div>`:''}
+      ${s.reap?'':`<label class="fld"><span>O que precisa ajustar (se reprovada com ajuste)</span><textarea data-ajt rows="3" placeholder="ex.: reprovado por falta de ... — solicitamos ... em dd/mm" ${ro?'disabled':''}></textarea></label>`}
+      <div class="es-res"><button class="btn es-cta" data-res="aprovado" ${ro?'disabled':''}>✔ Aprovada → Aprovado / GeoGrid</button>${s.reap?`<p class="hint" style="margin:0">Já teve ${s.reap} ajuste(s): se for reprovada de novo, vira reprovada geral.</p>`:`<button class="btn" data-res="ajuste" ${ro?'disabled':''}>↺ Reprovada com ajuste</button>`}<button class="btn" data-res="reprovada" ${ro?'disabled':''}>✕ Reprovada (geral)</button></div><p class="hint" style="margin:6px 0 0">Enquanto estiver em análise, ela fica nesta etapa.</p></div>`:''}
+   ${!nova&&!editando&&e.n===66?`<div class="es-box"><b>Ajuste pedido pela companhia</b><p style="margin:6px 0 0;white-space:pre-wrap">${esc(s.ajuste||'—')}</p></div>${esEmailBox({...s,obs:'AJUSTE SOLICITADO PELA COMPANHIA: '+(s.ajuste||'')})}
+     <div class="es-res"><button class="btn" data-ajenv ${ro?'disabled':''}>Ajuste enviado ao engenheiro</button><button class="btn es-cta" data-ajok ${ro?'disabled':''}>Ajuste feito → protocolar de novo</button><button class="btn" data-res="reprovada" ${ro?'disabled':''}>✕ Reprovada (geral)</button></div>`:''}
    ${!nova&&!editando&&s.kmz&&s.etapa>2?`<div class="row"><button class="btn small" data-kmz>Baixar o KMZ da rota</button><span class="hint">${esc(s.kmz.nome||'')}</span></div>`:''}
    ${editando?'':`<div class="es-act">${nova?`<div class="row">${S.esNova?`<button class="btn" data-criar="1" ${ro?'disabled':''}>Registrar</button>`:`<button class="btn" data-criar="1" ${ro?'disabled':''}>Cadastrar sem KMZ</button>`}<span class="grow"></span>${S.esNova?`<button class="btn es-cta" data-criar="env" ${ro?'disabled':''}>Registrar e preparar o e-mail →</button>`:''}</div><p class="hint" style="margin:6px 0 0">Rota nova: deixe o status "Aguardando protocolo" e ela começa na Verificação. Projeto antigo: escolha o status e ele entra direto na etapa certa.</p>`:
-     `${faltam.length&&s.etapa<9?`<p class="es-falta">Falta marcar: ${faltam.map(esc).join(' · ')}</p>`:''}<div class="row">${s.etapa>1&&s.etapa<99?'<button class="btn" data-mv="-1">← Voltar etapa</button>':''}${s.etapa===99?'<button class="btn" data-mv="re">↺ Reabrir</button>':''}<span class="grow"></span>
+     `${faltam.length&&s.etapa<9?`<p class="es-falta">Falta marcar: ${faltam.map(esc).join(' · ')}</p>`:''}<div class="row">${s.etapa>1&&s.etapa<99&&s.etapa!==66?'<button class="btn" data-mv="-1">← Voltar etapa</button>':''}${s.etapa===99?'<button class="btn" data-mv="re">↺ Reabrir</button>':''}<span class="grow"></span>
        ${s.etapa<=2?`<button class="btn" data-env ${ro?'disabled':''}>${s.enviadoEm?'Já enviei de novo':'Já enviei o e-mail'}</button>`:''}${s.etapa>=2&&s.etapa<9&&s.etapa!==6?`<button class="btn es-cta" data-mv="1">${faltam.length?'Avançar mesmo assim':'Avançar'}: ${esc(esEt(esProx(s.etapa)).t)} →</button>`:''}${s.etapa===9?'<button class="btn" data-arq>Arquivar</button>':''}</div>`}</div>`}
+   ${!nova&&!editando?esNotasHtml(s.notas,ro):''}
    ${!nova&&!editando?`<div class="row es-del"><span class="grow"></span><button class="btn small es-danger" data-del ${ro?'disabled':''}>Excluir solicitação</button></div>`:''}
    ${!nova&&!editando&&(s.hist||[]).length?`<details><summary class="hint">Histórico (${(s.hist||[]).length})</summary><ul class="es-hist">${(s.hist||[]).slice().reverse().map(h=>`<li><span>${esc(new Date(h.em).toLocaleDateString('pt-BR'))}</span> ${esc(h.t)}</li>`).join('')}</ul></details>`:''}`);
   fechar();
@@ -2891,13 +2903,16 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
   const ac=host.querySelector('[data-acomp]');if(ac)ac.onclick=()=>esSave(s.id,{ultAcomp:esHoje(),hist:H('Acompanhamento no site da companhia')});
   host.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{const r=b.dataset.res;const mot=(host.querySelector('[data-f=motivo]')||{}).value||'';const c=cur();
     if(r==='aprovado'){await esSave(s.id,{resultado:'aprovado',etapa:7,etapaDesde:esHoje(),hist:H('Aprovada pela companhia')});esSyncProj(c,'APROVADO');}
-    else if(r==='ajuste'){await esSave(s.id,{resultado:'ajuste',motivo:mot,reap:(c.reap||0)+1,etapa:5,etapaDesde:esHoje(),checks:{5:null},hist:H('Reprovada com ajuste'+(mot?' ('+mot+')':'')+' — ajustar e protocolar de novo')});esSyncProj(c,'REPROVADO');}
+    else if(r==='ajuste'){const aj=((host.querySelector('[data-ajt]')||{}).value||'').trim()||mot;if(!aj){toast('Escreva o que precisa ajustar');return;}await esSave(s.id,{resultado:'ajuste',motivo:mot,ajuste:aj,etapa:66,etapaDesde:esHoje(),notas:[...(c.notas||[]),{t:'Reprovada com ajuste: '+aj,em:new Date().toISOString()}],hist:H('Reprovada com ajuste — '+aj)});esSyncProj(c,'REPROVADO COM AJUSTE');}
     else{await esSave(s.id,{resultado:'reprovada',motivo:mot,etapa:99,etapaDesde:esHoje(),hist:H('Reprovada'+(mot?' ('+mot+')':''))});esSyncProj(c,'REPROVADO');}});
   host.querySelectorAll('[data-mv]').forEach(b=>b.onclick=async()=>{const c=cur();if(b.dataset.mv==='re'){await esSave(s.id,{etapa:6,etapaDesde:esHoje(),hist:H('Reaberta')});return;}
     const d=+b.dataset.mv;const to=d>0?esProx(c.etapa):c.etapa-1;
     if(d>0&&c.etapa===5){const ts=esTrechos(c);const sem=ts.filter(t=>!t.protocolo);if(sem.length){toast(`Informe o nº do protocolo de: ${sem.map(t=>t.nome).join(', ')}`);return;}}
     await esSave(s.id,{etapa:to,etapaDesde:esHoje(),hist:H((d>0?'Avançou para ':'Voltou para ')+esEt(to).t)});
     if(c.etapa===5&&d>0)esSyncProj(c,'ANÁLISE');if(c.etapa===8&&d>0)esSyncProj(c,'VISTORIADO 100%');});
+  esNotasWire(host,async n=>{await esSave(s.id,{notas:n});setTimeout(esDrawer,60);},()=>cur().notas);
+  const aje=host.querySelector('[data-ajenv]');if(aje)aje.onclick=async()=>{const c=cur();await esSave(s.id,{ajusteEnviadoEm:new Date().toISOString(),notas:[...(c.notas||[]),{t:'Ajuste enviado ao engenheiro'+(c.eng?' ('+(esEngs()[c.eng]||{}).nome+')':''),em:new Date().toISOString()}],hist:H('Ajuste enviado ao engenheiro')});toast('Registrado');};
+  const ajo=host.querySelector('[data-ajok]');if(ajo)ajo.onclick=async()=>{const c=cur();await esSave(s.id,{reap:(c.reap||0)+1,etapa:5,etapaDesde:esHoje(),checks:{5:null},hist:H('Ajuste feito — protocolar de novo')});esSyncProj(c,'AGUARDANDO PROTOCOLO');};
   const aq=host.querySelector('[data-arq]');if(aq)aq.onclick=()=>{esSave(s.id,{arquivada:true});close();};
   const dl=host.querySelector('[data-del]');if(dl)dl.onclick=async()=>{const c=cur();const pids=Object.values(c.projIds||{}).filter(p=>String(p).startsWith('s'+c.id));
     if(!dl.dataset.ok){dl.dataset.ok=1;dl.textContent=pids.length?`Confirmar: excluir a solicitação e ${pids.length} projeto(s) criados por ela`:'Confirmar exclusão';return;}
@@ -3622,6 +3637,11 @@ async function ingestEmails(list,prog){if(!db)throw new Error('banco indisponív
   for(const [mes,itens] of Object.entries(per)){const ref=db.doc('emails/'+mes);const s=await ref.get();if(s.exists)await ref.update({itens});else await ref.set({mes,itens});}
   return out;}
 window.GOM_INGEST=ingestEmails;
+window.GOM_POSTES=async m=>{if(canWrite===false)return {ok:false,erro:'sem permissão'};const ks=Object.keys(m||{}).filter(k=>/^\d{8,10}$/.test(k)&&+m[k]>0);const patch={};ks.forEach(k=>patch[k]=+m[k]);
+  for(let i=0;i<ks.length;i+=300){const part={};ks.slice(i,i+300).forEach(k=>part[k]=patch[k]);const r=db.doc('config/regpostes');const x=await r.get();if(x.exists)await r.update({map:part});else await r.set({map:part});}return {ok:true,gravados:ks.length};};
+window.GOM_REG_PROTOS=()=>{const o={};const add=(n,src)=>{(o[n]=o[n]||{rotas:[],projetos:[]})[src.t].push(src);};
+  for(const [rid,r] of Object.entries(S.rr||{})){if(!r||r.tipo==='z')continue;riNums((r.protocolos||[]).join(' ')).forEach(n=>add(n,{t:'rotas',nome:r.nome,cidade:rrCidade(rid,r)||'',status:r.status||'',postes:+r.postes||0,metros:+r.metros||0}));}
+  for(const r of Object.values(S.reg||{}))if(r)riNums(r.nota).forEach(n=>add(n,{t:'projetos',nome:r.nome,status:r.status||''}));return o;};
 window.GOM_STATUS=()=>({emails:emAll().length,notificacoes:itemsAll().length,rotaPronta:!!S.rota,ruasProntas:!!S.ruas,podeEditar:canWrite!==false});
 document.querySelectorAll('#lista-tabs [data-lt]').forEach(b=>b.onclick=()=>{S.emTab=b.dataset.lt;document.querySelectorAll('#lista-tabs [data-lt]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   $('#notif-box').hidden=S.emTab!=='notif';$('#email-box').hidden=S.emTab!=='email';if(S.emTab==='email'){if(!emAll().some(e=>emRevKey(e)==='revisar')&&S.emF.rev==='revisar')S.emF.rev='todos';renderEmails();}});
