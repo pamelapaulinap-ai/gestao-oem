@@ -3639,6 +3639,11 @@ async function ingestEmails(list,prog){if(!db)throw new Error('banco indisponív
 window.GOM_INGEST=ingestEmails;
 window.GOM_POSTES=async m=>{if(canWrite===false)return {ok:false,erro:'sem permissão'};const ks=Object.keys(m||{}).filter(k=>/^\d{8,10}$/.test(k)&&+m[k]>0);const patch={};ks.forEach(k=>patch[k]=+m[k]);
   for(let i=0;i<ks.length;i+=300){const part={};ks.slice(i,i+300).forEach(k=>part[k]=patch[k]);const r=db.doc('config/regpostes');const x=await r.get();if(x.exists)await r.update({map:part});else await r.set({map:part});}return {ok:true,gravados:ks.length};};
+/* postes da planilha nas rotas cujo protocolo tem uma rota só (as de várias ruas ficam para levantamento manual) */
+window.GOM_POSTES_ROTAS=async m=>{if(canWrite===false)return {ok:false};const cnt={};for(const r of Object.values(S.rr||{}))if(r&&r.tipo!=='z')riNums((r.protocolos||[]).join(' ')).forEach(n=>cnt[n]=(cnt[n]||0)+1);
+  const por={};let n=0,multi=0;for(const [rid,r] of Object.entries(S.rr||{})){if(!r||r.tipo==='z'||+r.postes)continue;const ns=riNums((r.protocolos||[]).join(' '));const v=ns.map(x=>m[x]).find(x=>x!=null);if(v==null)continue;if(ns.some(x=>cnt[x]>1)){multi++;continue;}(por[r._doc]=por[r._doc]||{})[rid]={postes:+v};n++;}
+  for(const [doc,ro] of Object.entries(por)){const ks=Object.keys(ro);for(let i=0;i<ks.length;i+=150){const part={};ks.slice(i,i+150).forEach(k=>part[k]=ro[k]);await db.doc('rotasreg/'+doc).update({rotas:part});}}
+  return {ok:true,rotasPreenchidas:n,rotasDeProtocoloRepetido:multi};};
 window.GOM_REG_PROTOS=()=>{const o={};const add=(n,src)=>{(o[n]=o[n]||{rotas:[],projetos:[]})[src.t].push(src);};
   for(const [rid,r] of Object.entries(S.rr||{})){if(!r||r.tipo==='z')continue;riNums((r.protocolos||[]).join(' ')).forEach(n=>add(n,{t:'rotas',nome:r.nome,cidade:rrCidade(rid,r)||'',status:r.status||'',postes:+r.postes||0,metros:+r.metros||0}));}
   for(const r of Object.values(S.reg||{}))if(r)riNums(r.nota).forEach(n=>add(n,{t:'projetos',nome:r.nome,status:r.status||''}));return o;};
