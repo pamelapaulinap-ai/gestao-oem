@@ -1079,7 +1079,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .es-rot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}.es-rot h4{margin:0 0 6px}
 .es-ck{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13.5px}
 .es-ov{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:1500;backdrop-filter:blur(1px)}
-.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);z-index:1501;padding:20px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;border-left:5px solid #8fd04c}
+.es-dr{position:fixed;top:0;right:0;bottom:0;width:min(100vw,max(50vw,620px));background:var(--surface);z-index:1501;padding:20px;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;border-left:5px solid #8fd04c}
 .es-steps{display:flex;gap:3px}.es-steps span{flex:1;text-align:center;font-size:11px;font-weight:700;padding:4px 0;border-radius:4px;background:var(--line);color:var(--fg-3)}
 .es-steps span.f{background:#cfe89a;color:#0b1a13}.es-steps span.a{background:#0b1a13;color:#c4e04a}
 .es-et{background:linear-gradient(135deg,#0b1a13,#183a26);color:#e9f2ea;border-radius:10px;padding:12px 14px}.es-et b{color:#fff}.es-et p{margin:4px 0 0;font-size:13px}.es-et-al{color:#c4e04a!important;font-weight:600}
@@ -2067,11 +2067,12 @@ const rrFCE=(rid,r)=>filtCE(rrConc(rid,r),r.eng||'');
 function fceHtml(p){const E=esEngs();return `<label class="fld es-fld es-fsel"><span>Companhia</span><select id="${p}-fc"><option value="todas">Todas</option>${riConcs().map(c=>`<option ${c===S.fConc?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label class="fld es-fld es-fsel"><span>Engenheiro</span><select id="${p}-fe"><option value="todos">Todos</option>${Object.entries(E).map(([k,v])=>`<option value="${esc(k)}" ${k===S.fEng?'selected':''}>${esc(v.nome||k)}</option>`).join('')}<option value="sem" ${S.fEng==='sem'?'selected':''}>Sem engenheiro</option></select></label>`;}
 function fceWire(p){const a=$('#'+p+'-fc'),b=$('#'+p+'-fe');const go=()=>{RRF.page=0;drawReg();if(p==='sr'){renderSideReg();return;}if(S.rgTab==='est')renderEsteira();else renderRRList();};if(a)a.onchange=()=>{S.fConc=a.value;go();};if(b)b.onchange=()=>{S.fEng=b.value;go();};}
 /* ---- rotas agrupadas por protocolo: o protocolo é a unidade (postes, mês, status); as ruas ficam dentro ---- */
+const rrNums=r=>r&&r.solicitacao?[...new Set((r.protocolos||[]).flatMap(p=>String(p).match(/\d{4,}/g)||[]))]:riNums(((r&&r.protocolos)||[]).join(' '));
 function rrGrupos(){const ids=Object.keys(S.rr||{});const par={};const f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};const u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a;};
-  const byN={};for(const id of ids){par[id]=id;const r=S.rr[id];if(!r||r.tipo==='z')continue;for(const n of riNums((r.protocolos||[]).join(' '))){if(byN[n])u(byN[n],id);else byN[n]=id;}}
+  const byN={};for(const id of ids){par[id]=id;const r=S.rr[id];if(!r||r.tipo==='z')continue;for(const n of rrNums(r)){if(byN[n])u(byN[n],id);else byN[n]=id;}}
   const g={};for(const id of ids){const k=f(id);(g[k]=g[k]||[]).push(id);}return Object.values(g);}
 const RR_ST_ORD=['REPROVADO','REPROVADO COM AJUSTE','ANÁLISE','AGUARDANDO PROTOCOLO','APROVADO','VISTORIADO 100%'];
-function rrGrupoInfo(ids){const rs=ids.map(id=>({id,...S.rr[id]}));const nums=[...new Set(rs.flatMap(r=>riNums((r.protocolos||[]).join(' '))))];
+function rrGrupoInfo(ids){const rs=ids.map(id=>({id,...S.rr[id]}));const nums=[...new Set(rs.flatMap(r=>rrNums(r)))];
   const cnt={};rs.forEach(r=>{const st=r.status||'';cnt[st]=(cnt[st]||0)+1;});const sts=Object.keys(cnt);
   const rp=S.rpostes||{};const pp=nums.map(n=>rp[n]).find(v=>v!=null);const postes=pp!=null?+pp:rs.reduce((a,r)=>a+(+r.postes||0),0);
   const meses=rs.map(rrProtMes).filter(Boolean).sort();const cids=[...new Set(rs.map(r=>rrCidade(r.id,r)).filter(Boolean))];
@@ -2726,11 +2727,22 @@ function esAlerta(s){const e=esEt(s.etapa);const d=esDias(s.etapaDesde);
   return {c:'',t:`${d} dia${d===1?'':'s'} na etapa`};}
 async function esSave(id,patch){if(noEdit())return false;try{const r=db.doc('regsolic/'+id);const x=await r.get();if(x.exists)await r.update({...patch,...stamp()});else await r.set({...patch,...stamp()});if(!patch.v3&&patch.etapa!=null)r.update({v3:true}).catch(()=>{});return true;}catch(e){handleWriteErr(e);return false;}}
 /* cada trecho protocolado vira um projeto na lista (conta na fatura) */
-async function esSyncProj(s,status){esRotaSt(s,status);const ts=esTrechos(s);const comProt=ts.map((t,i)=>({...t,i})).filter(t=>t.protocolo);if(!comProt.length&&!s.protocolo)return;
+async function esSyncProj(s,status){esRotaSt(s,status);esSyncRotas(s,status);const ts=esTrechos(s);const comProt=ts.map((t,i)=>({...t,i})).filter(t=>t.protocolo);if(!comProt.length&&!s.protocolo)return;
   const lista=comProt.length?comProt:[{i:0,protocolo:s.protocolo,dataProt:s.dataProtocolo,metros:+s.metros||0,postes:+s.postes||0,nome:''}];
   for(const t of lista){const pid=(s.projIds||{})[t.i]||(t.i===0&&s.projId)||('s'+s.id+'t'+t.i);const mes=(t.dataProt||s.dataProtocolo||esHoje()).slice(0,7);
     const body={nome:s.nome+(lista.length>1||ts.length>1?' — '+(t.nome||'Trecho '+(t.i+1)):''),concessionaria:s.conc||'',cidade:s.cidade||'',metros:+t.metros||0,postes:+t.postes||0,mes,nota:t.protocolo,...(t.trt?{trt:t.trt}:{}),status:status||'ANÁLISE',solicitacao:s.id,alteradoEm:new Date().toISOString(),...(s.motivo?{motivo:s.motivo}:{})};
     try{const r=db.doc('regularizacao/'+pid);const x=await r.get();if(x.exists)await r.update(body);else await r.set({...body,criadoEm:new Date().toISOString()});if(!(s.projIds||{})[t.i])await db.doc('regsolic/'+s.id).update({projIds:{[t.i]:pid}});}catch(e){handleWriteErr(e);}}}
+const ES_ST_ET=e=>e===66?'REPROVADO COM AJUSTE':e===7||e===8?'APROVADO':e===9?'VISTORIADO 100%':e===99?'REPROVADO':'ANÁLISE';
+/* trechos da esteira com protocolo viram rotas em Projetos e rotas (um protocolo por trecho), no doc rotasreg/esq */
+async function esSyncRotas(s,status){if(!s||!s.id||canWrite===false)return;const ts=esTrechos(s);const ps=esPecas(s);const pre='es'+String(s.id).replace(/[^A-Za-z0-9]/g,'')+'t';const novo={};const pm={};
+  ts.forEach((t,i)=>{const prot=String(t.protocolo||(i===0&&ts.length===1?s.protocolo:'')||'').trim();if(!prot)return;const pp=ps.filter(p=>(p.t||0)===i&&p.c&&p.c.length>1);const mes=(t.dataProt||s.dataProtocolo||esHoje()).slice(0,7);
+    pp.forEach((p,j)=>{novo[pre+i+'p'+j]={nome:(s.nome||'Projeto')+' — '+(t.nome||'Trecho '+(i+1)),protocolos:prot.split(/\s*[\/;,]\s*/).filter(Boolean),coords:flatC(p.c),tipo:'l',status:status||ES_ST_ET(s.etapa),metros:Math.round(esLen(p.c)),cidade:String(s.cidade||'').toUpperCase(),conc:s.conc||'',eng:s.eng||'',protMes:mes,solicitacao:s.id,trecho:i,...(t.trt?{trt:t.trt}:{}),...(s.motivoSol?{motivoSol:s.motivoSol}:{}),...(s.solicitante?{solicitante:s.solicitante}:{}),alteradoEm:new Date().toISOString()};});
+    if(+t.postes)(String(prot).match(/\d{4,}/g)||[]).forEach(n=>pm[n]=+t.postes);});
+  const velhos=Object.keys(S.rr||{}).filter(k=>k.startsWith(pre)&&S.rr[k]._doc==='esq'&&!novo[k]);const upd={...novo};velhos.forEach(k=>upd[k]=null);if(!Object.keys(upd).length)return;
+  try{const ref=db.doc('rotasreg/esq');const x=await ref.get();if(x.exists)await ref.update({rotas:upd});else await ref.set({rotas:novo});if(Object.keys(pm).length)await db.doc('config/regpostes').set({map:pm},{merge:true});}catch(e){handleWriteErr(e);}}
+const ES_SYNCED=new Set();
+function esSyncCheck(){clearTimeout(esSyncCheck._t);esSyncCheck._t=setTimeout(()=>{if(canWrite===false||!S.rr)return;const tem=new Set(Object.values(S.rr).map(r=>r.solicitacao).filter(Boolean));
+  for(const x of Object.values(S.es||{})){if(!x||x.arquivada||!(x.etapa>=6)||ES_SYNCED.has(x.id))continue;ES_SYNCED.add(x.id);if(!tem.has(x.id)&&esTrechos(x).some(t=>t.protocolo))esSyncRotas(x,ES_ST_ET(x.etapa));}},1500);}
 async function esRotaSt(s,status){if(s&&s.rotaId&&S.rr[s.rotaId]&&['ANÁLISE','VISTORIADO 100%','REPROVADO','AGUARDANDO PROTOCOLO','APROVADO','REPROVADO COM AJUSTE'].includes(status))try{await rrSave(s.rotaId,{status},true);}catch(e){}}
 async function esStatusProj(s,status){if(!s.projIds&&!s.projId)return esSyncProj(s,status);await esSyncProj(s,status);}
 /* conferência geométrica */
@@ -3853,7 +3865,7 @@ const banner=t=>{const b=$('#banner');b.textContent=t;b.hidden=!t;};
   if(canWrite===false)banner('Você está no modo leitura: pode consultar, mas não alterar status nem enviar arquivos.');
   if(!db){banner('Banco de dados indisponível nesta visualização: o mapa mostra só a rota base.');loadRota(null);loadRuas(null);return;}
   let first=true;
-  db.collection('regsolic').onSnapshot(q=>{const o={};q.docs.forEach(d=>{const x={...d.data(),id:d.id};if(!x.v3){const m={7:6,8:7,9:8,10:x.resultado==='encerrada'?99:9};if(m[x.etapa])x.etapa=m[x.etapa];}o[d.id]=x;});S.es=o;if(canWrite!==false)Object.values(o).forEach(x=>{if(x.etapa>=6&&x.etapa<=8&&!esTemProt(x)&&!x._fixP){x._fixP=1;x.etapa=5;db.doc('regsolic/'+x.id).update({etapa:5,etapaDesde:esHoje(),hist:[...(x.hist||[]),{t:'Sem nº de protocolo — voltou para Assinar e protocolar',em:new Date().toISOString()}]}).catch(()=>{});}});if(curView==='regular'&&S.rgTab==='est'&&!esDigitando())renderEsteira();},()=>{});
+  db.collection('regsolic').onSnapshot(q=>{setTimeout(esSyncCheck,50);const o={};q.docs.forEach(d=>{const x={...d.data(),id:d.id};if(!x.v3){const m={7:6,8:7,9:8,10:x.resultado==='encerrada'?99:9};if(m[x.etapa])x.etapa=m[x.etapa];}o[d.id]=x;});S.es=o;if(canWrite!==false)Object.values(o).forEach(x=>{if(x.etapa>=6&&x.etapa<=8&&!esTemProt(x)&&!x._fixP){x._fixP=1;x.etapa=5;db.doc('regsolic/'+x.id).update({etapa:5,etapaDesde:esHoje(),hist:[...(x.hist||[]),{t:'Sem nº de protocolo — voltou para Assinar e protocolar',em:new Date().toISOString()}]}).catch(()=>{});}});if(curView==='regular'&&S.rgTab==='est'&&!esDigitando())renderEsteira();},()=>{});
   db.doc('config/regrotina').onSnapshot(s=>{S.esRot=s.exists?(s.data()||{}):{};if(curView==='regular'&&S.rgTab==='est'&&!esDigitando())renderEsteira();},()=>{});
   db.doc('config/regpostes').onSnapshot(s=>{S.rpostes=s.exists?((s.data()||{}).map||{}):{};if(curView==='regular'&&!document.activeElement.closest('#rr-list input'))renderRRList();if(curView==='regular'&&S.rgTab==='info')riInfoHtml();},()=>{});
   db.doc('config/reginfo').onSnapshot(s=>{S.ri=s.exists?(s.data()||{}):{};if(curView==='regular'&&S.rgTab!=='proj'&&!document.activeElement.closest('#rg-info input,#rg-info textarea'))renderRegInfo();},()=>{});
@@ -3869,7 +3881,7 @@ const banner=t=>{const b=$('#banner');b.textContent=t;b.hidden=!t;};
   db.doc('config/emails').onSnapshot(s=>{S.emCfg=s.exists?s.data():null;if(curView==='lista')renderEmails();},()=>{});
   db.collection('emails').onSnapshot(q=>{const o={};q.docs.forEach(d=>{const it=(d.data()||{}).itens||{};for(const k in it)if(it[k])o[k]={...it[k],id:k,mes:d.id};});S.emails=o;emBadge();if(curView==='lista')renderEmails();},()=>{});
   db.collection('regularizacao').onSnapshot(async q=>{const r={};q.docs.forEach(d=>r[d.id]=d.data());S.reg=r;PROJ_IDX=null;await Promise.all(Object.entries(r).map(([id,v])=>loadRegGeo(id,v.assetId)));buildMesSelect();drawReg();renderView();},()=>{});
-  db.collection('rotasreg').onSnapshot(q=>{const o={};q.docs.forEach(d=>{const rs=(d.data().rotas)||{};for(const k in rs)if(rs[k])o[k]={...rs[k],_doc:d.id};});S.rr=o;drawReg();if(curView==='regular')renderRRList();if(curView==='dash'&&mini)drawMini();},()=>{});
+  db.collection('rotasreg').onSnapshot(q=>{const o={};q.docs.forEach(d=>{const rs=(d.data().rotas)||{};for(const k in rs)if(rs[k])o[k]={...rs[k],_doc:d.id};});S.rr=o;drawReg();if(curView==='regular')renderRRList();esSyncCheck();if(curView==='dash'&&mini)drawMini();},()=>{});
   finInit();
   db.collection('rotas_hist').onSnapshot(q=>{const h={};q.docs.forEach(d=>h[d.id]=d.data());S.hist=h;buildMesSelect();renderView();},()=>{});
 })();
