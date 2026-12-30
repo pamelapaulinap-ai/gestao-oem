@@ -1138,6 +1138,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .es-fsel select{min-width:130px}.pr-pipe{gap:10px}.pr-pipe .es-st,.pr-pipe .es-st:first-child{clip-path:none!important;border-radius:12px;padding:12px 14px;min-height:92px}.pr-pipe .es-sn{margin-top:2px}
 .rri-det{margin-top:16px;border-top:1px solid #e3ebe6;padding-top:10px}.rri-det>summary{cursor:pointer;font-size:12px;color:#6b7a72}
 .es-relf .fld{min-width:170px}.es-relf select{width:100%}
+.es-aj{border-color:#CC79A7;background:#fbf2f7}
 </style>
 </head>
 <body>
@@ -2074,19 +2075,20 @@ function renderRRList(){const box=$('#rr-list');if(!box)return;const ib=$('#rri-
      <td>${esc(g.cidade||'—')}</td><td>${esc(g.concs.join(', ')||'—')}</td><td><input type="month" data-gm value="${esc(g.mes)}" ${ro} aria-label="Mês do protocolo" style="width:140px"></td><td class="r num"><b>${fmtN(g.metros)}</b></td>
      <td class="r num"><b>${g.postes?fmtN(g.postes):'—'}</b></td>
      <td>${g.zona?esc(rrSt(g.rs[0].status).label):statusCtl(g.st,g.st==='REPROVADO'?g.rs[0].motivo:'',ro,'data-gs="1"')}${g.parcial?'<div class="rr-parc">Parcialmente reprovado</div>':''}${g.resumo?`<div class="hint">${esc(g.resumo)}</div>`:''}</td>
-     <td class="r num">${g.rs.length}</td><td><button class="btn small" data-ggo>Ver no mapa</button></td></tr>${op?sub(g):''}`;}).join('')}</tbody></table></div>
+     <td class="r num">${g.rs.length}</td><td style="white-space:nowrap"><button class="btn small es-cta" data-ginfo type="button">Informações</button> <button class="btn small" data-ggo>Ver no mapa</button></td></tr>${op?sub(g):''}`;}).join('')}</tbody></table></div>
    ${all.length>per?`<div class="row" style="margin-top:8px"><button class="btn small" data-pg="-1" ${RRF.page?'':'disabled'}>Anteriores</button><span class="hint">${RRF.page*per+1}–${Math.min(all.length,(RRF.page+1)*per)} de ${fmtN(all.length)} protocolos</span><button class="btn small" data-pg="1" ${(RRF.page+1)*per<all.length?'':'disabled'}>Próximos</button></div>`:''}`;
   const gOf=tr=>{const k=tr.dataset.g;return all.find(g=>g.ids[0]===k);};
   box.querySelectorAll('tr.rr-grp').forEach(tr=>{const g=gOf(tr);if(!g)return;const k=tr.dataset.g;
     const tg=()=>{RRF.open[k]=!RRF.open[k];renderRRList();};tr.querySelector('[data-tg]').onclick=e=>{e.stopPropagation();tg();};
-    tr.onclick=e=>{if(e.target.closest('input,select,button,a,label'))return;tg();};
+    tr.onclick=e=>{if(e.target.closest('input,select,button,a,label'))return;S.esSel='g:'+k;esDrawer();};
+    {const bi=tr.querySelector('[data-ginfo]');if(bi)bi.onclick=e=>{e.stopPropagation();S.esSel='g:'+k;esDrawer();};}
     const gm=tr.querySelector('[data-gm]');if(gm)gm.onchange=()=>rrSaveMany(g.ids,{protMes:gm.value,protData:null},'Mês salvo no protocolo');
     const gp=tr.querySelector('[data-gp]');if(gp)gp.onchange=async()=>{if(noEdit())return;const v=Math.round(num(gp.value))||0;if(!g.nums.length){if(g.ids.length===1)return rrSave(g.ids[0],{postes:v});toast('Informe o número do protocolo antes dos postes');return;}const m={};g.nums.forEach(n=>m[n]=v);try{await db.doc('config/regpostes').set({map:m},{merge:true});toast('Postes salvos no protocolo');}catch(e){handleWriteErr(e);}};
-    wireStatus(tr,'[data-gs]',(s,st,mot)=>rrSaveMany(g.ids,{status:st,motivo:mot},g.ids.length>1?'Status aplicado às '+g.ids.length+' rotas':'Rota salva'));
+    wireStatus(tr,'[data-gs]',async(s,st,mot)=>{await rrSaveMany(g.ids,{status:st,motivo:mot},g.ids.length>1?'Status aplicado às '+g.ids.length+' rotas':'Rota salva');if(st==='REPROVADO COM AJUSTE'){S.esAjFoco=true;S.esSel='g:'+k;setTimeout(esDrawer,150);}});
     const go=tr.querySelector('[data-ggo]');if(go)go.onclick=e=>{e.stopPropagation();const ll=g.rs.flatMap(r=>rrCoords(r));if(!ll.length)return;showView('mapa');setCamada(S.camada==='notif'?'reg':S.camada);map.fitBounds(L.latLngBounds(ll).pad(.3),{maxZoom:18});const c=rrCoords(g.rs[0]);setTimeout(()=>rrPopup(g.ids[0],c[Math.floor(c.length/2)]),400);};});
   box.querySelectorAll('tr.rr-sub').forEach(tr=>{const id=tr.dataset.id;const r=S.rr[id];if(!r)return;
     const ci=tr.querySelector('[data-rrc]');if(ci)ci.onchange=()=>rrSave(id,{cidade:ci.value.trim().toUpperCase()});
-    wireStatus(tr,'[data-rrs]',(s,st,mot)=>rrSave(id,{status:st,motivo:mot}));
+    wireStatus(tr,'[data-rrs]',async(s,st,mot)=>{await rrSave(id,{status:st,motivo:mot});if(st==='REPROVADO COM AJUSTE'){S.esAjFoco=true;S.esSel='g:'+id;setTimeout(esDrawer,150);}});
     const fu=tr.querySelector('[data-rrxu]');if(fu)fu.onchange=()=>{const f=fu.files[0];fu.value='';if(f)rrAnexar(id,f);};
     tr.querySelectorAll('[data-rrxd]').forEach(b=>b.onclick=async()=>{if(noEdit())return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Remover?';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='✕';}},4000);return;}const L=(r.anexos||[]).filter((_,j)=>j!==+b.dataset.rrxd);await rrSave(id,{anexos:L});});
     const go=tr.querySelector('[data-go]');if(go)go.onclick=()=>{const ll=rrCoords(S.rr[id]);showView('mapa');setCamada(S.camada==='notif'?'reg':S.camada);map.fitBounds(L.latLngBounds(ll).pad(.4),{maxZoom:18});setTimeout(()=>rrPopup(id,ll[Math.floor(ll.length/2)]),400);};});
@@ -2521,13 +2523,13 @@ async function riSave(patch,doc='config/reginfo'){if(noEdit())return false;try{c
 function riConcs(){const s=new Set(RI_CONC0);Object.keys(S.ri.fatura||{}).forEach(c=>s.add(c));Object.values(S.reg||{}).forEach(r=>{const c=riConcDe(r);if(c)s.add(c);});return [...s];}
 
 /* ---- postes por protocolo: lista de projetos + rotas do mapa + quadro, cada protocolo conta uma vez ---- */
-function riPostesProt(){const M=(S.rpostes||{});const vistos={};const out={porConc:{},semPostes:0,itens:0};const rank=st=>st==='VISTORIADO 100%'?4:st==='APROVADO'?3:st==='ANÁLISE'?2:1;
+function riPostesProt(){const M=(S.rpostes||{});const vistos={};const out={porConc:{},anal:{},semPostes:0,itens:0};const rank=st=>st==='VISTORIADO 100%'?4:st==='APROVADO'?3:st==='ANÁLISE'?2:1;
   const add=(prot,st,conc,cidade,postes)=>{const ns=riNums(prot);if(!ns.length)return;const k=ns.slice().sort()[0];const p=ns.map(n=>M[n]).find(v=>v!=null);const val=p!=null?+p:(+postes||0);
     const o=vistos[k];if(!o||rank(st)>rank(o.st)||(!o.postes&&val))vistos[k]={st:o&&rank(o.st)>rank(st)?o.st:st,conc:conc||(o&&o.conc)||'',cidade:cidade||(o&&o.cidade)||'',postes:Math.max(val,o?o.postes:0)};};
   for(const r of Object.values(S.reg||{}))if(r)add(r.nota,normReg(projStatus(r)),riConcDe(r),r.cidade,r.postes);
   for(const [rid,r] of Object.entries(S.rr||{})){if(!r||r.tipo==='z')continue;const cid=rrCidade(rid,r)||'';add((r.protocolos||[]).join(' / '),normReg(r.status||''),rrConc(rid,r),cid,r.postes);}
   for(const x of Object.values(S.es||{})){if(!x)continue;(x.trechos||[]).forEach(t=>t.protocolo&&add(t.protocolo,x.etapa===9?'VISTORIADO 100%':x.etapa>=7&&x.etapa<9?'APROVADO':x.etapa===99?'REPROVADO':'ANÁLISE',x.conc,x.cidade,t.postes));}
-  for(const v of Object.values(vistos)){if(!riConta(v.st))continue;const c=v.conc||'Sem companhia';out.porConc[c]=(out.porConc[c]||0)+v.postes;out.itens++;if(!v.postes)out.semPostes++;}
+  for(const v of Object.values(vistos)){if(v.st==='ANÁLISE'){const c=v.conc||'Sem companhia';out.anal[c]=(out.anal[c]||0)+v.postes;}if(!riConta(v.st))continue;const c=v.conc||'Sem companhia';out.porConc[c]=(out.porConc[c]||0)+v.postes;out.itens++;if(!v.postes)out.semPostes++;}
   return out;}
 /* importar planilha protocolo -> postes */
 function riLerPostes(wb){const out={};let n=0;for(const nm of wb.SheetNames){const R=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null});let cp=-1,cn=-1,h0=0;
@@ -2588,11 +2590,11 @@ function riInfoHtml(){S.riConta='aprov';const box=$('#rg-info');const ro=canWrit
   /* postes protocolados por companhia (sistema = lista de projetos) e na planilha */
   const pPla={},cid={};const RP=riPostesProt();const pSis=RP.porConc;
   for(const p of (S.rp&&S.rp.projetos)||[]){if(!riConta(p.status))continue;const c=p.conc||((ri.cidades||{})[riCid(p.cidade)])||'Sem companhia';pPla[c]=(pPla[c]||0)+(p.postes||0);const k=p.cidade||'—';(cid[k]=cid[k]||{s:0,p:0,c}).p+=(p.postes||0);}
-  const fat=ri.fatura||{};let T={pf:0,vf:0,ps:0,pp:0,ve:0};
+  const fat=ri.fatura||{};let T={pf:0,vf:0,ps:0,pp:0,ve:0,pa:0,va:0};
   const linhas=cs.map(c=>{const f=fat[c]||{};const vp=+f.valorPonto||0,pf=f.pontos!=null?+f.pontos:null;const vf=pf!=null?pf*vp:null;const ps=pSis[c]||0,pp=pPla[c]||0;const dif=pf!=null?pf-ps:null;
-    T.pf+=pf||0;T.vf+=vf||0;T.ps+=ps;T.pp+=pp;T.ve+=ps*vp;
+    const pa=RP.anal[c]||0;T.pf+=pf||0;T.vf+=vf||0;T.ps+=ps;T.pp+=pp;T.ve+=ps*vp;T.pa+=pa;T.va+=pa*vp;
     const inp=(k,v,w)=>`<input class="ri-in" data-c="${esc(c)}" data-k="${k}" value="${v==null?'':esc(typeof v==='number'?v.toLocaleString('pt-BR'):v)}" style="width:${w}px" ${ro}>`;
-    return `<tr><td><b>${esc(c)}</b></td><td>${inp('contrato',f.contrato||'',120)}</td><td>${inp('valorPonto',vp||null,70)}</td><td class="num"><b>${fmtN(ps)}</b></td><td class="num">${vp?brl(ps*vp):'<span class="hint">informe o valor do ponto</span>'}</td></tr>`;}).join('');
+    return `<tr><td><b>${esc(c)}</b></td><td>${inp('contrato',f.contrato||'',120)}</td><td>${inp('valorPonto',vp||null,70)}</td><td class="num"><b>${fmtN(ps)}</b></td><td class="num">${vp?brl(ps*vp):'<span class="hint">informe o valor do ponto</span>'}</td><td class="num">${fmtN(pa)}</td><td class="num">${vp?(pa?'+ '+brl(pa*vp):brl(0)):'—'}</td><td class="num">${vp?brl((ps+pa)*vp):'—'}</td></tr>`;}).join('');
   const meses=Object.keys(ri.meses||{}).sort();
   const hist=meses.length?`<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Mês</th>${cs.map(c=>`<th>${esc(c)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${meses.map(ym=>{const m=ri.meses[ym];let t=0;return `<tr><td>${esc(mesLabel(ym))}</td>${cs.map(c=>{const x=m[c];if(!x)return '<td></td>';t+=x.valor||0;return `<td class="num">${x.pontos!=null?fmtN(x.pontos)+' pts':''}<br><span class="hint">${x.valor!=null?brl(x.valor):''}</span></td>`;}).join('')}<td class="num"><b>${brl(t)}</b></td></tr>`;}).join('')}</tbody></table></div>`:'<p class="hint">Nenhuma fatura mensal lançada ainda.</p>';
   const cidRows=Object.entries(cid).sort((a,b)=>(b[1].s+b[1].p)-(a[1].s+a[1].p));const qc=norm(S.riQc||'');
@@ -2600,9 +2602,10 @@ function riInfoHtml(){S.riConta='aprov';const box=$('#rg-info');const ro=canWrit
   const passos=ri.passos||{};
   box.innerHTML=`<div class="card"><div class="row" style="align-items:flex-end"><div class="grow"><h3 style="margin:0">Validação de fatura por companhia elétrica</h3><p class="hint" style="margin:4px 0 0">Os pontos vêm direto da lista de protocolos (aba Projetos e rotas): soma dos postes dos protocolos <b>aprovados / GeoGrid ou vistoriados 100%</b> de cada companhia. Cada protocolo conta uma vez. Não é preenchido à mão. ${RP.semPostes?`<b>${fmtN(RP.semPostes)} de ${fmtN(RP.itens)} protocolos estão sem nº de postes.</b>`:''}</p></div>
 </div>
-    <div class="tablewrap" style="margin-top:8px"><table class="ri-fat"><thead><tr><th>Companhia</th><th>Nº contrato</th><th>Valor do ponto (R$)</th><th>Pontos (postes aprovados e vistoriados)</th><th>Valor da fatura</th></tr></thead>
-    <tbody>${linhas}<tr class="rf-tot"><td><b>Total</b></td><td></td><td></td><td class="num"><b>${fmtN(T.ps)}</b></td><td class="num"><b>${brl(T.ve)}</b></td></tr></tbody></table></div>
-    <p class="hint" style="margin:6px 0 0">Valor da fatura = pontos × valor do ponto. Quando um protocolo muda para aprovado ou vistoriado, os pontos aqui sobem sozinhos.</p></div>
+    <div class="tablewrap" style="margin-top:8px"><table class="ri-fat"><thead><tr><th>Companhia</th><th>Nº contrato</th><th>Valor do ponto (R$)</th><th>Pontos (postes aprovados e vistoriados)</th><th>Valor da fatura</th><th>Pontos em análise</th><th>Possível aumento na fatura</th><th>Fatura se aprovar tudo</th></tr></thead>
+    <tbody>${linhas}<tr class="rf-tot"><td><b>Total</b></td><td></td><td></td><td class="num"><b>${fmtN(T.ps)}</b></td><td class="num"><b>${brl(T.ve)}</b></td><td class="num"><b>${fmtN(T.pa)}</b></td><td class="num"><b>+ ${brl(T.va)}</b></td><td class="num"><b>${brl(T.ve+T.va)}</b></td></tr></tbody></table></div>
+    <p class="hint" style="margin:6px 0 0">Valor da fatura = pontos × valor do ponto. Quando um protocolo muda para aprovado ou vistoriado, os pontos aqui sobem sozinhos.</p>
+    <div class="es-warnbox" style="margin-top:10px"><b>Se for aprovado tudo o que está em análise:</b> ${fmtN(T.pa)} pontos (postes) em análise · possível aumento na fatura de <b>${brl(T.va)}</b>, indo de ${brl(T.ve)} para <b>${brl(T.ve+T.va)}</b>.${cs.some(c=>(RP.anal[c]||0)&&!(+(fat[c]||{}).valorPonto))?' Algumas companhias ainda estão sem valor do ponto, então o aumento delas não entrou na conta.':''}</div></div>
   <div class="card es-aviso"><h3 style="margin:0 0 6px">Para não esquecer</h3><ul>
    <li><b>Aba Terceiros</b> (a criar): contrato de cada terceiro, quanto pagamos, o que foi feito para cada um e como foi pago — ligado ao SIGONET para enviar os serviços dos terceiros.</li>
    <li><b>Passo a passo para protocolar</b> em cada companhia: vai ganhar uma aba própria, com o processo desenhado e fotos.</li>
@@ -2850,7 +2853,7 @@ async function esRelXls(D){let E;try{E=await exceljs();}catch(e){toast('Não con
 /* ---- mapa do painel: rota, trechos e rotas existentes ---- */
 let ES_MAP=null;
 function esMapa(el,pecas,achados,edit){if(ES_MAP){ES_MAP.remove();ES_MAP=null;}if(!el||!pecas||!pecas.length)return;
-  ES_MAP=L.map(el,{zoomControl:true,attributionControl:false});L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd'}).addTo(ES_MAP);
+  ES_MAP=L.map(el,{zoomControl:true,attributionControl:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(ES_MAP);
   const cor=c=>c==='esteira'?'#7a3ff0':c==='REPROVADO'?'#c42b2b':/VISTORIADO|APROVADO/.test(c||'')?'#1f8a4c':'#c88a00';
   (achados||[]).forEach(a=>L.polyline(a.cs,{color:cor(a.cor),weight:10,opacity:.4,interactive:!edit}).bindTooltip(esc(a.nome)+' · '+esc(a.st),{sticky:true}).addTo(ES_MAP));
   const multi=!!edit||new Set(pecas.map(p=>p.t||0)).size>1;
@@ -2898,6 +2901,39 @@ function esDrawer(){const host=$('#es-drawer');if(!host)return;const ro=canWrite
       <label class="fld"><span>Motivo da solicitação</span>${esMotSel(o.motivoSol||'',`data-v="motivoSol" ${ro?'disabled':''}`)}</label>
       <label class="fld span2"><span>Observação</span><textarea data-v="obs" rows="2" ${ro?'disabled':''}>${esc(o.obs||'')}</textarea></label></div>
       <p class="hint">O cartão muda de coluna sozinho pelo status e pelo protocolo. Cada alteração é salva ao sair do campo.</p>`;
+  if(String(S.esSel).startsWith('r:'))S.esSel='g:'+S.esSel.slice(2);
+  if(String(S.esSel).startsWith('g:')){const rid0=S.esSel.slice(2);const ids=(rrGrupos().find(x=>x.includes(rid0))||[]).filter(id=>S.rr[id]);if(!ids.length){close();return;}
+    const g=rrGrupoInfo(ids);const r0=g.rs[0];const pid=ids[0];const E=esEngs();const stG=g.st||'';const et=esSemProtEt(esEtProj(stG||RR_ST_PRI.find(x=>g.cnt[x])||''),{protocolo:g.nums.join(' ')});
+    const notas=g.rs.flatMap(r=>r.notas||[]).sort((a,b)=>String(a.em).localeCompare(String(b.em)));const ajustes=notas.filter(n=>/^Reprovado com ajuste/i.test(n.t));
+    const anx=g.rs.filter(r=>(r.anexos||[]).some(a=>a.url));const titulo=g.nums.length?g.nums.join(' / '):(r0.nome||'Rota');
+    const rotasTab=`<div class="es-box"><b>Rotas deste protocolo (${g.rs.length})</b><div class="tablewrap" style="margin-top:6px"><table class="es-ttab"><thead><tr><th>Rota</th><th class="r">Metros</th><th style="min-width:150px">Status</th><th></th></tr></thead><tbody>${g.rs.map((r,i)=>`<tr data-pr="${esc(r.id)}"><td><i class="es-dot" style="background:${rrColor(r.status)}"></i>${esc(r.nome||'Rota')}</td><td class="num">${fmtN(+r.metros||0)}</td><td>${statusCtl(r.status,r.motivo,ro?'disabled':'','data-prs="1"')}</td><td><button class="btn small" data-prgo type="button">Ver no mapa</button></td></tr>`).join('')}</tbody></table></div></div>`;
+    host.innerHTML=frame((g.concs.join(', ')||'PROTOCOLO').toUpperCase()+(g.rs.length>1?' · '+g.rs.length+' ROTAS':''),titulo,`<div class="es-et"><b>${esc(stG?rrSt(stG).label:'Status misto')}${g.parcial?' · parcialmente reprovado':''}</b><p>${g.resumo?esc(g.resumo)+' · ':''}No quadro da esteira: ${esc(esEt(et).t)}</p></div>
+      ${!g.nums.length?'<div class="es-warnbox">⚠ <b>Sem nº de protocolo</b>: informe o protocolo abaixo ou escreva o motivo na observação.</div>':''}
+      <div id="es-map" class="es-map"></div>
+      <dl class="kv"><dt>Cidade</dt><dd>${esc(g.cidade||'')}</dd><dt>Companhia</dt><dd>${esc(g.concs.join(', '))}</dd><dt>Engenheiro</dt><dd>${esc(g.engs.map(k=>(E[k]||{}).nome||k).join(', ')||'—')}</dd><dt>Mês protocolado</dt><dd>${g.mes?esc(mesLabel(g.mes)):''}</dd><dt>Metros</dt><dd>${fmtN(g.metros)}</dd><dt>Postes</dt><dd>${g.postes?fmtN(g.postes):'—'}</dd>${g.ruas?`<dt>Ruas (rota mensal)</dt><dd>${esc(g.ruas)}</dd>`:''}${r0.projPlan?`<dt>Projeto na planilha</dt><dd>${esc(r0.projPlan)}</dd>`:''}${r0.obs&&g.rs.length===1?`<dt>Comentário do KMZ</dt><dd class="pop-obs">${esc(r0.obs)}</dd>`:''}</dl>
+      <div class="es-g"><label class="fld"><span>Nº do protocolo</span><input data-gv="prot" value="${esc(g.nums.join(' / '))}" ${ro?'disabled':''}></label>
+       <label class="fld"><span>Status${g.rs.length>1?' (todas as rotas)':''}</span>${statusCtl(stG,stG==='REPROVADO'?r0.motivo:'',ro?'disabled':'','data-gst="1"')}</label>
+       <label class="fld"><span>Solicitado por</span><input data-gv="solicitante" value="${esc(r0.solicitante||'')}" placeholder="ex.: supervisor de manutenção" ${ro?'disabled':''}></label>
+       <label class="fld"><span>Motivo da solicitação</span>${esMotSel(r0.motivoSol||'',`data-gv="motivoSol" ${ro?'disabled':''}`)}</label>
+       <label class="fld span2"><span>Observação</span><textarea data-gv="obsGestao" rows="2" ${ro?'disabled':''}>${esc(r0.obsGestao||'')}</textarea></label></div>
+      ${stG==='REPROVADO COM AJUSTE'||g.cnt['REPROVADO COM AJUSTE']?`<div class="es-box es-aj"><b>Reprovado com ajuste — o que precisa ajustar</b>${ajustes.length?`<ul class="es-notas">${ajustes.slice().reverse().map(n=>`<li><span>${esc(new Date(n.em).toLocaleDateString('pt-BR'))}</span> ${esc(n.t.replace(/^Reprovado com ajuste:\s*/i,''))}</li>`).join('')}</ul>`:''}
+        ${ro?'':`<textarea id="gaj-t" rows="3" style="width:100%;margin-top:6px" placeholder="ex.: companhia reprovou por excesso de ocupação no poste X; pedimos novo traçado ao engenheiro em dd/mm"></textarea><div class="row" style="margin-top:6px"><span class="hint grow">Fica salvo com a data no histórico do protocolo. Se for reprovado de novo, mude para Reprovado.</span><button class="btn es-cta" id="gaj-s" type="button">Registrar ajuste</button></div>`}</div>`:''}
+      ${rotasTab}
+      <div class="es-box"><div class="row"><b class="grow">Arquivos</b></div>${anx.length?anx.map(r=>`<div style="margin-top:6px">${g.rs.length>1?`<span class="hint">${esc(r.nome||'Rota')}</span>`:''}<div class="rr-axc">${rrAnxList(r.id,r,'disabled')}</div></div>`).join(''):'<p class="hint" style="margin:4px 0">Nenhum arquivo ainda.</p>'}${ro?'':`<div class="rr-axc" style="margin-top:6px" data-gax>${rrAnxList(pid,{anexos:[]},'')}</div>`}</div>
+      ${esNotasHtml(notas,ro)}`);
+    fechar();
+    {const el=$('#es-map');if(ES_MAP){ES_MAP.remove();ES_MAP=null;}ES_MAP=L.map(el,{zoomControl:true,attributionControl:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(ES_MAP);
+      const ls=g.rs.map(r=>({r,ll:rrCoords(r)})).filter(x=>x.ll.length>1);if(ls.length){const fg=L.featureGroup(ls.map(({r,ll})=>L.polyline(ll,{color:rrColor(r.status),weight:7,opacity:.85}).bindTooltip(esc(r.nome||'Rota')+' · '+esc(rrSt(r.status).label),{sticky:true}))).addTo(ES_MAP);setTimeout(()=>{ES_MAP.invalidateSize();ES_MAP.fitBounds(fg.getBounds().pad(.2));},40);}else el.innerHTML='<p class="hint" style="padding:12px">Sem traçado no mapa.</p>';}
+    const nota=(t)=>({t,em:new Date().toISOString()});const refresh=()=>setTimeout(()=>{if(S.rgTab==='est')renderEsteira();else renderRRList();esDrawer();},80);
+    esNotasWire(host,async n=>{await rrSave(pid,{notas:[...((S.rr[pid]||{}).notas||[]),n[n.length-1]]},true);refresh();},()=>notas);
+    host.querySelectorAll('[data-gv]').forEach(i=>i.onchange=async()=>{if(noEdit())return;const k=i.dataset.gv;const v=i.value.trim();const patch=k==='prot'?{protocolos:v?v.split(/\s*[\/;,]\s*/).filter(Boolean):[]}:{[k]:v};await rrSaveMany(ids,patch,'Salvo');refresh();});
+    wireStatus(host,'[data-gst]',async(x,st,mot)=>{await rrSaveMany(ids,{status:st,motivo:mot},g.rs.length>1?'Status aplicado às '+ids.length+' rotas':'Salvo');await rrSave(pid,{notas:[...((S.rr[pid]||{}).notas||[]),nota('Status: '+rrSt(st).label+(mot?' — '+mot:''))]},true);if(st==='REPROVADO COM AJUSTE')S.esAjFoco=true;refresh();});
+    host.querySelectorAll('tr[data-pr]').forEach(tr=>{const id=tr.dataset.pr;wireStatus(tr,'[data-prs]',async(x,st,mot)=>{await rrSave(id,{status:st,motivo:mot,notas:[...((S.rr[id]||{}).notas||[]),nota('Status da rota: '+rrSt(st).label+(mot?' — '+mot:''))]});if(st==='REPROVADO COM AJUSTE')S.esAjFoco=true;refresh();});
+      tr.querySelector('[data-prgo]').onclick=()=>{const ll=rrCoords(S.rr[id]);if(ll.length<2)return;close();showView('mapa');setCamada(S.camada==='notif'?'reg':S.camada);map.fitBounds(L.latLngBounds(ll).pad(.4),{maxZoom:18});setTimeout(()=>rrPopup(id,ll[Math.floor(ll.length/2)]),400);};});
+    {const fu=host.querySelector('[data-gax] [data-rrxu]');if(fu)fu.onchange=async()=>{const f=fu.files[0];fu.value='';if(f){await rrAnexar(pid,f);refresh();}};host.querySelectorAll('[data-gax] [data-rrxd]').forEach(b=>b.remove());}
+    {const b=$('#gaj-s');if(b)b.onclick=async()=>{const t=$('#gaj-t').value.trim();if(!t){toast('Escreva o que precisa ajustar');return;}if(noEdit())return;await rrSave(pid,{notas:[...((S.rr[pid]||{}).notas||[]),nota('Reprovado com ajuste: '+t)]},true);toast('Ajuste registrado');refresh();};
+     if(S.esAjFoco){S.esAjFoco=false;const t=$('#gaj-t');if(t){t.scrollIntoView({block:'center'});t.focus();}}}
+    return;}
   if(String(S.esSel).startsWith('r:')){const rid=S.esSel.slice(2);const r=S.rr[rid];if(!r){close();return;}const st=normReg(r.status||'');const et=esSemProtEt(esEtProj(st),{protocolo:(r.protocolos||[]).join(' ')});const cid=rrCidade(rid,r)||'';const ls=r.tipo==='l'?[rrCoords(r)]:[];
     host.innerHTML=frame('ROTA DO MAPA',r.nome||'Rota',`<div class="es-et"><b>No quadro: ${esc(esEt(et).t)}</b><p>Status da rota: ${esc(rrSt(r.status).label)}</p></div>
       ${!(r.protocolos||[]).length&&et===5?'<div class="es-warnbox">⚠ <b>Sem nº de protocolo</b>: por isso está em Assinar e protocolar. Informe o protocolo ou escreva o motivo na observação.</div>':''}
