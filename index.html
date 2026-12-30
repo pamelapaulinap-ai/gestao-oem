@@ -1139,6 +1139,9 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .rri-det{margin-top:16px;border-top:1px solid #e3ebe6;padding-top:10px}.rri-det>summary{cursor:pointer;font-size:12px;color:#6b7a72}
 .es-relf .fld{min-width:170px}.es-relf select{width:100%}
 .es-aj{border-color:#CC79A7;background:#fbf2f7}
+.side-sw{margin:10px 14px 0;display:flex}.side-sw[hidden]{display:none!important}.sr-end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}#side-reg .fld span{color:var(--fg-3)}#side-reg select{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line-2)!important}.side-sw button{flex:1}.side-head[hidden],.side-body[hidden]{display:none!important}
+.sr-chips{display:flex;flex-wrap:wrap;gap:6px}.sr-chips .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px}.sr-dot{display:inline-block;width:9px;height:9px;border-radius:50%}.sr-dot.lg{width:14px;height:14px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sr-f{gap:8px}.sr-f .fld{flex:1;min-width:0}.sr-f select{width:100%}.sr-inf{margin-left:6px;padding:2px 8px;font-weight:700}#side-reg .li{align-items:center}
 </style>
 </head>
 <body>
@@ -1184,6 +1187,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
         </details>
       </div>
       <aside class="side" id="side-panel">
+        <div class="seg side-sw" id="side-sw" role="group" aria-label="Lista do painel" hidden><button type="button" data-sw="notif" aria-pressed="true">Notificações</button><button type="button" data-sw="reg" aria-pressed="false">Regularização</button></div>
         <div class="side-head">
           <div class="chips" id="chips-tipo" aria-label="Tipos"></div>
           <div class="row">
@@ -1196,6 +1200,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
           <span class="count" id="count"></span><div class="row" style="justify-content:flex-end"><button class="btn small" id="btn-rota-reg">+ Rota regularização</button><button class="btn primary small" id="btn-nova">+ Nova atividade</button></div>
         </div>
         <div class="side-body" id="side-body"></div>
+        <div class="side-body side-reg" id="side-reg" hidden></div>
       </aside>
     </section>
 
@@ -1237,7 +1242,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
       <div class="page">
         <div class="row" style="align-items:flex-start"><div class="grow"><h2>Regularização de redes</h2><p class="lede">Cada rota, da verificação do KMZ até a vistoria. Use o mês e a cidade lá em cima para filtrar; clique numa etapa para ver tudo o que está nela.</p></div><button class="btn" id="btn-xls-reg">Baixar Excel</button><button class="btn" id="btn-imp-reg">Importar planilha</button></div>
         <div class="seg" id="rg-tabs" role="group" aria-label="Seções da regularização" style="margin-bottom:14px"><button type="button" data-rg="est" aria-pressed="true">Esteira</button><button type="button" data-rg="rot" aria-pressed="false">Projetos e rotas</button><button type="button" data-rg="info" aria-pressed="false">Validação de fatura</button></div>
-        <div id="es-drawer"></div><div id="rg-est"></div><div id="rg-pr" hidden></div><div id="rg-info" hidden></div><div id="rg-conf" hidden></div>
+        <div id="rg-est"></div><div id="rg-pr" hidden></div><div id="rg-info" hidden></div><div id="rg-conf" hidden></div>
         <div class="card mmcard"><div class="row"><button class="mm-dot" type="button" aria-expanded="true" title="Recolher / mostrar o mapa"><span></span></button><h3 class="grow" style="margin:0">Mapa das regularizações</h3><button class="btn small mm-open" type="button">Abrir mapa completo</button></div><div id="mm-reg" class="mmhost"></div></div>
         <div id="rg-main">
         <div id="imp-reg" hidden></div>
@@ -1463,7 +1468,33 @@ function nearestRoad(latlng,px){const z=map.getZoom();if(z<14)return null;const 
 function setCamada(v,salvar=true){S.camada=v;if(salvar){S.camadaGeral=v;try{localStorage.setItem('gom-camada',v);}catch(e){}}const n=v!=='reg',r=v!=='notif';
   if(r)$('#ly-reg').checked=true;
   n?G.mk.addTo(map):map.removeLayer(G.mk);n&&$('#ly-sinal').checked?G.sinal.addTo(map):map.removeLayer(G.sinal);r&&$('#ly-reg').checked?G.reg.addTo(map):map.removeLayer(G.reg);
-  document.querySelectorAll('#camada [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v));}
+  document.querySelectorAll('#camada [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v));applySide();}
+/* painel lateral do mapa: Notificações ou Regularização conforme a camada */
+S.sideSw='notif';
+function sideModo(){if(S.edit||S.form)return 'notif';return S.camada==='reg'?'reg':S.camada==='notif'?'notif':(S.sideSw||'notif');}
+function applySide(){const sw=$('#side-sw'),rg=$('#side-reg');if(!sw||!rg)return;const m=sideModo();sw.hidden=S.camada!=='ambos'||!!S.edit||!!S.form;sw.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===m));
+  document.querySelector('#side-panel .side-head').hidden=m==='reg';$('#side-body').hidden=m==='reg';rg.hidden=m!=='reg';if(m==='reg')renderSideReg();}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#side-sw [data-sw]');if(!b)return;S.sideSw=b.dataset.sw;applySide();});
+function renderSideReg(){const box=$('#side-reg');if(!box||box.hidden)return;const q=norm(RRF.q||'');const a=document.activeElement;const foco=a&&a.id==='sr-q';
+  const G=rrGrupos().map(ids=>ids.filter(id=>{const r=S.rr[id];return r&&r.tipo!=='z'&&rrVisible(r,1)&&rrFCE(id,r);})).filter(x=>x.length).map(rrGrupoInfo);
+  const L=G.filter(g=>(RRF.st==='todos'||g.rs.some(r=>r.status===RRF.st))&&(!q||norm(g.rs.map(r=>r.nome+' '+(r.ruas||'')+' '+(r.protocolos||[]).join(' ')).join(' ')+' '+g.cidade).includes(q))).sort((x,y)=>(y.mes||'').localeCompare(x.mes||'')||y.alt.localeCompare(x.alt));
+  const ng=st=>G.filter(g=>g.rs.some(r=>r.status===st)).length;const km=L.reduce((t,g)=>t+g.metros,0);
+  const chips=[['todos','Todos',G.length],['VISTORIADO 100%','Vistoriado 100%',ng('VISTORIADO 100%')],['APROVADO','Aprovado / GeoGrid',ng('APROVADO')],['ANÁLISE','Em análise',ng('ANÁLISE')],['REPROVADO','Com reprovação',ng('REPROVADO')],['REPROVADO COM AJUSTE','Reprov. c/ ajuste',ng('REPROVADO COM AJUSTE')],['AGUARDANDO PROTOCOLO','Aguard. protocolo',ng('AGUARDANDO PROTOCOLO')]];
+  box.innerHTML=`<div class="side-head" style="border-bottom:1px solid var(--line)"><div class="chips sr-chips">${chips.map(([k,l,n])=>`<button type="button" class="chip" data-srst="${esc(k)}" aria-pressed="${RRF.st===k}">${k!=='todos'?`<i class="sr-dot" style="background:${rrColor(k)}"></i>`:''}${esc(l)} <b>${fmtN(n)}</b></button>`).join('')}</div>
+    <input id="sr-q" type="text" placeholder="Buscar protocolo, rota ou rua…" value="${esc(RRF.q||'')}" aria-label="Buscar protocolo">
+    <div class="row sr-f">${fceHtml('sr')}</div>
+    <span class="count">${fmtN(L.length)} protocolo(s) · ${fmtKm(km)}</span><div class="row" style="justify-content:flex-end"><button class="btn small" id="sr-abrir" type="button">Abrir em Projetos e rotas</button><button class="btn primary small" id="sr-nova" type="button">+ Rota regularização</button></div></div>
+   <ul class="list">${L.slice(0,300).map(g=>{const k=g.ids[0];const st=g.st||RR_ST_PRI.find(x=>g.cnt[x])||'';return `<li class="li" data-sg="${esc(k)}"><span class="mk" style="width:24px"><i class="sr-dot lg" style="background:${rrColor(st)}"></i></span>
+     <div style="min-width:0"><div class="t">${esc(g.nums.length?g.nums.join(' / '):(g.rs[0].nome||'Sem protocolo'))} · ${esc(cityName(g.cidade)||g.cidade||'')}</div><div class="m">${esc(g.concs.join(', ')||'—')} · ${g.rs.length} rota${g.rs.length>1?'s':''} · ${fmtN(g.metros)} m${g.postes?' · '+fmtN(g.postes)+' postes':''}${g.mes?' · '+esc(mesLabel(g.mes)):''}</div></div>
+     <span class="sr-end"><span class="pill" style="color:${rrColor(st)}">${esc(g.parcial?'Parcial':g.st?rrSt(g.st).label:'Misto')}</span><button type="button" class="btn small sr-inf" data-sinf="${esc(k)}" title="Informações do protocolo">Info</button></span></li>`;}).join('')}</ul>
+   ${L.length>300?`<p class="hint" style="padding:10px 14px">Mostrando 300 de ${fmtN(L.length)}. Use mês, cidade ou busca para refinar.</p>`:''}${!L.length?'<p class="hint" style="padding:14px">Nenhum protocolo com esses filtros.</p>':''}`;
+  box.querySelectorAll('[data-srst]').forEach(b=>b.onclick=()=>{RRF.st=b.dataset.srst===RRF.st&&b.dataset.srst!=='todos'?'todos':b.dataset.srst;RRF.page=0;drawReg();renderSideReg();});
+  const qi=$('#sr-q');qi.oninput=()=>{RRF.q=qi.value;clearTimeout(renderSideReg._t);renderSideReg._t=setTimeout(()=>{renderSideReg();const x=$('#sr-q');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}},250);};if(foco){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length);}
+  fceWire('sr');
+  $('#sr-abrir').onclick=()=>{S.rgTab='rot';showView('regular');renderRegInfo();};
+  $('#sr-nova').onclick=()=>{if(canWrite===false){toast('Você não tem permissão para editar este painel');return;}rrStartEdit(null);};
+  box.querySelectorAll('[data-sinf]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.gEdit=false;S.esSel='g:'+b.dataset.sinf;esDrawer();});
+  box.querySelectorAll('li[data-sg]').forEach(li=>li.onclick=()=>{const ids=(rrGrupos().find(x=>x.includes(li.dataset.sg))||[]).filter(id=>S.rr[id]);const ll=ids.flatMap(id=>rrCoords(S.rr[id]));if(ll.length<2)return;map.fitBounds(L.latLngBounds(ll).pad(.3),{maxZoom:18});const c=rrCoords(S.rr[ids[0]]);setTimeout(()=>rrPopup(ids[0],c[Math.floor(c.length/2)]),350);});}
 document.querySelectorAll('#camada [data-c]').forEach(b=>b.onclick=()=>setCamada(b.dataset.c));
 /* o mapa é um só: na tela Mapa mostra tudo; em Notificações e Regularização vira um mapa simples, só com aquela camada */
 function mmPlace(v){const w=document.querySelector('.mapwrap');if(!w)return;const host=v==='lista'?$('#mm-notif'):v==='regular'?$('#mm-reg'):null;
@@ -1601,7 +1632,7 @@ function renderSinal(){G.sinal.clearLayers();if(!S.rota)return;
 /* ================= painel lateral ================= */
 function sideShow(on){$('#v-mapa').classList.toggle('side-off',!on);const t=$('#side-tog');t.setAttribute('aria-expanded',on);t.textContent=on?'Ocultar painel ›':'‹ Filtros e lista';setTimeout(()=>map.invalidateSize(),30);}
 $('#side-tog').onclick=()=>sideShow($('#v-mapa').classList.contains('side-off'));
-function renderSide(){const body=$('#side-body');if((S.edit||S.form)&&$('#v-mapa').classList.contains('side-off'))sideShow(true);
+function renderSide(){const body=$('#side-body');applySide();if((S.edit||S.form)&&$('#v-mapa').classList.contains('side-off'))sideShow(true);
   if(S.edit){renderEditSide(body);return;}
   if(S.form){renderForm(body);return;}
   const list=filtered();const semCoord=list.filter(i=>i.lat==null).length;
@@ -1902,7 +1933,7 @@ function rrVisible(r,semSt){if(!semSt&&RRF&&RRF.st&&RRF.st!=='todos'&&r.status!=
 function drawRR(){if(!S.rr)return;const z=map.getZoom();const w=z>=16?20:z>=14?14:z>=12?9:6;
   for(const [rid,r] of Object.entries(S.rr)){if(S.edit&&S.edit.rid===rid)continue;if(!rrVisible(r))continue;if(r.tipo!=='z'&&!rrFCE(rid,r))continue;const ll=rrCoords(r);if(ll.length<2)continue;const c=rrColor(r.status);
     const lyr=r.tipo==='z'?L.polygon(ll,{renderer:rAura,color:c,weight:2,dashArray:'6 4',fillColor:c,fillOpacity:.05,bubblingMouseEvents:false}):r.tipo==='p'?L.polygon(ll,{renderer:rAura,color:c,weight:2,fillColor:c,fillOpacity:.22,bubblingMouseEvents:false}):L.polyline(ll,{renderer:rAura,color:c,weight:w,opacity:.45,lineCap:'round',lineJoin:'round',bubblingMouseEvents:false});
-    lyr.bindTooltip(esc(r.nome||'Rota')+((r.protocolos||[]).length?' · '+esc(r.protocolos.join(' / ')):''),{sticky:true,direction:'top',className:'rr-tip'});lyr.on('click',e=>rrPopup(rid,e.latlng));lyr.addTo(G.reg);}const nn=Object.keys(S.rr).length;if(curView==='regular'&&S._mmN!==nn&&document.querySelector('.mapwrap.mm')){S._mmN=nn;setTimeout(()=>mmFit(G.reg),60);}}
+    lyr.bindTooltip(esc(r.nome||'Rota')+((r.protocolos||[]).length?' · '+esc(r.protocolos.join(' / ')):''),{sticky:true,direction:'top',className:'rr-tip'});lyr.on('click',e=>rrPopup(rid,e.latlng));lyr.addTo(G.reg);}clearTimeout(drawRR._t);drawRR._t=setTimeout(()=>{const x=$('#side-reg');if(x&&!x.hidden&&!(document.activeElement&&document.activeElement.closest('#side-reg')))renderSideReg();},250);const nn=Object.keys(S.rr).length;if(curView==='regular'&&S._mmN!==nn&&document.querySelector('.mapwrap.mm')){S._mmN=nn;setTimeout(()=>mmFit(G.reg),60);}}
 map.on('zoomend',()=>{if(Object.keys(S.rr).length)drawReg();});
 function rrPopup(rid,ll){const r=S.rr[rid];const el=document.createElement('div');const ro=canWrite===false?'disabled':'';const pid=rrProj(r);const p=pid?S.reg[pid]:null;
   el.innerHTML=`<div class="pop"><div class="k">Rota de regularização${r.pasta?' · '+esc(r.pasta):''}</div><h3>${esc(r.nome||'Rota sem nome')}</h3>
@@ -2034,7 +2065,7 @@ const rrConc=(rid,r)=>riConc(r.conc)||((S.ri.cidades||{})[riCid(rrCidade(rid,r)|
 const filtCE=(conc,eng)=>(S.fConc==='todas'||(conc||'')===S.fConc)&&(S.fEng==='todos'||(eng||'')===(S.fEng==='sem'?'':S.fEng));
 const rrFCE=(rid,r)=>filtCE(rrConc(rid,r),r.eng||'');
 function fceHtml(p){const E=esEngs();return `<label class="fld es-fld es-fsel"><span>Companhia</span><select id="${p}-fc"><option value="todas">Todas</option>${riConcs().map(c=>`<option ${c===S.fConc?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label class="fld es-fld es-fsel"><span>Engenheiro</span><select id="${p}-fe"><option value="todos">Todos</option>${Object.entries(E).map(([k,v])=>`<option value="${esc(k)}" ${k===S.fEng?'selected':''}>${esc(v.nome||k)}</option>`).join('')}<option value="sem" ${S.fEng==='sem'?'selected':''}>Sem engenheiro</option></select></label>`;}
-function fceWire(p){const a=$('#'+p+'-fc'),b=$('#'+p+'-fe');const go=()=>{RRF.page=0;drawReg();if(S.rgTab==='est')renderEsteira();else renderRRList();};if(a)a.onchange=()=>{S.fConc=a.value;go();};if(b)b.onchange=()=>{S.fEng=b.value;go();};}
+function fceWire(p){const a=$('#'+p+'-fc'),b=$('#'+p+'-fe');const go=()=>{RRF.page=0;drawReg();if(p==='sr'){renderSideReg();return;}if(S.rgTab==='est')renderEsteira();else renderRRList();};if(a)a.onchange=()=>{S.fConc=a.value;go();};if(b)b.onchange=()=>{S.fEng=b.value;go();};}
 /* ---- rotas agrupadas por protocolo: o protocolo é a unidade (postes, mês, status); as ruas ficam dentro ---- */
 function rrGrupos(){const ids=Object.keys(S.rr||{});const par={};const f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};const u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a;};
   const byN={};for(const id of ids){par[id]=id;const r=S.rr[id];if(!r||r.tipo==='z')continue;for(const n of riNums((r.protocolos||[]).join(' '))){if(byN[n])u(byN[n],id);else byN[n]=id;}}
@@ -3845,5 +3876,6 @@ const banner=t=>{const b=$('#banner');b.textContent=t;b.hidden=!t;};
 })();
 </script>
 
+<div id="es-drawer"></div>
 </body>
 </html>
