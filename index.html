@@ -1136,6 +1136,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
 .rr-prot tr.rr-grp{cursor:pointer}.rr-prot tr.rr-grp:hover td{background:#eef6f0}.rr-prot tr.rr-sub td{background:#f7faf8;font-size:.92em}.rr-tg{border:0;background:none;cursor:pointer;font-size:14px;padding:0 4px;color:inherit}.rr-parc{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#8a1c1c;background:#fde7e7;border-radius:6px;padding:1px 6px}
 .es-corpo>summary{cursor:pointer;padding:8px 4px;font-size:14px;list-style:revert}.es-corpo>summary::marker{color:#1f6e43}.es-corpo[open]>summary{margin-bottom:6px}
 .es-fsel select{min-width:130px}.pr-pipe .es-st{min-height:92px}.pr-pipe .es-sn{margin-top:2px}
+.rri-det{margin-top:16px;border-top:1px solid #e3ebe6;padding-top:10px}.rri-det>summary{cursor:pointer;font-size:12px;color:#6b7a72}
 </style>
 </head>
 <body>
@@ -1259,7 +1260,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-size:13.5px}
             <span class="hint" id="reg-msg">Com KMZ, a rota aparece no mapa como faixa colorida pelo status.</span>
           </div>
         </div>
-        <div class="card"><div class="row"><h3 class="grow" style="margin:0">Rotas protocoladas no mapa</h3><button class="btn" id="rr-vermapa" type="button">Abrir no mapa completo</button></div><p></p><p class="hint" style="margin:-4px 0 10px">Cada rota pode ter o traçado ajustado, ser dividida (parte regularizada, parte não) ou desenhada à mão.</p><div id="rri-box" style="margin-bottom:12px"></div><div id="rr-list"></div></div>
+        <div class="card"><div class="row"><h3 class="grow" style="margin:0">Rotas protocoladas no mapa</h3><button class="btn" id="rr-vermapa" type="button">Abrir no mapa completo</button></div><div id="rr-list" style="margin-top:10px"></div><details id="rri-det" class="rri-det"><summary>Importar arquivos de rotas (KMZ mensal / Google My Maps)</summary><p class="hint" style="margin:8px 0">Cada rota pode ter o traçado ajustado, ser dividida (parte regularizada, parte não) ou desenhada à mão.</p><div id="rri-box"></div></details></div>
         <div class="card" hidden><h3 id="reg-title">Processos</h3><div id="reg-list"></div></div>
         </div>
       </div>
@@ -2048,7 +2049,7 @@ function rrGrupoInfo(ids){const rs=ids.map(id=>({id,...S.rr[id]}));const nums=[.
   return {concs,engs,ids,rs,nums,postes,temPostesProt:pp!=null,metros:rs.reduce((a,r)=>a+(+r.metros||0),0),mes:meses[0]||'',cidade:cids.join(', '),ruas,st,parcial,resumo,cnt,alt:rs.map(r=>r.alteradoEm||'').sort().pop()||'',zona:rs.every(r=>r.tipo==='z')};}
 async function rrSaveMany(ids,patch,msg){if(noEdit())return;const por={};const t=new Date().toISOString();for(const id of ids){const r=S.rr[id];if(!r)continue;(por[r._doc]=por[r._doc]||{})[id]={...patch,alteradoEm:t,...(myId?{alteradoPor:myId}:{})};}
   try{for(const [doc,ro] of Object.entries(por))await db.doc('rotasreg/'+doc).update({rotas:ro});toast(msg||'Salvo');}catch(e){handleWriteErr(e);}}
-function renderRRList(){const box=$('#rr-list');if(!box)return;const ib=$('#rri-box');if(ib){ib.innerHTML=rrImpHtml();rrImpWire();}const q=norm(RRF.q);RRF.open=RRF.open||{};
+function renderRRList(){const box=$('#rr-list');if(!box)return;const ib=$('#rri-box');if(ib){ib.innerHTML=rrImpHtml();rrImpWire();if(S.rrImp){const d=$('#rri-det');if(d)d.open=true;}}const q=norm(RRF.q);RRF.open=RRF.open||{};
   const G=rrGrupos().map(ids=>ids.filter(id=>rrVisible(S.rr[id],1)&&(S.rr[id].tipo==='z'||rrFCE(id,S.rr[id])))).filter(x=>x.length).map(rrGrupoInfo);
   const stOk=g=>RRF.st==='todos'||g.rs.some(r=>r.status===RRF.st);
   const all=G.filter(g=>stOk(g)&&(!q||norm(g.rs.map(r=>r.nome+' '+(r.ruas||'')+' '+(r.protocolos||[]).join(' ')).join(' ')).includes(q))).sort((a,b)=>(b.mes||'').localeCompare(a.mes||'')||b.alt.localeCompare(a.alt));
