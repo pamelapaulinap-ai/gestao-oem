@@ -1501,9 +1501,12 @@ document.querySelectorAll('#camada [data-c]').forEach(b=>b.onclick=()=>setCamada
 function mmPlace(v){const w=document.querySelector('.mapwrap');if(!w)return;const host=v==='lista'?$('#mm-notif'):v==='regular'?$('#mm-reg'):null;
   if(host){if(w.parentNode!==host)host.appendChild(w);w.classList.add('mm');setCamada(v==='lista'?'notif':'reg',false);
     setTimeout(()=>{map.invalidateSize({pan:false});mmFit(v==='lista'?G.mk:G.reg);},30);}
-  else if(v==='mapa'&&w.classList.contains('mm')){$('#v-mapa').insertBefore(w,$('#side-panel'));w.classList.remove('mm');setCamada(S.camadaGeral||'ambos',false);}}
+  else if(v==='mapa'&&w.classList.contains('mm')){$('#v-mapa').insertBefore(w,$('#side-panel'));w.classList.remove('mm');setCamada(S.camadaGeral||'ambos',false);}
+  if(v==='mapa')setTimeout(()=>{map.invalidateSize({pan:false});if(map.getZoom()<7)mapHome();},60);}
+/* visão inicial: a região onde temos cabo (SP), não o mundo */
+function mapHome(){map.setView([-22.95,-47.06],10);}
 function mmFit(g){try{const bs=[];g.eachLayer(function f(l){if(l.getLatLng)bs.push(L.latLngBounds([l.getLatLng(),l.getLatLng()]));else if(l.getBounds)bs.push(l.getBounds());else if(l.eachLayer)l.eachLayer(f);});
-  if(!bs.length)return;const b=bs[0];bs.forEach(x=>b.extend(x));map.fitBounds(b.pad(.08),{maxZoom:15});}catch(e){}}
+  if(!bs.length)return;const sz=map.getSize();if(sz.x<80||sz.y<80)return;const b=bs[0];bs.forEach(x=>b.extend(x));map.fitBounds(b.pad(.08),{maxZoom:15});}catch(e){}}
 const mmOff=()=>{try{return localStorage.getItem('gom-mm-off')==='1';}catch(e){return false;}};
 function mmApply(){const off=mmOff();document.querySelectorAll('.mmcard').forEach(c=>{c.classList.toggle('mm-off',off);const b=c.querySelector('.mm-dot');b.setAttribute('aria-expanded',String(!off));b.title=off?'Mostrar o mapa':'Recolher o mapa';});if(!off)setTimeout(()=>map.invalidateSize({pan:false}),30);}
 document.querySelectorAll('.mm-dot').forEach(b=>b.onclick=()=>{try{localStorage.setItem('gom-mm-off',mmOff()?'0':'1');}catch(e){}mmApply();});mmApply();
